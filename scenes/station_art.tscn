@@ -1,63 +1,166 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/station_art.gd" id="1"]
-[ext_resource type="Texture2D" path="res://art/preview/station.png" id="2"]
-[ext_resource type="Texture2D" path="res://art/preview/train.png" id="3"]
-[ext_resource type="Texture2D" path="res://art/preview/mailbox_mail.png" id="4"]
-[ext_resource type="Texture2D" path="res://art/preview/loaf.png" id="5"]
-
-[sub_resource type="StyleBoxFlat" id="Pill"]
-bg_color = Color(1, 0.973, 0.922, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.231, 0.137, 0.188, 1)
-corner_radius_top_left = 7
-corner_radius_top_right = 7
-corner_radius_bottom_left = 7
-corner_radius_bottom_right = 7
-anti_aliasing = false
+[ext_resource type="Texture2D" path="res://art/depot/depot_platform_strip.png" id="2"]
+[ext_resource type="Texture2D" path="res://art/depot/depot_tier1.png" id="3"]
+[ext_resource type="Texture2D" path="res://art/depot/depot_bench_empty.png" id="4"]
+[ext_resource type="Texture2D" path="res://art/props/prop_loaf.png" id="5"]
+[ext_resource type="Texture2D" path="res://art/characters/pip_idle.png" id="6"]
+[ext_resource type="Texture2D" path="res://art/depot/mailbox_new_mail.png" id="7"]
+[ext_resource type="Texture2D" path="res://art/depot/notice_board_contract.png" id="8"]
+[ext_resource type="Texture2D" path="res://art/depot/signal_tower_milepost0.png" id="9"]
+[ext_resource type="Texture2D" path="res://art/outposts/outpost_ch1_clover_bakery.png" id="10"]
+[ext_resource type="Texture2D" path="res://art/ui/pills/pill_new_mail_normal.png" id="11"]
+[ext_resource type="Texture2D" path="res://art/ui/pills/pill_track_event_normal.png" id="12"]
+[ext_resource type="Texture2D" path="res://art/ui/quickbar/quickbar_dock_bg.png" id="13"]
 
 [node name="StationArt" type="Node2D"]
 texture_filter = 1
 script = ExtResource("1")
 
-[node name="Platform" type="Sprite2D" parent="."]
+[node name="SafeClip" type="Control" parent="."]
+clip_contents = true
+offset_right = 1360.0
+offset_bottom = 128.0
+mouse_filter = 2
+
+[node name="WorldLayer" type="Node2D" parent="SafeClip"]
+
+[node name="CenterClip" type="Control" parent="SafeClip/WorldLayer"]
+clip_contents = true
+offset_left = 340.0
+offset_right = 1100.0
+offset_bottom = 136.0
+mouse_filter = 2
+
+[node name="Tiles" type="Node2D" parent="SafeClip/WorldLayer/CenterClip"]
+
+[node name="OutpostClip" type="Control" parent="SafeClip/WorldLayer"]
+clip_contents = true
+offset_left = 1100.0
+offset_right = 1360.0
+offset_bottom = 136.0
+mouse_filter = 2
+
+[node name="Outpost" type="Sprite2D" parent="SafeClip/WorldLayer/OutpostClip"]
+texture = ExtResource("10")
+centered = false
+
+[node name="LeftPlatform" type="Sprite2D" parent="SafeClip/WorldLayer"]
 texture = ExtResource("2")
 centered = false
 
-[node name="Train" type="Sprite2D" parent="."]
-position = Vector2(176, 40)
+[node name="DepotBuilding" type="Sprite2D" parent="SafeClip/WorldLayer"]
+position = Vector2(16, 26)
 texture = ExtResource("3")
 centered = false
 
-[node name="Mailbox" type="Sprite2D" parent="."]
-position = Vector2(112, 34)
+[node name="Bench" type="Sprite2D" parent="SafeClip/WorldLayer"]
+position = Vector2(48, 88)
 texture = ExtResource("4")
 centered = false
 
-[node name="Loaf" type="Sprite2D" parent="."]
+[node name="Loaf" type="Sprite2D" parent="SafeClip/WorldLayer"]
 visible = false
-position = Vector2(32, 53)
+position = Vector2(62, 78)
 texture = ExtResource("5")
 centered = false
 
-[node name="Pill" type="Panel" parent="."]
-offset_left = 96.0
-offset_top = 10.0
-offset_right = 176.0
-offset_bottom = 28.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("Pill")
+[node name="Pip" type="Sprite2D" parent="SafeClip/WorldLayer"]
+position = Vector2(160, 72)
+texture = ExtResource("6")
+centered = false
 
-[node name="Text" type="Label" parent="Pill"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+[node name="Mailbox" type="Sprite2D" parent="SafeClip/WorldLayer"]
+position = Vector2(214, 70)
+texture = ExtResource("7")
+centered = false
+
+[node name="NoticeBoard" type="Sprite2D" parent="SafeClip/WorldLayer"]
+position = Vector2(256, 60)
+texture = ExtResource("8")
+centered = false
+
+[node name="SignalTower" type="Sprite2D" parent="SafeClip/WorldLayer"]
+position = Vector2(304, 52)
+texture = ExtResource("9")
+centered = false
+
+[node name="TrainConsist" type="Node2D" parent="SafeClip/WorldLayer"]
+
+[node name="WeatherLayer" type="Node2D" parent="SafeClip/WorldLayer"]
+
+[node name="DepotPill" type="Sprite2D" parent="SafeClip"]
+position = Vector2(176, 14)
+texture = ExtResource("11")
+centered = false
+
+[node name="TrackEventPill" type="Sprite2D" parent="SafeClip"]
+visible = false
+position = Vector2(620, 16)
+texture = ExtResource("12")
+centered = false
+
+[node name="HoverBadge" type="Sprite2D" parent="SafeClip"]
+visible = false
+centered = false
+
+[node name="QuickBar" type="NinePatchRect" parent="SafeClip"]
+offset_left = 16.0
+offset_top = 98.0
+offset_right = 160.0
+offset_bottom = 124.0
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.231, 0.137, 0.188, 1)
-theme_override_font_sizes/font_size = 10
-text = "Open Mail"
-horizontal_alignment = 1
-vertical_alignment = 1
+texture = ExtResource("13")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+
+[node name="Btn0" type="TextureRect" parent="SafeClip/QuickBar"]
+offset_left = 7.0
+offset_top = 3.0
+offset_right = 27.0
+offset_bottom = 23.0
+mouse_filter = 2
+stretch_mode = 3
+
+[node name="Btn1" type="TextureRect" parent="SafeClip/QuickBar"]
+offset_left = 29.0
+offset_top = 3.0
+offset_right = 49.0
+offset_bottom = 23.0
+mouse_filter = 2
+stretch_mode = 3
+
+[node name="Btn2" type="TextureRect" parent="SafeClip/QuickBar"]
+offset_left = 51.0
+offset_top = 3.0
+offset_right = 71.0
+offset_bottom = 23.0
+mouse_filter = 2
+stretch_mode = 3
+
+[node name="Btn3" type="TextureRect" parent="SafeClip/QuickBar"]
+offset_left = 73.0
+offset_top = 3.0
+offset_right = 93.0
+offset_bottom = 23.0
+mouse_filter = 2
+stretch_mode = 3
+
+[node name="Btn4" type="TextureRect" parent="SafeClip/QuickBar"]
+offset_left = 95.0
+offset_top = 3.0
+offset_right = 115.0
+offset_bottom = 23.0
+mouse_filter = 2
+stretch_mode = 3
+
+[node name="Btn5" type="TextureRect" parent="SafeClip/QuickBar"]
+offset_left = 117.0
+offset_top = 3.0
+offset_right = 137.0
+offset_bottom = 23.0
+mouse_filter = 2
+stretch_mode = 3

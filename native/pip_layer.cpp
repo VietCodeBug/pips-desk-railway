@@ -1,5 +1,7 @@
-// The Godot HWND receives mailbox and pill input. Its owned, mouse-transparent
-// window only presents the pixels outside (and inside) its input region.
+// The Godot HWND receives multi-rect interactive input (mailbox, depot pill,
+// notice board, outpost, quickbar, dynamic track event pill, optional train).
+// Its owned mouse-transparent layered window presents all pixels across the
+// panoramic desktop strip without stealing focus or blocking desktop clicks.
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #include <windows.h>
@@ -12,6 +14,7 @@
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/godot.hpp>
 #include <godot_cpp/variant/rect2i.hpp>
+#include <godot_cpp/variant/typed_array.hpp>
 
 using namespace godot;
 
@@ -89,6 +92,8 @@ protected:
     static void _bind_methods() {
         ClassDB::bind_method(D_METHOD("present", "owner_handle", "frame"), &PipLayer::present);
         ClassDB::bind_method(D_METHOD("set_hit_regions", "owner_handle", "mailbox", "pill"), &PipLayer::set_hit_regions);
+        ClassDB::bind_method(D_METHOD("set_hit_rects", "owner_handle", "rects"), &PipLayer::set_hit_rects);
+        ClassDB::bind_method(D_METHOD("set_hit_region_rects", "owner_handle", "rects"), &PipLayer::set_hit_rects);
         ClassDB::bind_method(D_METHOD("hide_artwork"), &PipLayer::hide_artwork);
         ClassDB::bind_method(D_METHOD("has_bottom_auto_hide_bar", "owner_handle"), &PipLayer::has_bottom_auto_hide_bar);
         ClassDB::bind_method(D_METHOD("has_fullscreen_window", "owner_handle"), &PipLayer::has_fullscreen_window);
@@ -96,20 +101,37 @@ protected:
 
 public:
     bool set_hit_regions(int64_t owner_handle, Rect2i mailbox, Rect2i pill) {
+        TypedArray<Rect2i> rects;
+        if (mailbox.has_area()) {
+            rects.append(mailbox);
+        }
+        if (pill.has_area()) {
+            rects.append(pill);
+        }
+        return set_hit_rects(owner_handle, rects);
+    }
+
+    bool set_hit_rects(int64_t owner_handle, const TypedArray<Rect2i> &rects) {
         HWND owner = own_window(owner_handle);
         if (!owner) {
             return false;
         }
-        HRGN region = CreateRectRgn(mailbox.position.x, mailbox.position.y, mailbox.get_end().x, mailbox.get_end().y);
+        HRGN region = CreateRectRgn(0, 0, 0, 0);
         if (!region) {
             return false;
         }
-        if (pill.has_area()) {
-            HRGN pill_region = CreateRectRgn(pill.position.x, pill.position.y, pill.get_end().x, pill.get_end().y);
-            const int result = pill_region ? CombineRgn(region, region, pill_region, RGN_OR) : 0;
-            if (pill_region) {
-                DeleteObject(pill_region);
+        for (int i = 0; i < rects.size(); ++i) {
+            const Rect2i r = rects[i];
+            if (!r.has_area()) {
+                continue;
             }
+            HRGN part = CreateRectRgn(r.position.x, r.position.y, r.get_end().x, r.get_end().y);
+            if (!part) {
+                DeleteObject(region);
+                return false;
+            }
+            const int result = CombineRgn(region, region, part, RGN_OR);
+            DeleteObject(part);
             if (result < NULLREGION) {
                 DeleteObject(region);
                 return false;

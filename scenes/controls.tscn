@@ -1,46 +1,262 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/controls_drawer.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/ui/icons/icon_tab_routes.png" id="2"]
+[ext_resource type="Texture2D" path="res://art/ui/icons/icon_tab_trains.png" id="3"]
+[ext_resource type="Texture2D" path="res://art/ui/icons/icon_tab_mail.png" id="4"]
+[ext_resource type="Texture2D" path="res://art/ui/icons/icon_tab_decor.png" id="5"]
+[ext_resource type="Texture2D" path="res://art/ui/icons/icon_tab_album.png" id="6"]
+[ext_resource type="Texture2D" path="res://art/ui/icons/icon_tab_focus.png" id="7"]
+[ext_resource type="Texture2D" path="res://art/ui/icons/icon_tab_settings.png" id="8"]
+[ext_resource type="Texture2D" path="res://art/ui/frames/ui_drawer_frame.png" id="9"]
+[ext_resource type="Texture2D" path="res://art/ui/frames/ui_header_bar.png" id="10"]
+
+[sub_resource type="StyleBoxTexture" id="DrawerBg"]
+texture = ExtResource("9")
+texture_margin_left = 14.0
+texture_margin_top = 14.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxTexture" id="HeaderBg"]
+texture = ExtResource("10")
+texture_margin_left = 12.0
+texture_margin_top = 10.0
+texture_margin_right = 12.0
+texture_margin_bottom = 10.0
+
 [node name="Controls" type="Window"]
-title = "Pip's Desk Railway - Controls"
+title = "Pip's Desk Railway - Control Drawer"
 visible = false
 force_native = true
 unresizable = true
 always_on_top = true
-size = Vector2i(440, 340)
-content_scale_size = Vector2i(440, 340)
+size = Vector2i(680, 460)
+min_size = Vector2i(580, 400)
+content_scale_size = Vector2i(680, 460)
 content_scale_mode = 1
+script = ExtResource("1")
 
-[node name="Panel" type="PanelContainer" parent="."]
+[node name="Frame" type="PanelContainer" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+theme_override_styles/panel = SubResource("DrawerBg")
 
-[node name="Padding" type="MarginContainer" parent="Panel"]
-theme_override_constants/margin_left = 12
-theme_override_constants/margin_right = 12
-theme_override_constants/margin_top = 7
-theme_override_constants/margin_bottom = 7
-
-[node name="Actions" type="VBoxContainer" parent="Panel/Padding"]
+[node name="Shell" type="VBoxContainer" parent="Frame"]
 theme_override_constants/separation = 8
-alignment = 1
 
-[node name="State" type="Label" parent="Panel/Padding/Actions"]
+[node name="Header" type="PanelContainer" parent="Frame/Shell"]
+custom_minimum_size = Vector2(0, 52)
+theme_override_styles/panel = SubResource("HeaderBg")
+
+[node name="Row" type="HBoxContainer" parent="Frame/Shell/Header"]
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Frame/Shell/Header/Row"]
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.973, 0.922, 1)
+text = "Pip's Desk Railway"
+vertical_alignment = 1
+
+[node name="CoinsLabel" type="Label" parent="Frame/Shell/Header/Row"]
 unique_name_in_owner = true
-horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.96, 0.85, 0.55, 1)
+text = "0 Coins"
+vertical_alignment = 1
+
+[node name="StampsLabel" type="Label" parent="Frame/Shell/Header/Row"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(1, 0.92, 0.78, 1)
+text = "★ 0 Stamps"
+vertical_alignment = 1
+
+[node name="FocusBadge" type="Label" parent="Frame/Shell/Header/Row"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.84, 0.95, 0.84, 1)
+text = "Focus: Off"
+vertical_alignment = 1
+
+[node name="MuteHeaderBtn" type="Button" parent="Frame/Shell/Header/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 28)
+text = "Muted"
+
+[node name="Body" type="HBoxContainer" parent="Frame/Shell"]
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="Sidebar" type="PanelContainer" parent="Frame/Shell/Body"]
+custom_minimum_size = Vector2(132, 0)
+
+[node name="TabButtons" type="VBoxContainer" parent="Frame/Shell/Body/Sidebar"]
+unique_name_in_owner = true
+theme_override_constants/separation = 6
+
+[node name="TabBtn0" type="Button" parent="Frame/Shell/Body/Sidebar/TabButtons"]
+custom_minimum_size = Vector2(124, 34)
+toggle_mode = true
+alignment = 0
+text = "Routes"
+icon = ExtResource("2")
+
+[node name="TabBtn1" type="Button" parent="Frame/Shell/Body/Sidebar/TabButtons"]
+custom_minimum_size = Vector2(124, 34)
+toggle_mode = true
+alignment = 0
+text = "Trains"
+icon = ExtResource("3")
+
+[node name="TabBtn2" type="Button" parent="Frame/Shell/Body/Sidebar/TabButtons"]
+custom_minimum_size = Vector2(124, 34)
+toggle_mode = true
+alignment = 0
+text = "Mail"
+icon = ExtResource("4")
+
+[node name="TabBtn3" type="Button" parent="Frame/Shell/Body/Sidebar/TabButtons"]
+custom_minimum_size = Vector2(124, 34)
+toggle_mode = true
+alignment = 0
+text = "Decor"
+icon = ExtResource("5")
+
+[node name="TabBtn4" type="Button" parent="Frame/Shell/Body/Sidebar/TabButtons"]
+custom_minimum_size = Vector2(124, 34)
+toggle_mode = true
+alignment = 0
+text = "Album"
+icon = ExtResource("6")
+
+[node name="TabBtn5" type="Button" parent="Frame/Shell/Body/Sidebar/TabButtons"]
+custom_minimum_size = Vector2(124, 34)
+toggle_mode = true
+alignment = 0
+text = "Focus"
+icon = ExtResource("7")
+
+[node name="TabBtn6" type="Button" parent="Frame/Shell/Body/Sidebar/TabButtons"]
+custom_minimum_size = Vector2(124, 34)
+toggle_mode = true
+alignment = 0
+text = "Settings"
+icon = ExtResource("8")
+
+[node name="TabPages" type="TabContainer" parent="Frame/Shell/Body"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+size_flags_vertical = 3
+tabs_visible = false
+
+[node name="Routes" type="VBoxContainer" parent="Frame/Shell/Body/TabPages"]
+theme_override_constants/separation = 10
+
+[node name="Heading" type="Label" parent="Frame/Shell/Body/TabPages/Routes"]
+theme_override_colors/font_color = Color(0.231, 0.137, 0.188, 1)
+text = "Clover Valley Line · Route Dispatch"
+
+[node name="State" type="Label" parent="Frame/Shell/Body/TabPages/Routes"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.231, 0.137, 0.188, 1)
 text = "A letter is waiting"
 
-[node name="Send" type="Button" parent="Panel/Padding/Actions"]
+[node name="AutoDispatchCheck" type="CheckButton" parent="Frame/Shell/Body/TabPages/Routes"]
 unique_name_in_owner = true
-text = "Send Test Train (8 seconds)"
+theme_override_colors/font_color = Color(0.231, 0.137, 0.188, 1)
+text = "Auto-Dispatch Loop"
 
-[node name="Mode" type="Button" parent="Panel/Padding/Actions"]
+[node name="Send" type="Button" parent="Frame/Shell/Body/TabPages/Routes"]
 unique_name_in_owner = true
-text = "Click-Through Mode"
+custom_minimum_size = Vector2(180, 34)
+text = "Dispatch Train"
 
-[node name="Display" type="Button" parent="Panel/Padding/Actions"]
+[node name="Trains" type="VBoxContainer" parent="Frame/Shell/Body/TabPages"]
+visible = false
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Frame/Shell/Body/TabPages/Trains"]
+theme_override_colors/font_color = Color(0.231, 0.137, 0.188, 1)
+text = "Consist & Locomotive Yard (CIPHER T2 Slot)"
+
+[node name="Mail" type="VBoxContainer" parent="Frame/Shell/Body/TabPages"]
+visible = false
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Frame/Shell/Body/TabPages/Mail"]
+theme_override_colors/font_color = Color(0.231, 0.137, 0.188, 1)
+text = "Mail, Trackside Events & Contracts (CIPHER T2 Slot)"
+
+[node name="Decor" type="VBoxContainer" parent="Frame/Shell/Body/TabPages"]
+visible = false
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Frame/Shell/Body/TabPages/Decor"]
+theme_override_colors/font_color = Color(0.231, 0.137, 0.188, 1)
+text = "Willowbrook Depot & Diorama Props (CIPHER T2 Slot)"
+
+[node name="Album" type="VBoxContainer" parent="Frame/Shell/Body/TabPages"]
+visible = false
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Frame/Shell/Body/TabPages/Album"]
+theme_override_colors/font_color = Color(0.231, 0.137, 0.188, 1)
+text = "Postcard Album & Field Guide (CIPHER T2 Slot)"
+
+[node name="Focus" type="VBoxContainer" parent="Frame/Shell/Body/TabPages"]
+visible = false
+theme_override_constants/separation = 10
+
+[node name="Heading" type="Label" parent="Frame/Shell/Body/TabPages/Focus"]
+theme_override_colors/font_color = Color(0.231, 0.137, 0.188, 1)
+text = "Express Focus Run & Ambient Soundscape Mixer"
+
+[node name="FocusBtn" type="Button" parent="Frame/Shell/Body/TabPages/Focus"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 34)
+text = "Start Express Run (25m)"
+
+[node name="WeatherBtn" type="Button" parent="Frame/Shell/Body/TabPages/Focus"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 30)
+text = "Weather: Sun"
+
+[node name="Settings" type="VBoxContainer" parent="Frame/Shell/Body/TabPages"]
+visible = false
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Frame/Shell/Body/TabPages/Settings"]
+theme_override_colors/font_color = Color(0.231, 0.137, 0.188, 1)
+text = "Desktop Overlay & Display Settings"
+
+[node name="PresetLabel" type="Label" parent="Frame/Shell/Body/TabPages/Settings"]
+theme_override_colors/font_color = Color(0.231, 0.137, 0.188, 1)
+text = "Layout Preset"
+
+[node name="Preset" type="OptionButton" parent="Frame/Shell/Body/TabPages/Settings"]
+unique_name_in_owner = true
+
+[node name="AnchorLabel" type="Label" parent="Frame/Shell/Body/TabPages/Settings"]
+theme_override_colors/font_color = Color(0.231, 0.137, 0.188, 1)
+text = "Strip Anchor (Wide / Compact)"
+
+[node name="Anchor" type="OptionButton" parent="Frame/Shell/Body/TabPages/Settings"]
+unique_name_in_owner = true
+
+[node name="Display" type="Button" parent="Frame/Shell/Body/TabPages/Settings"]
 unique_name_in_owner = true
 text = "Next Display"
 
-[node name="Anchor" type="OptionButton" parent="Panel/Padding/Actions"]
+[node name="Mode" type="Button" parent="Frame/Shell/Body/TabPages/Settings"]
 unique_name_in_owner = true
+text = "Click-Through Mode"
+
+[node name="TrainClickCheck" type="CheckButton" parent="Frame/Shell/Body/TabPages/Settings"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.231, 0.137, 0.188, 1)
+text = "Clickable Moving Train"
+
+[node name="FullscreenHideCheck" type="CheckButton" parent="Frame/Shell/Body/TabPages/Settings"]
+unique_name_in_owner = true
+button_pressed = true
+theme_override_colors/font_color = Color(0.231, 0.137, 0.188, 1)
+text = "Auto-Hide on Fullscreen"
