@@ -1,33 +1,25 @@
-# Pip’s Desk Railway — Commercial Upgrade Task Board
+# Pip’s Desk Railway — Production Task Board (V2 Plan · Stage A)
 
-**Active Branch:** `milestone-1` (merged ORION `b4e946d` + NOVA `commercial-gdd-v2.md` + PIXEL `pips-art-pack-v2`)  
-**Last Updated:** 2026-11-29  
-**Coordinator:** ATLAS (CTO & Project Manager)
-
----
-
-## Wave 1 — Spec & Panoramic Architecture *(NOVA DONE · ORION BLOCKED ON ENGINE)*
-
-| ID | Owner | Deliverable | Dependencies | Acceptance Criteria | Status |
-|---|---|---|---|---|---|
-| **T1-NOVA** | NOVA | Commercial Game Design & UX Spec (`docs/commercial-gdd-v2.md`) covering panoramic layout (`WorkAreaWidth × 136` + presets), dual-tempo idle/active loop, economy (Coins/Stamps/Rep), Consists (Locomotives + Carriages), Chapters 1–5 (Ch.1–2 full vertical slice), 10+ trackside events, Control Drawer UI (7 tabs), Focus Timer, Audio Mixer, `save_v2.json` schema. | Commercial Master Plan | Complete GDD + exact UI layout/copy budgets + vertical slice scope clear enough for CIPHER, PIXEL, MUSE without guesswork. | **DONE (Approved)** |
-| **T1-ORION** | ORION | Technical Architecture (`docs/technical-architecture-v2.md`) + Panoramic Desktop Overlay Shell built on merged `milestone-1` (`b4e946d` Win32 no-focus, tray menu, multi-monitor/DPI/taskbar workarea docking, dynamic multi-rect passthrough across full desktop width + moving train/event pill hitboxes, auto-hide fullscreen option, modular `scripts/` + JSON `data/` layout). | Commercial Master Plan, `docs/commercial-gdd-v2.md`, `b4e946d` | Runnable Godot 4.7.2 project/patch with panoramic strip spanning desktop workarea above taskbar (`WorkAreaWidth × 136` + `Wide 1360×136` + `Compact 720×120`), zero focus steal, dynamic multi-zone click-through verified, clean interface for CIPHER & PIXEL. | **BLOCKED (Waiting engine switch)** |
+**Active Branch:** `prototype/stage-a-v2` (branched from `milestone-1` @ `bdad035`)  
+**Previous Panoramic Spec/Branch Status:** `orion/t1-panoramic-shell` (`8f876eb`) is **PARKED / ARCHIVED** (built against old `commercial-gdd-v2.md`; NOT merged into `milestone-1` or `prototype/stage-a-v2`).  
+**Last Updated:** 2026-11-30  
+**Coordinator:** ATLAS (CTO & Project Manager)  
+**Target Product:** US$0.99 one-time Windows PC desktop toy · English player-facing copy · Vietnamese internal reporting  
 
 ---
 
-## Wave 2 — Vertical Slice Implementation & Art *(PIXEL DONE · CIPHER QUEUED)*
+## Stage A — "Thử lý do mua" (28–36h Budget · Events 01 & 02 Only)
+
+**Goal:** Prove the core $0.99 hook in 5–8 playable minutes on the `400×96` taskbar strip (1 locomotive + 1 cutaway bakery carriage + Nell + Pip):
+- `01 · The Runaway Roll` (Nell steps down, suitcase pops open, loaf rolls, Pip blocks with tail; player drags/places oven Left or Right + keyboard `Place Oven`; chooses Cream or Red awning; coupling snaps, train rolls while Nell bakes inside).
+- `02 · Two Breakfasts` (Visual choice: deliver to Dock Keeper → hanging landing bell on station, OR give broken loaf to Birds → 2 sparrows perched on carriage roof; 30s first trip; visible consequence at 1:1 scale without opening any album; post-return toggle or corner park).
 
 | ID | Owner | Deliverable | Dependencies | Acceptance Criteria | Status |
 |---|---|---|---|---|---|
-| **T2-PIXEL** | PIXEL | Panoramic Pixel Art Pack: Modular track/scenery tiles (Ch.1 Clover Valley & Ch.2 Misty Harbour, `160×136`), Willowbrook Home Depot (Tier 1–2, empty bench `36×16`), 6 Destination Outposts (`260×136`), Pip Option A animations (`32×32`) + 3 Ch.1–2 NPCs, 2 Locomotives (`56×36`) + 4 Carriages (`42×26`), 8 Diorama Props, weather/time-of-day layers (`y < 128`), 6 Postcards (`392×160` + variants). | T1-NOVA (`docs/commercial-gdd-v2.md` dimensions & palette) | Crisp integer-friendly transparent PNGs (`Nearest`, `#3B2330` outline + top highlights) matching panoramic `136px` strip height; zero clipping into `y=128..135` taskbar safe zone; preview sheets attached for ATLAS review; upgrading to true 16-bit cozy commercial quality (no flat procedural shapes). | **DONE (Upgraded v0.3.0-commercial-ui)** |
-| **T2-CIPHER** | CIPHER | Core Systems & Control Drawer UI: RouteRunner, Auto-Dispatch Loop, Economy (Coins/Stamps/Rep), Consist Builder (visual train + cars across panoramic track), Trackside Event Manager, Depot Decor placement, Postcard Album, Focus Express Timer, Audio Mixer, `save_v2.json` atomic save/migration. | T1-NOVA, T1-ORION | Full Chapter 1 & 2 playable loop on panoramic desktop; automated unit/headless tests passing; clean commit on integration repo. | **QUEUED** |
-
----
-
-## Wave 3 — Narrative, QA Certification & Release *(BLOCKED ON WAVE 2)*
-
-| ID | Owner | Deliverable | Dependencies | Acceptance Criteria | Status |
-|---|---|---|---|---|---|
-| **T3-MUSE** | MUSE | Complete English Copy Pack: Onboarding lines, Chapter 1–2 Routes & Stops, 8+ Trackside Event dialogues & branching outcomes, 12 NPC visitor quips, 6 Dispatch Contracts, 6+ Postcards (12+ variants), Train Encyclopedia entries. | T1-NOVA, T2-CIPHER | Integrated English text files matching UI character budgets; tone consistent (warm, cozy, witty). | **QUEUED** |
-| **T3-SENTINEL** | SENTINEL | Commercial Vertical Slice QA Report: Real Windows 11 desktop verification (panoramic width, DPI scaling, multi-monitor, auto-hide taskbar, fullscreen app behavior, zero focus steal, multi-zone passthrough, full Ch.1–2 loop, save/load resilience, CPU/RAM idle footprint). | T2-CIPHER, T2-PIXEL, T3-MUSE, Candidate ZIP | Signed Pass/Fail report tied to exact commit SHA with repro steps & screen evidence if available. | **QUEUED** |
-| **T3-PHOENIX** | PHOENIX | Windows x64 Commercial Candidate & Release Build (`pips-desk-railway-0.2.0-...-win64.zip` + SHA-256 + `BUILD_MANIFEST.json` + icon/metadata + Steam/GDK packaging checklist). | T3-SENTINEL Pass | Clean reproducible build from QA-approved commit with verified checksum & smoke test. | **QUEUED** |
+| **TA1-NOVA** | NOVA | Stage A Design Spec (`docs/stage-a-spec.md`): beat-by-beat 0:00–5:00 storyboard, sprite scale audit on `400×96`, exact cutaway art list for PIXEL, English copy slots for MUSE, 2 tester save/reset presets, zero-steal-focus UX rules. | `docs/product-plan-v2.md`, `milestone-1` (`bdad035`) | Unambiguous Stage A spec; 2 side-by-side choice outcomes visually obvious without text; ready for PIXEL & CIPHER. | **IN PROGRESS** |
+| **TA1-ORION** | ORION | Stage A Architecture (`docs/stage-a-architecture.md`) on `prototype/stage-a-v2`: extending `milestone-1` `400×96` shell safely (no focus steal, tray, click-through, DPI 100%/150%, fullscreen/disconnect monitor recovery, hidden stops redraw), event state machine (`01–02`), crash-safe atomic save (after oven placement & near reward without duplication), 2 tester save presets + QA fast-trip. | `docs/product-plan-v2.md`, `milestone-1` (`bdad035`) | Architecture & sprite-readability plan verified on `milestone-1`; no unbuilt C++ DLL blocker. | **IN PROGRESS** |
+| **TA2-PIXEL** | PIXEL | Stage A Cutaway & Event Art Pack: cutaway bakery carriage (interior Nell baking loop, Left/Right oven slots, Cream/Red awning), runaway roll + Pip tail-catch + open suitcase, Dock Bell prop, 2 Roof Sparrows prop, visual choice badges (readable at 1:1 on light & dark desktop, 100% & 150% DPI). | TA1-NOVA, TA1-ORION | Pixel-crisp PNGs verified at 1:1 on light (`#FFFFFF`) and dark (`#1B1D24`) backgrounds; choice difference obvious side-by-side without text. | **QUEUED (After TA1)** |
+| **TA2-CIPHER** | CIPHER | Stage A Playable Implementation on `prototype/stage-a-v2`: `01 · The Runaway Roll` + `02 · Two Breakfasts`, oven drag/drop + `Place Oven` keyboard button, Cream/Red awning, 30s trip + QA fast-forward, visual bell vs sparrows outcomes, atomic crash-safe save, 2 tester saves/reset paths, replay key beat from ticket, automated tests. | TA1-NOVA, TA1-ORION, TA2-PIXEL | Full 5–8 min Stage A loop playable on Windows; zero focus steal; atomic save recovery verified; Godot tests passing. | **QUEUED (After TA1+PIXEL)** |
+| **TA3-MUSE** | MUSE | Stage A English Copy Pack: Nell's prompt (`"I brought the oven. I seem to have forgotten the bakery."`), concise visual/tooltip English copy, ticket book replay captions, English UI labels fitting Stage A budgets. | TA1-NOVA, TA2-CIPHER | 100% natural, warm English player-facing text; zero untranslated strings. | **QUEUED (After TA2-CIPHER)** |
+| **TA3-SENTINEL** | SENTINEL | Stage A Real-Desktop QA Certification: verify 100%/150% DPI light/dark, focus retention while typing, click-through, tray open/quit, fullscreen + unplug 2nd monitor recovery, kill-app recovery after oven & near reward (no duplicate), hidden stops rendering, 2 distinct choice screenshots + hardware spec log. | TA2-CIPHER, TA3-MUSE | Signed Pass/Fail report with commit SHA, hardware specs, and desktop screenshots of both outcomes. | **QUEUED (After TA3-MUSE)** |
+| **TA3-PHOENIX** | PHOENIX | Stage A Windows ZIP & Media Pack: reproducible Windows x64 ZIP + commit SHA + build manifest; support capturing 8s silent clip + 5-min uncut play clip + 2 side-by-side choice screenshots on real desktop. | TA3-SENTINEL Pass | Runnable Windows ZIP verified from QA-approved commit on `prototype/stage-a-v2`. | **QUEUED (After TA3-SENTINEL)** |
