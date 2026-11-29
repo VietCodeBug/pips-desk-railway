@@ -58,13 +58,15 @@ text = "Build Bakery"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(24, 22)
 focus_mode = 0
+tooltip_text = "Close"
 text = "X"
 
 [node name="PopBody" type="Label" parent="Frame/Margin/Box"]
 unique_name_in_owner = true
 theme_override_colors/font_color = Color(0.231, 0.137, 0.188, 1)
 theme_override_font_sizes/font_size = 12
-text = "I brought the oven. I seem to have forgotten the bakery."
+text = "I brought the oven. I seem to have forgotten the bakery.
+Place the oven left or right"
 autowrap_mode = 3
 
 [node name="PopOvenRow" type="HBoxContainer" parent="Frame/Margin/Box"]
@@ -76,12 +78,14 @@ theme_override_constants/separation = 8
 unique_name_in_owner = true
 size_flags_horizontal = 3
 focus_mode = 0
+tooltip_text = "Set the baker's oven on the doorway side"
 text = "Place Oven (Left)"
 
 [node name="PopOvenRight" type="Button" parent="Frame/Margin/Box/PopOvenRow"]
 unique_name_in_owner = true
 size_flags_horizontal = 3
 focus_mode = 0
+tooltip_text = "Set the baker's oven on the engine side"
 text = "Place Oven (Right)"
 
 [node name="PopAwningRow" type="HBoxContainer" parent="Frame/Margin/Box"]
@@ -93,12 +97,14 @@ theme_override_constants/separation = 8
 unique_name_in_owner = true
 size_flags_horizontal = 3
 focus_mode = 0
+tooltip_text = "Mount the butter-cream awning and couple the carriage"
 text = "Cream Awning"
 
 [node name="PopAwningRed" type="Button" parent="Frame/Margin/Box/PopAwningRow"]
 unique_name_in_owner = true
 size_flags_horizontal = 3
 focus_mode = 0
+tooltip_text = "Mount the berry-red awning and couple the carriage"
 text = "Red Awning"
 
 [node name="PopChoiceRow" type="HBoxContainer" parent="Frame/Margin/Box"]
@@ -110,6 +116,7 @@ theme_override_constants/separation = 8
 unique_name_in_owner = true
 size_flags_horizontal = 3
 focus_mode = 0
+tooltip_text = "Hang a landing bell at the pier"
 text = "Dock Keeper"
 icon = ExtResource("1")
 
@@ -117,6 +124,7 @@ icon = ExtResource("1")
 unique_name_in_owner = true
 size_flags_horizontal = 3
 focus_mode = 0
+tooltip_text = "Share broken loaves with sparrows"
 text = "Feed the Birds"
 icon = ExtResource("2")
 
@@ -138,10 +146,12 @@ theme_override_constants/separation = 6
 unique_name_in_owner = true
 size_flags_horizontal = 3
 focus_mode = 0
+tooltip_text = "Move the loaf tray to the doorway for Pip"
 text = "Share Crumbs at Door"
 
 [node name="PopSwapOven" type="Button" parent="Frame/Margin/Box/PopPostRow"]
 unique_name_in_owner = true
 size_flags_horizontal = 3
 focus_mode = 0
+tooltip_text = "Switch the oven and counter sides"
 text = "Move Oven Side"

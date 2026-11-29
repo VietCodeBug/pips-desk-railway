@@ -34,6 +34,7 @@ theme_override_constants/separation = 7
 [node name="State" type="Label" parent="Panel/Padding/Scroll/Actions"]
 unique_name_in_owner = true
 horizontal_alignment = 1
+autowrap_mode = 3
 text = "A letter is waiting"
 
 [node name="NellPrompt" type="Label" parent="Panel/Padding/Scroll/Actions"]
@@ -54,6 +55,7 @@ theme_override_constants/separation = 6
 
 [node name="BtnBuildBakery" type="Button" parent="Panel/Padding/Scroll/Actions/StageActions"]
 unique_name_in_owner = true
+tooltip_text = "Help Nell set up her bakery carriage"
 text = "Build Bakery"
 
 [node name="OvenRow" type="HBoxContainer" parent="Panel/Padding/Scroll/Actions/StageActions"]
@@ -62,11 +64,13 @@ theme_override_constants/separation = 6
 [node name="BtnOvenLeft" type="Button" parent="Panel/Padding/Scroll/Actions/StageActions/OvenRow"]
 unique_name_in_owner = true
 size_flags_horizontal = 3
+tooltip_text = "Set the baker's oven on the doorway side"
 text = "Place Oven (Left)"
 
 [node name="BtnOvenRight" type="Button" parent="Panel/Padding/Scroll/Actions/StageActions/OvenRow"]
 unique_name_in_owner = true
 size_flags_horizontal = 3
+tooltip_text = "Set the baker's oven on the engine side"
 text = "Place Oven (Right)"
 
 [node name="AwningRow" type="HBoxContainer" parent="Panel/Padding/Scroll/Actions/StageActions"]
@@ -75,11 +79,13 @@ theme_override_constants/separation = 6
 [node name="BtnAwningCream" type="Button" parent="Panel/Padding/Scroll/Actions/StageActions/AwningRow"]
 unique_name_in_owner = true
 size_flags_horizontal = 3
+tooltip_text = "Mount the butter-cream awning and couple the carriage"
 text = "Cream Awning"
 
 [node name="BtnAwningRed" type="Button" parent="Panel/Padding/Scroll/Actions/StageActions/AwningRow"]
 unique_name_in_owner = true
 size_flags_horizontal = 3
+tooltip_text = "Mount the berry-red awning and couple the carriage"
 text = "Red Awning"
 
 [node name="ChoicePrompt" type="Label" parent="Panel/Padding/Scroll/Actions/StageActions"]
@@ -93,17 +99,27 @@ theme_override_constants/separation = 6
 [node name="BtnChoiceDock" type="Button" parent="Panel/Padding/Scroll/Actions/StageActions/ChoiceRow"]
 unique_name_in_owner = true
 size_flags_horizontal = 3
+tooltip_text = "Hang a landing bell at the pier"
 text = "Dock Keeper"
 icon = ExtResource("1")
 
 [node name="BtnChoiceBirds" type="Button" parent="Panel/Padding/Scroll/Actions/StageActions/ChoiceRow"]
 unique_name_in_owner = true
 size_flags_horizontal = 3
+tooltip_text = "Share broken loaves with sparrows"
 text = "Feed the Birds"
 icon = ExtResource("2")
 
+[node name="ChoiceSub" type="Label" parent="Panel/Padding/Scroll/Actions/StageActions"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "Dock Keeper: Hang a landing bell · Birds: Share broken loaves"
+
 [node name="BtnSendFirstRun" type="Button" parent="Panel/Padding/Scroll/Actions/StageActions"]
 unique_name_in_owner = true
+tooltip_text = "Dispatch the train for its first bakery run"
 text = "Send First Run (30s)"
 
 [node name="PostPlayRow" type="HBoxContainer" parent="Panel/Padding/Scroll/Actions/StageActions"]
@@ -112,11 +128,13 @@ theme_override_constants/separation = 6
 [node name="BtnTrayDoor" type="Button" parent="Panel/Padding/Scroll/Actions/StageActions/PostPlayRow"]
 unique_name_in_owner = true
 size_flags_horizontal = 3
+tooltip_text = "Move the loaf tray to the doorway for Pip"
 text = "Share Crumbs at Door"
 
 [node name="BtnSwapOven" type="Button" parent="Panel/Padding/Scroll/Actions/StageActions/PostPlayRow"]
 unique_name_in_owner = true
 size_flags_horizontal = 3
+tooltip_text = "Switch the oven and counter sides"
 text = "Move Oven Side"
 
 [node name="TicketBook" type="VBoxContainer" parent="Panel/Padding/Scroll/Actions"]
@@ -139,6 +157,7 @@ clip_text = true
 
 [node name="BtnReplay01" type="Button" parent="Panel/Padding/Scroll/Actions/TicketBook/Row01"]
 unique_name_in_owner = true
+tooltip_text = "Replay Nell's arrival and runaway loaf"
 text = "Replay"
 
 [node name="Row02" type="HBoxContainer" parent="Panel/Padding/Scroll/Actions/TicketBook"]
@@ -151,20 +170,24 @@ clip_text = true
 
 [node name="BtnReplay02" type="Button" parent="Panel/Padding/Scroll/Actions/TicketBook/Row02"]
 unique_name_in_owner = true
+tooltip_text = "Replay the first trip return"
 text = "Replay"
 
 [node name="SepWindow" type="HSeparator" parent="Panel/Padding/Scroll/Actions"]
 
 [node name="Mode" type="Button" parent="Panel/Padding/Scroll/Actions"]
 unique_name_in_owner = true
+tooltip_text = "Let clicks pass through the station to your desktop"
 text = "Click-Through Mode"
 
 [node name="Display" type="Button" parent="Panel/Padding/Scroll/Actions"]
 unique_name_in_owner = true
+tooltip_text = "Move the station to another monitor"
 text = "Next Display"
 
 [node name="Anchor" type="OptionButton" parent="Panel/Padding/Scroll/Actions"]
 unique_name_in_owner = true
+tooltip_text = "Choose where the station rests along the taskbar"
 
 [node name="QASection" type="VBoxContainer" parent="Panel/Padding/Scroll/Actions"]
 unique_name_in_owner = true

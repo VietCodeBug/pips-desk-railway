@@ -34,6 +34,7 @@ enum Menu { OPEN, HIDE, THROUGH, SOUND, QUIT }
 @onready var btn_awning_cream: Button = controls.get_node("%BtnAwningCream")
 @onready var btn_awning_red: Button = controls.get_node("%BtnAwningRed")
 @onready var choice_prompt_label: Label = controls.get_node("%ChoicePrompt")
+@onready var choice_sub_label: Label = controls.get_node("%ChoiceSub")
 @onready var btn_choice_dock: Button = controls.get_node("%BtnChoiceDock")
 @onready var btn_choice_birds: Button = controls.get_node("%BtnChoiceBirds")
 @onready var btn_send_first_run: Button = controls.get_node("%BtnSendFirstRun")
@@ -714,11 +715,11 @@ func _sync_action_popover() -> void:
 	match step:
 		"EVT01_ARRIVAL", "EVT01_PLACE_OVEN":
 			pop_title.text = "Build Bakery"
-			pop_body.text = "I brought the oven. I seem to have forgotten the bakery.\nPlace the oven left or right:"
+			pop_body.text = "I brought the oven. I seem to have forgotten the bakery.\nPlace the oven left or right"
 			pop_oven_row.visible = true
 		"EVT01_AWNING_AND_COUPLE":
 			pop_title.text = "Pick Awning"
-			pop_body.text = "Pick a bakery awning to couple the carriage:"
+			pop_body.text = "Pick a bakery awning to couple the carriage."
 			pop_awning_row.visible = true
 		"EVT02_CHOOSE_DELIVERY":
 			pop_title.text = "Two Breakfasts"
@@ -727,7 +728,7 @@ func _sync_action_popover() -> void:
 			pop_choice_sub.visible = true
 		"EVT02_TRIP_30S":
 			pop_title.text = "First Run"
-			pop_body.text = "First run · Baking..."
+			pop_body.text = "Nell is baking while Pip watches the line."
 		"STAGE_A_POST_PLAY":
 			pop_title.text = "Nell's Bakery"
 			pop_body.text = "Move the loaf tray or rearrange the oven anytime."
@@ -777,8 +778,8 @@ func _sync_controls() -> void:
 			nell_prompt_label.text = "Nell is baking while Pip watches the line."
 		"STAGE_A_POST_PLAY":
 			var outcome := "Landing Bell hung at the station" if stage_a.delivery_choice() == "dock_keeper" else "Two sparrows perched on the roof"
-			state_label.text = "Stage A Complete · " + outcome
-			nell_prompt_label.text = "Pip + Nell are settled on the line."
+			state_label.text = "Nell's Bakery · " + outcome
+			nell_prompt_label.text = "Pip and Nell are settled on the line."
 
 	btn_build_bakery.visible = step == "EVT01_ARRIVAL"
 	var show_oven := step in ["EVT01_PLACE_OVEN", "EVT01_AWNING_AND_COUPLE"]
@@ -787,12 +788,13 @@ func _sync_controls() -> void:
 	btn_awning_cream.get_parent().visible = show_awning
 	var show_choice := step == "EVT02_CHOOSE_DELIVERY"
 	choice_prompt_label.visible = show_choice
+	choice_sub_label.visible = show_choice
 	btn_choice_dock.get_parent().visible = show_choice
 	btn_send_first_run.visible = show_choice
 	if show_choice:
 		var chosen := stage_a.delivery_choice()
-		btn_choice_dock.text = "[Selected] Dock Keeper" if chosen == "dock_keeper" else "Dock Keeper"
-		btn_choice_birds.text = "[Selected] Feed the Birds" if chosen == "birds" else "Feed the Birds"
+		btn_choice_dock.text = "Selected: Dock Keeper" if chosen == "dock_keeper" else "Dock Keeper"
+		btn_choice_birds.text = "Selected: Feed the Birds" if chosen == "birds" else "Feed the Birds"
 		btn_send_first_run.disabled = not (chosen in ["dock_keeper", "birds"])
 		btn_send_first_run.text = ("Send First Run (2s)" if stage_a.fast_trip else "Send First Run (30s)")
 
