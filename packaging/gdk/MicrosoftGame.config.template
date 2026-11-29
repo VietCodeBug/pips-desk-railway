@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Template MicrosoftGame.config for Pip's Desk Railway (PC-only, non-Xbox-Services).
+  Schema reference: Microsoft GDK configVersion="1" (mandatory since Oct 2023 GDK).
+  Replace all __PLACEHOLDER__ tokens using Partner Center -> Product Identity values
+  before running makepkg pack / validate.
+
+  NOTE: Intentionally omits <MSAAppId>, <TitleId>, and <ExtendedAttributeList>
+  because this title does not use Xbox Live / Xbox services.
+-->
+<Game configVersion="1">
+  <!-- 4th version digit is reserved for Microsoft Store; cannot be 0.0.0.0 -->
+  <Identity Name="__PARTNER_CENTER_IDENTITY_NAME__"
+            Publisher="__PARTNER_CENTER_PUBLISHER_CN__"
+            Version="0.1.0.0" />
+
+  <!-- Populate from Partner Center Product Identity before Store/licensing tests -->
+  <StoreId>__PARTNER_CENTER_STORE_ID__</StoreId>
+
+  <ExecutableList>
+    <Executable Name="pips-desk-railway.exe"
+                TargetDeviceFamily="PC"
+                Architecture="x64"
+                Id="Game" />
+  </ExecutableList>
+
+  <!--
+    Required PNG assets inside package root (PIXEL / release prep):
+      Assets\StoreLogo.png  : 100x100 px
+      Assets\Logo.png       : 150x150 px
+      Assets\SmallLogo.png  : 44x44 px
+    SplashScreenImage (1920x1080) is optional for PC-only titles.
+  -->
+  <ShellVisuals DefaultDisplayName="Pip's Desk Railway"
+                PublisherDisplayName="__PUBLISHER_DISPLAY_NAME__"
+                StoreLogo="Assets\StoreLogo.png"
+                Square150x150Logo="Assets\Logo.png"
+                Square44x44Logo="Assets\SmallLogo.png"
+                Description="A tiny mail train that lives just above your Windows taskbar."
+                ForegroundText="light"
+                BackgroundColor="#2B211E" />
+</Game>
