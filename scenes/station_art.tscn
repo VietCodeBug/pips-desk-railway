@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/station_art.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/preview/station.png" id="2"]
+[ext_resource type="Texture2D" path="res://art/preview/train.png" id="3"]
+[ext_resource type="Texture2D" path="res://art/preview/mailbox_mail.png" id="4"]
+[ext_resource type="Texture2D" path="res://art/preview/loaf.png" id="5"]
+
+[sub_resource type="StyleBoxFlat" id="Pill"]
+bg_color = Color(1, 0.973, 0.922, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.231, 0.137, 0.188, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+anti_aliasing = false
+
+[node name="StationArt" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1")
+
+[node name="Platform" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+centered = false
+
+[node name="Train" type="Sprite2D" parent="."]
+position = Vector2(176, 40)
+texture = ExtResource("3")
+centered = false
+
+[node name="Mailbox" type="Sprite2D" parent="."]
+position = Vector2(112, 34)
+texture = ExtResource("4")
+centered = false
+
+[node name="Loaf" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(32, 53)
+texture = ExtResource("5")
+centered = false
+
+[node name="Pill" type="Panel" parent="."]
+offset_left = 96.0
+offset_top = 10.0
+offset_right = 176.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Pill")
+
+[node name="Text" type="Label" parent="Pill"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.231, 0.137, 0.188, 1)
+theme_override_font_sizes/font_size = 10
+text = "Open Mail"
+horizontal_alignment = 1
+vertical_alignment = 1
