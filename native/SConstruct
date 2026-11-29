@@ -1,0 +1,7 @@
+import os
+
+# Point at godot-cpp tag godot-4.5-stable, also compatible with Godot 4.7.2.
+bindings = os.environ["GODOT_CPP_DIR"]
+env = SConscript(os.path.join(bindings, "SConstruct"))
+env.Append(LIBS=["user32", "gdi32", "dwmapi", "shell32"])
+Default(env.SharedLibrary("../addons/pip_station/pip_layer", ["pip_layer.cpp"]))

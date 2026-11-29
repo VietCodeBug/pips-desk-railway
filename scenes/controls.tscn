@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[node name="Controls" type="Window"]
+title = "Pip's Desk Railway - Controls"
+visible = false
+force_native = true
+unresizable = true
+always_on_top = true
+size = Vector2i(440, 340)
+content_scale_size = Vector2i(440, 340)
+content_scale_mode = 1
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Padding" type="MarginContainer" parent="Panel"]
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_top = 7
+theme_override_constants/margin_bottom = 7
+
+[node name="Actions" type="VBoxContainer" parent="Panel/Padding"]
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="State" type="Label" parent="Panel/Padding/Actions"]
+unique_name_in_owner = true
+horizontal_alignment = 1
+text = "A letter is waiting"
+
+[node name="Send" type="Button" parent="Panel/Padding/Actions"]
+unique_name_in_owner = true
+text = "Send Test Train (8 seconds)"
+
+[node name="Mode" type="Button" parent="Panel/Padding/Actions"]
+unique_name_in_owner = true
+text = "Click-Through Mode"
+
+[node name="Display" type="Button" parent="Panel/Padding/Actions"]
+unique_name_in_owner = true
+text = "Next Display"
+
+[node name="Anchor" type="OptionButton" parent="Panel/Padding/Actions"]
+unique_name_in_owner = true

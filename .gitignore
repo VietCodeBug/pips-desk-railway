@@ -1,2 +1,6 @@
 /.godot/
 /build/
+/native/.sconsign.dblite
+/native/*.o
+/addons/pip_station/*.a
+/addons/pip_station/*.lib

@@ -164,7 +164,13 @@ $PayloadDir = Join-Path $StageRoot "pips-desk-railway"
 $IsolatedAppData = Join-Path $BuildRoot ".godot-appdata"
 
 if (Test-Path $StageRoot) {
-    Remove-Item $StageRoot -Recurse -Force
+    $resolvedStage = (Resolve-Path -LiteralPath $StageRoot).Path
+    $stageParent = (Resolve-Path -LiteralPath (Join-Path $BuildRoot "stage")).Path
+    $stageInfo = Get-Item -LiteralPath $resolvedStage
+    if ((Split-Path -Parent $resolvedStage) -ne $stageParent -or $stageInfo.Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)) {
+        throw "Unexpected staging directory: $resolvedStage"
+    }
+    Remove-Item -LiteralPath $resolvedStage -Recurse -Force
 }
 New-Item -ItemType Directory -Force -Path $PayloadDir | Out-Null
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
@@ -174,7 +180,26 @@ $tplResult = Ensure-ExportTemplates -ExplicitTemplateDir $TemplateDir -StagingAp
 $ExeName = "pips-desk-railway.exe"
 $ExePath = Join-Path $PayloadDir $ExeName
 $PckPath = Join-Path $PayloadDir "pips-desk-railway.pck"
+$OverlaySourceDll = Join-Path $RepoRoot "addons\pip_station\pip_layer.dll"
+$OverlayDll = Join-Path $PayloadDir "pip_layer.dll"
 $RelExportPath = "build/stage/$BuildName/pips-desk-railway/$ExeName"
+
+if (-not (Test-Path -LiteralPath $OverlaySourceDll -PathType Leaf)) {
+    throw "Build the x64 station GDExtension (pip_layer.dll) before exporting."
+}
+
+# Load the overlay GDExtension at startup on the first headless export.
+$cache = Join-Path $RepoRoot ".godot"
+$extensionList = Join-Path $cache "extension_list.cfg"
+$stationExtension = "res://addons/pip_station/pip_layer.gdextension"
+$extensions = @()
+if (Test-Path -LiteralPath $extensionList) {
+    $extensions = @([IO.File]::ReadAllLines($extensionList))
+}
+if ($extensions -notcontains $stationExtension) {
+    [IO.Directory]::CreateDirectory($cache) | Out-Null
+    [IO.File]::WriteAllLines($extensionList, [string[]]($extensions + $stationExtension))
+}
 
 $exportFlag = if ($Mode -eq "debug") { "--export-debug" } else { "--export-release" }
 
@@ -199,14 +224,33 @@ if (-not (Test-Path $ExePath -PathType Leaf)) {
 if (-not (Test-Path $PckPath -PathType Leaf)) {
     throw "Export succeeded but PCK file not found at $PckPath"
 }
+if (-not (Test-Path -LiteralPath $OverlayDll -PathType Leaf)) {
+    throw "Export succeeded but the overlay DLL is missing at $OverlayDll"
+}
+
+if (-not ("Pips.PEManifest" -as [type])) {
+    $manifestSource = Join-Path $PSScriptRoot "PEManifest.cs"
+    if ($PSVersionTable.PSEdition -eq "Desktop") {
+        Add-Type -Path $manifestSource -ReferencedAssemblies "System.Xml.dll"
+    } else {
+        Add-Type -Path $manifestSource
+    }
+}
+[Pips.PEManifest]::SetPerMonitorV2($ExePath)
+Write-Host "[Export] Read back PerMonitorV2 from the Windows executable."
+Copy-Item -LiteralPath (Join-Path $RepoRoot "licenses") -Destination $PayloadDir -Recurse
 
 if ($SmokeTest) {
     Write-Host "[SmokeTest] Launching $ExeName --headless --quit-after 3 ..."
-    $proc = Start-Process -FilePath $ExePath -ArgumentList "--headless", "--quit-after", "3" -Wait -PassThru -NoNewWindow
+    $smokeLog = Join-Path $StageRoot "smoke.log"
+    $proc = Start-Process -FilePath $ExePath -ArgumentList "--headless", "--quit-after", "3", "--log-file", ('"' + $smokeLog + '"'), "--", "--check-overlay-extension" -Wait -PassThru -WindowStyle Hidden
     if ($proc.ExitCode -ne 0) {
         throw "Smoke test failed with exit code $($proc.ExitCode)."
     }
-    Write-Host "[SmokeTest] Passed (exit code 0)."
+    if (-not (Test-Path -LiteralPath $smokeLog) -or -not (Select-String -LiteralPath $smokeLog -SimpleMatch "Overlay extension verified." -Quiet)) {
+        throw "Smoke test did not reach the overlay scene."
+    }
+    Write-Host "[SmokeTest] Passed (exit code 0, overlay extension verified)."
 }
 
 # Generate README-RUN.txt
@@ -219,21 +263,18 @@ Godot Version: $GodotVersionOutput
 
 HOW TO RUN
 ----------
-1. Extract the entire 'pips-desk-railway' folder (keep .exe and .pck together).
+1. Extract the entire 'pips-desk-railway' folder (keep .exe, .pck and pip_layer.dll together).
 2. Double-click 'pips-desk-railway.exe'.
-   Note: If Windows SmartScreen warns about an unrecognized app (unsigned dev/QA build),
-   click "More info" -> "Run anyway".
 
 HOW TO EXIT
 -----------
-- Standard build with tray icon: Right-click the Pip's Desk Railway tray icon -> Quit.
-- Early M1 draft (if tray menu is not yet integrated): Select the window and press Alt+F4,
-  or close it from Task Manager (pips-desk-railway.exe).
+- Right-click the Pip's Desk Railway tray icon -> Quit Game.
 
 FILES
 -----
 - pips-desk-railway.exe : Application executable
 - pips-desk-railway.pck : Packed game assets and scripts
+- pip_layer.dll        : Windows overlay extension
 - BUILD_MANIFEST.json   : Exact commit, Godot version, build timestamp, and file SHA-256 hashes
 "@
 Set-Content -Path (Join-Path $PayloadDir "README-RUN.txt") -Value $readmeContent -Encoding UTF8
@@ -241,6 +282,7 @@ Set-Content -Path (Join-Path $PayloadDir "README-RUN.txt") -Value $readmeContent
 # Compute artifact hashes for manifest
 $exeHash = (Get-FileHash -Path $ExePath -Algorithm SHA256).Hash.ToLowerInvariant()
 $pckHash = (Get-FileHash -Path $PckPath -Algorithm SHA256).Hash.ToLowerInvariant()
+$dllHash = (Get-FileHash -LiteralPath $OverlayDll -Algorithm SHA256).Hash.ToLowerInvariant()
 $readmeHash = (Get-FileHash -Path (Join-Path $PayloadDir "README-RUN.txt") -Algorithm SHA256).Hash.ToLowerInvariant()
 
 $manifest = [ordered]@{
@@ -260,6 +302,7 @@ $manifest = [ordered]@{
     files            = @(
         [ordered]@{ name = $ExeName; size_bytes = (Get-Item $ExePath).Length; sha256 = $exeHash },
         [ordered]@{ name = "pips-desk-railway.pck"; size_bytes = (Get-Item $PckPath).Length; sha256 = $pckHash },
+        [ordered]@{ name = "pip_layer.dll"; size_bytes = (Get-Item $OverlayDll).Length; sha256 = $dllHash },
         [ordered]@{ name = "README-RUN.txt"; size_bytes = (Get-Item (Join-Path $PayloadDir "README-RUN.txt")).Length; sha256 = $readmeHash }
     )
 }
