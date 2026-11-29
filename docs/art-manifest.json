@@ -28,8 +28,8 @@
       460
     ]
   },
-  "total_entries": 153,
-  "total_png_files_verified": 212,
+  "total_entries": 154,
+  "total_png_files_verified": 213,
   "assets": [
     {
       "id": "pip_idle",
@@ -2464,6 +2464,25 @@
         0
       ],
       "notes": "Visual choice card icon for Feed the Birds"
+    },
+    {
+      "id": "station_base_clean",
+      "category": "stage_a",
+      "single": "stage_a/station_base_clean.png",
+      "frame_size": [
+        400,
+        96
+      ],
+      "sheet_size": [
+        400,
+        96
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "notes": "Clean Stage A station backdrop derived from art/preview/station.png with baked-in shelter Pip and small left bell removed; 0px in y=88..95"
     }
   ],
   "stage_a_version": "1.0.0-stage-a"
