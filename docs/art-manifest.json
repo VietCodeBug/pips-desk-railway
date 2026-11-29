@@ -28,7 +28,7 @@
       460
     ]
   },
-  "total_entries": 136,
+  "total_entries": 153,
   "total_png_files_verified": 212,
   "assets": [
     {
@@ -2141,6 +2141,330 @@
         24
       ],
       "notes": "Floating hover indicator badge for outpost"
+    },
+    {
+      "id": "car_bakery_cutaway_shell",
+      "category": "stage_a",
+      "single": "stage_a/car_bakery_cutaway_shell.png",
+      "frame_size": [
+        96,
+        46
+      ],
+      "sheet_size": [
+        96,
+        46
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "notes": "Cutaway bakery carriage shell (400x96 Stage A)"
+    },
+    {
+      "id": "car_bakery_wheels_sheet",
+      "category": "stage_a",
+      "sheet": "stage_a/car_bakery_wheels_sheet.png",
+      "frame_size": [
+        96,
+        10
+      ],
+      "sheet_size": [
+        384,
+        10
+      ],
+      "frame_count": 4,
+      "anchor": [
+        0,
+        0
+      ],
+      "notes": "Rolling wheel + rod overlay at y_local=36..45"
+    },
+    {
+      "id": "car_awning_cream",
+      "category": "stage_a",
+      "single": "stage_a/car_awning_cream.png",
+      "frame_size": [
+        96,
+        14
+      ],
+      "sheet_size": [
+        96,
+        14
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "notes": "Cream & tan scalloped bakery awning"
+    },
+    {
+      "id": "car_awning_red",
+      "category": "stage_a",
+      "single": "stage_a/car_awning_red.png",
+      "frame_size": [
+        96,
+        14
+      ],
+      "sheet_size": [
+        96,
+        14
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "notes": "Berry-red & cream scalloped bakery awning"
+    },
+    {
+      "id": "interior_oven_sheet",
+      "category": "stage_a",
+      "sheet": "stage_a/interior_oven_sheet.png",
+      "frame_size": [
+        32,
+        28
+      ],
+      "sheet_size": [
+        128,
+        28
+      ],
+      "frame_count": 4,
+      "anchor": [
+        0,
+        0
+      ],
+      "notes": "Brick baker oven (frame 0 idle, frames 1-3 glowing hearth + steam)"
+    },
+    {
+      "id": "interior_prep_table",
+      "category": "stage_a",
+      "sheet": "stage_a/interior_prep_table.png",
+      "frame_size": [
+        32,
+        28
+      ],
+      "sheet_size": [
+        64,
+        28
+      ],
+      "frame_count": 2,
+      "anchor": [
+        0,
+        0
+      ],
+      "notes": "Baker prep counter (frame 0 flour/bowl, frame 1 golden loaf tray)"
+    },
+    {
+      "id": "nell_bake_loop_sheet",
+      "category": "stage_a",
+      "sheet": "stage_a/nell_bake_loop_sheet.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "sheet_size": [
+        192,
+        32
+      ],
+      "frame_count": 6,
+      "anchor": [
+        16,
+        32
+      ],
+      "notes": "Nell 1:1 baking inside cutaway carriage"
+    },
+    {
+      "id": "nell_step_down_sheet",
+      "category": "stage_a",
+      "sheet": "stage_a/nell_step_down_sheet.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "sheet_size": [
+        128,
+        32
+      ],
+      "frame_count": 4,
+      "anchor": [
+        16,
+        32
+      ],
+      "notes": "Nell stepping down beside open suitcase"
+    },
+    {
+      "id": "nell_serve_door_sheet",
+      "category": "stage_a",
+      "sheet": "stage_a/nell_serve_door_sheet.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "sheet_size": [
+        128,
+        32
+      ],
+      "frame_count": 4,
+      "anchor": [
+        16,
+        32
+      ],
+      "notes": "Nell leaning at left doorway dropping crumbs for Pip"
+    },
+    {
+      "id": "pip_tail_block_sheet",
+      "category": "stage_a",
+      "sheet": "stage_a/pip_tail_block_sheet.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "sheet_size": [
+        128,
+        32
+      ],
+      "frame_count": 4,
+      "anchor": [
+        16,
+        32
+      ],
+      "notes": "Pip Option A blocking runaway loaf with tail"
+    },
+    {
+      "id": "pip_crumb_happy_sheet",
+      "category": "stage_a",
+      "sheet": "stage_a/pip_crumb_happy_sheet.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "sheet_size": [
+        128,
+        32
+      ],
+      "frame_count": 4,
+      "anchor": [
+        16,
+        32
+      ],
+      "notes": "Pip Option A happily eating bread crumbs by doorway"
+    },
+    {
+      "id": "prop_suitcase_open",
+      "category": "stage_a",
+      "single": "stage_a/prop_suitcase_open.png",
+      "frame_size": [
+        20,
+        16
+      ],
+      "sheet_size": [
+        20,
+        16
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "notes": "Popped-open leather suitcase with spilled flour cloth"
+    },
+    {
+      "id": "loaf_roll_sheet",
+      "category": "stage_a",
+      "sheet": "stage_a/loaf_roll_sheet.png",
+      "frame_size": [
+        16,
+        12
+      ],
+      "sheet_size": [
+        64,
+        12
+      ],
+      "frame_count": 4,
+      "anchor": [
+        8,
+        12
+      ],
+      "notes": "Rotating golden loaf rolling along platform"
+    },
+    {
+      "id": "prop_dock_bell_sheet",
+      "category": "stage_a",
+      "sheet": "stage_a/prop_dock_bell_sheet.png",
+      "frame_size": [
+        18,
+        22
+      ],
+      "sheet_size": [
+        72,
+        22
+      ],
+      "frame_count": 4,
+      "anchor": [
+        0,
+        0
+      ],
+      "notes": "Outcome A: Hanging brass Landing Bell on station eave (x=96, y=28)"
+    },
+    {
+      "id": "prop_roof_sparrows_sheet",
+      "category": "stage_a",
+      "sheet": "stage_a/prop_roof_sparrows_sheet.png",
+      "frame_size": [
+        36,
+        16
+      ],
+      "sheet_size": [
+        144,
+        16
+      ],
+      "frame_count": 4,
+      "anchor": [
+        0,
+        0
+      ],
+      "notes": "Outcome B: Two plump sparrows perched on carriage roof (x=236, y=12)"
+    },
+    {
+      "id": "icon_choice_dock_keeper",
+      "category": "stage_a",
+      "single": "stage_a/icon_choice_dock_keeper.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "sheet_size": [
+        32,
+        32
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "notes": "Visual choice card icon for Dock Keeper"
+    },
+    {
+      "id": "icon_choice_birds",
+      "category": "stage_a",
+      "single": "stage_a/icon_choice_birds.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "sheet_size": [
+        32,
+        32
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "notes": "Visual choice card icon for Feed the Birds"
     }
-  ]
+  ],
+  "stage_a_version": "1.0.0-stage-a"
 }
