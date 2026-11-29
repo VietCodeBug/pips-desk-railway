@@ -1,10 +1,10 @@
 {
   "pack_name": "pips-art-pack-v2",
-  "version": "0.2.0",
-  "scope": "Vertical Slice Ch.1 Clover Valley & Ch.2 Misty Harbour",
+  "version": "0.3.0-commercial-ui",
+  "scope": "Vertical Slice Ch.1 Clover Valley & Ch.2 Misty Harbour + Commercial UI & Interactive HUD Pack",
   "technical_spec": {
-    "format": "RGBA PNG (Nearest, zero anti-aliasing)",
-    "outline_hex": "#3B2330",
+    "format": "RGBA PNG (Nearest, zero anti-aliasing, medoid-snapped from 16-bit base art)",
+    "outline_hex": "#2C1B24",
     "top_rim_highlights": [
       "#FFF8EB",
       "#E07662",
@@ -20,10 +20,16 @@
       128,
       135
     ],
-    "taskbar_safe_buffer_verified_assets": 22
+    "taskbar_safe_buffer_verified_assets": 22,
+    "dark_mode_rim_contrast": "#807078 / #D9A05B / #FFF8EB",
+    "ui_parchment_hex": "#F5E9D3",
+    "ui_control_drawer_size": [
+      680,
+      460
+    ]
   },
-  "total_entries": 72,
-  "total_png_files_verified": 101,
+  "total_entries": 136,
+  "total_png_files_verified": 212,
   "assets": [
     {
       "id": "pip_idle",
@@ -1182,6 +1188,959 @@
       ],
       "frame_count": 1,
       "notes": "Postcard variant stamp badge: var_star_chart"
+    },
+    {
+      "id": "ui_drawer_frame",
+      "category": "ui_frame",
+      "single": "ui/frames/ui_drawer_frame.png",
+      "frame_size": [
+        64,
+        64
+      ],
+      "nine_slice_margins": [
+        14,
+        14,
+        14,
+        14
+      ],
+      "notes": "Control Drawer 680x460 9-slice oak + brass rivets + #F5E9D3 parchment frame"
+    },
+    {
+      "id": "ui_header_bar",
+      "category": "ui_frame",
+      "single": "ui/frames/ui_header_bar.png",
+      "frame_size": [
+        64,
+        48
+      ],
+      "nine_slice_margins": [
+        12,
+        10,
+        12,
+        10
+      ],
+      "notes": "Control Drawer 52px top walnut/brass header bar"
+    },
+    {
+      "id": "ui_card_normal",
+      "category": "ui_frame",
+      "single": "ui/frames/ui_card_normal.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "nine_slice_margins": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "notes": "Card panel normal state"
+    },
+    {
+      "id": "ui_card_hover",
+      "category": "ui_frame",
+      "single": "ui/frames/ui_card_hover.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "nine_slice_margins": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "notes": "Card panel hover state"
+    },
+    {
+      "id": "ui_card_selected",
+      "category": "ui_frame",
+      "single": "ui/frames/ui_card_selected.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "nine_slice_margins": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "notes": "Card panel selected state"
+    },
+    {
+      "id": "ui_card_locked",
+      "category": "ui_frame",
+      "single": "ui/frames/ui_card_locked.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "nine_slice_margins": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "notes": "Card panel locked state"
+    },
+    {
+      "id": "ui_event_modal_frame",
+      "category": "ui_frame",
+      "single": "ui/frames/ui_event_modal_frame.png",
+      "frame_size": [
+        64,
+        64
+      ],
+      "nine_slice_margins": [
+        14,
+        14,
+        14,
+        14
+      ],
+      "notes": "360px Trackside Event modal 9-slice frame with wax-seal corner accents"
+    },
+    {
+      "id": "ui_slot_empty",
+      "category": "ui_frame",
+      "single": "ui/frames/ui_slot_empty.png",
+      "frame_size": [
+        40,
+        40
+      ],
+      "nine_slice_margins": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "notes": "Recessed empty consist/decor slot"
+    },
+    {
+      "id": "ui_slot_filled",
+      "category": "ui_frame",
+      "single": "ui/frames/ui_slot_filled.png",
+      "frame_size": [
+        40,
+        40
+      ],
+      "nine_slice_margins": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "notes": "Lit filled consist/decor slot"
+    },
+    {
+      "id": "ui_tooltip_frame",
+      "category": "ui_frame",
+      "single": "ui/frames/ui_tooltip_frame.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "nine_slice_margins": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "notes": "High-contrast dark plum/brass tooltip 9-slice frame"
+    },
+    {
+      "id": "btn_primary",
+      "category": "ui_control",
+      "sheet": "ui/controls/btn_primary_sheet.png",
+      "frame_size": [
+        48,
+        28
+      ],
+      "sheet_size": [
+        192,
+        28
+      ],
+      "frame_count": 4,
+      "nine_slice_margins": [
+        8,
+        6,
+        8,
+        8
+      ],
+      "states": {
+        "normal": "ui/controls/btn_primary_normal.png",
+        "hover": "ui/controls/btn_primary_hover.png",
+        "pressed": "ui/controls/btn_primary_pressed.png",
+        "disabled": "ui/controls/btn_primary_disabled.png"
+      },
+      "notes": "Primary CTA button (Dispatch Train / Accept & Claim / Start Express Run)"
+    },
+    {
+      "id": "btn_secondary",
+      "category": "ui_control",
+      "sheet": "ui/controls/btn_secondary_sheet.png",
+      "frame_size": [
+        48,
+        26
+      ],
+      "sheet_size": [
+        192,
+        26
+      ],
+      "frame_count": 4,
+      "nine_slice_margins": [
+        8,
+        6,
+        8,
+        8
+      ],
+      "states": {
+        "normal": "ui/controls/btn_secondary_normal.png",
+        "hover": "ui/controls/btn_secondary_hover.png",
+        "pressed": "ui/controls/btn_secondary_pressed.png",
+        "disabled": "ui/controls/btn_secondary_disabled.png"
+      },
+      "notes": "Secondary oak/parchment action button"
+    },
+    {
+      "id": "btn_tab",
+      "category": "ui_control",
+      "sheet": "ui/controls/btn_tab_sheet.png",
+      "frame_size": [
+        48,
+        28
+      ],
+      "sheet_size": [
+        192,
+        28
+      ],
+      "frame_count": 4,
+      "nine_slice_margins": [
+        8,
+        6,
+        8,
+        6
+      ],
+      "states": {
+        "normal": "ui/controls/btn_tab_normal.png",
+        "hover": "ui/controls/btn_tab_hover.png",
+        "pressed": "ui/controls/btn_tab_pressed.png",
+        "disabled": "ui/controls/btn_tab_disabled.png"
+      },
+      "notes": "7-Tab navigation button (pressed = active selected tab)"
+    },
+    {
+      "id": "toggle_switch",
+      "category": "ui_control",
+      "sheet": "ui/controls/toggle_switch_sheet.png",
+      "frame_size": [
+        32,
+        16
+      ],
+      "sheet_size": [
+        128,
+        16
+      ],
+      "frame_count": 4,
+      "states": {
+        "off": "ui/controls/toggle_switch_off.png",
+        "on": "ui/controls/toggle_switch_on.png",
+        "normal": "ui/controls/toggle_switch_normal.png",
+        "hover": "ui/controls/toggle_switch_hover.png",
+        "pressed": "ui/controls/toggle_switch_pressed.png",
+        "disabled": "ui/controls/toggle_switch_disabled.png"
+      },
+      "notes": "Auto-Dispatch / Settings wooden-brass toggle switch"
+    },
+    {
+      "id": "slider_track",
+      "category": "ui_control",
+      "frame_size": [
+        48,
+        10
+      ],
+      "nine_slice_margins": [
+        4,
+        3,
+        4,
+        3
+      ],
+      "states": {
+        "normal": "ui/controls/slider_track_normal.png",
+        "hover": "ui/controls/slider_track_hover.png",
+        "pressed": "ui/controls/slider_track_pressed.png",
+        "disabled": "ui/controls/slider_track_disabled.png"
+      },
+      "notes": "Audio mixer slider track"
+    },
+    {
+      "id": "slider_grabber",
+      "category": "ui_control",
+      "frame_size": [
+        14,
+        18
+      ],
+      "states": {
+        "normal": "ui/controls/slider_grabber_normal.png",
+        "hover": "ui/controls/slider_grabber_hover.png",
+        "pressed": "ui/controls/slider_grabber_pressed.png",
+        "disabled": "ui/controls/slider_grabber_disabled.png"
+      },
+      "notes": "Brass train-throttle slider grabber"
+    },
+    {
+      "id": "progress_bg",
+      "category": "ui_control",
+      "single": "ui/controls/progress_bg.png",
+      "frame_size": [
+        48,
+        12
+      ],
+      "nine_slice_margins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "notes": "Progress bar recessed oak track"
+    },
+    {
+      "id": "progress_fill_gold",
+      "category": "ui_control",
+      "single": "ui/controls/progress_fill_gold.png",
+      "frame_size": [
+        24,
+        8
+      ],
+      "nine_slice_margins": [
+        3,
+        2,
+        3,
+        2
+      ],
+      "notes": "Reputation / Coins golden progress fill"
+    },
+    {
+      "id": "progress_fill_green",
+      "category": "ui_control",
+      "single": "ui/controls/progress_fill_green.png",
+      "frame_size": [
+        24,
+        8
+      ],
+      "nine_slice_margins": [
+        3,
+        2,
+        3,
+        2
+      ],
+      "notes": "Focus Express green progress fill"
+    },
+    {
+      "id": "icon_tab_routes",
+      "category": "ui_icon_tab",
+      "single": "ui/icons/icon_tab_routes.png",
+      "frame_size": [
+        24,
+        24
+      ],
+      "notes": "Routes tab icon (map & compass)"
+    },
+    {
+      "id": "icon_tab_trains",
+      "category": "ui_icon_tab",
+      "single": "ui/icons/icon_tab_trains.png",
+      "frame_size": [
+        24,
+        24
+      ],
+      "notes": "Trains tab icon (locomotive)"
+    },
+    {
+      "id": "icon_tab_mail",
+      "category": "ui_icon_tab",
+      "single": "ui/icons/icon_tab_mail.png",
+      "frame_size": [
+        24,
+        24
+      ],
+      "notes": "Mail & Events tab icon (wax-sealed envelope)"
+    },
+    {
+      "id": "icon_tab_decor",
+      "category": "ui_icon_tab",
+      "single": "ui/icons/icon_tab_decor.png",
+      "frame_size": [
+        24,
+        24
+      ],
+      "notes": "Decor tab icon (potted clover)"
+    },
+    {
+      "id": "icon_tab_album",
+      "category": "ui_icon_tab",
+      "single": "ui/icons/icon_tab_album.png",
+      "frame_size": [
+        24,
+        24
+      ],
+      "notes": "Album tab icon (postcard book)"
+    },
+    {
+      "id": "icon_tab_focus",
+      "category": "ui_icon_tab",
+      "single": "ui/icons/icon_tab_focus.png",
+      "frame_size": [
+        24,
+        24
+      ],
+      "notes": "Focus & Audio tab icon (pocket watch)"
+    },
+    {
+      "id": "icon_tab_settings",
+      "category": "ui_icon_tab",
+      "single": "ui/icons/icon_tab_settings.png",
+      "frame_size": [
+        24,
+        24
+      ],
+      "notes": "Settings tab icon (brass cogwheel)"
+    },
+    {
+      "id": "icon_hud_coin",
+      "category": "ui_icon_hud",
+      "single": "ui/icons/icon_hud_coin.png",
+      "frame_size": [
+        16,
+        16
+      ],
+      "notes": "HUD/action icon: coin"
+    },
+    {
+      "id": "icon_hud_stamp",
+      "category": "ui_icon_hud",
+      "single": "ui/icons/icon_hud_stamp.png",
+      "frame_size": [
+        16,
+        16
+      ],
+      "notes": "HUD/action icon: stamp"
+    },
+    {
+      "id": "icon_hud_rep_star",
+      "category": "ui_icon_hud",
+      "single": "ui/icons/icon_hud_rep_star.png",
+      "frame_size": [
+        16,
+        16
+      ],
+      "notes": "HUD/action icon: rep_star"
+    },
+    {
+      "id": "icon_hud_auto_loop",
+      "category": "ui_icon_hud",
+      "single": "ui/icons/icon_hud_auto_loop.png",
+      "frame_size": [
+        16,
+        16
+      ],
+      "notes": "HUD/action icon: auto_loop"
+    },
+    {
+      "id": "icon_hud_whistle",
+      "category": "ui_icon_hud",
+      "single": "ui/icons/icon_hud_whistle.png",
+      "frame_size": [
+        16,
+        16
+      ],
+      "notes": "HUD/action icon: whistle"
+    },
+    {
+      "id": "icon_hud_dispatch_flag",
+      "category": "ui_icon_hud",
+      "single": "ui/icons/icon_hud_dispatch_flag.png",
+      "frame_size": [
+        16,
+        16
+      ],
+      "notes": "HUD/action icon: dispatch_flag"
+    },
+    {
+      "id": "icon_hud_sound_on",
+      "category": "ui_icon_hud",
+      "single": "ui/icons/icon_hud_sound_on.png",
+      "frame_size": [
+        16,
+        16
+      ],
+      "notes": "HUD/action icon: sound_on"
+    },
+    {
+      "id": "icon_hud_sound_muted",
+      "category": "ui_icon_hud",
+      "single": "ui/icons/icon_hud_sound_muted.png",
+      "frame_size": [
+        16,
+        16
+      ],
+      "notes": "HUD/action icon: sound_muted"
+    },
+    {
+      "id": "icon_hud_weather_sun",
+      "category": "ui_icon_hud",
+      "single": "ui/icons/icon_hud_weather_sun.png",
+      "frame_size": [
+        16,
+        16
+      ],
+      "notes": "HUD/action icon: weather_sun"
+    },
+    {
+      "id": "icon_hud_weather_mist",
+      "category": "ui_icon_hud",
+      "single": "ui/icons/icon_hud_weather_mist.png",
+      "frame_size": [
+        16,
+        16
+      ],
+      "notes": "HUD/action icon: weather_mist"
+    },
+    {
+      "id": "icon_hud_weather_rain",
+      "category": "ui_icon_hud",
+      "single": "ui/icons/icon_hud_weather_rain.png",
+      "frame_size": [
+        16,
+        16
+      ],
+      "notes": "HUD/action icon: weather_rain"
+    },
+    {
+      "id": "icon_hud_weather_night",
+      "category": "ui_icon_hud",
+      "single": "ui/icons/icon_hud_weather_night.png",
+      "frame_size": [
+        16,
+        16
+      ],
+      "notes": "HUD/action icon: weather_night"
+    },
+    {
+      "id": "icon_hud_lock",
+      "category": "ui_icon_hud",
+      "single": "ui/icons/icon_hud_lock.png",
+      "frame_size": [
+        16,
+        16
+      ],
+      "notes": "HUD/action icon: lock"
+    },
+    {
+      "id": "icon_hud_check",
+      "category": "ui_icon_hud",
+      "single": "ui/icons/icon_hud_check.png",
+      "frame_size": [
+        16,
+        16
+      ],
+      "notes": "HUD/action icon: check"
+    },
+    {
+      "id": "icon_hud_upgrade",
+      "category": "ui_icon_hud",
+      "single": "ui/icons/icon_hud_upgrade.png",
+      "frame_size": [
+        16,
+        16
+      ],
+      "notes": "HUD/action icon: upgrade"
+    },
+    {
+      "id": "icon_hud_crate",
+      "category": "ui_icon_hud",
+      "single": "ui/icons/icon_hud_crate.png",
+      "frame_size": [
+        16,
+        16
+      ],
+      "notes": "HUD/action icon: crate"
+    },
+    {
+      "id": "portrait_pip",
+      "category": "ui_portrait",
+      "single": "ui/portraits/portrait_pip.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "notes": "Pip Option A dialog portrait"
+    },
+    {
+      "id": "portrait_baker_rabbit",
+      "category": "ui_portrait",
+      "single": "ui/portraits/portrait_baker_rabbit.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "notes": "Baker Rabbit dialog portrait"
+    },
+    {
+      "id": "portrait_pier_gull",
+      "category": "ui_portrait",
+      "single": "ui/portraits/portrait_pier_gull.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "notes": "Pier-Keeper Gull dialog portrait"
+    },
+    {
+      "id": "portrait_night_mole",
+      "category": "ui_portrait",
+      "single": "ui/portraits/portrait_night_mole.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "notes": "Night-Gardener Mole dialog portrait"
+    },
+    {
+      "id": "pill_new_mail",
+      "category": "ui_pill",
+      "frame_size": [
+        108,
+        22
+      ],
+      "nine_slice_margins": [
+        24,
+        5,
+        8,
+        5
+      ],
+      "anchor": [
+        54,
+        22
+      ],
+      "states": {
+        "normal": "ui/pills/pill_new_mail_normal.png",
+        "hover": "ui/pills/pill_new_mail_hover.png"
+      },
+      "notes": "Depot pill: New Mail! (y=12..34 inside 136px strip, y=128..135 untouched)"
+    },
+    {
+      "id": "pill_postcard",
+      "category": "ui_pill",
+      "frame_size": [
+        108,
+        22
+      ],
+      "nine_slice_margins": [
+        24,
+        5,
+        8,
+        5
+      ],
+      "anchor": [
+        54,
+        22
+      ],
+      "states": {
+        "normal": "ui/pills/pill_postcard_normal.png",
+        "hover": "ui/pills/pill_postcard_hover.png"
+      },
+      "notes": "Depot pill: Postcard! (y=12..34 inside 136px strip, y=128..135 untouched)"
+    },
+    {
+      "id": "pill_track_event",
+      "category": "ui_pill",
+      "frame_size": [
+        108,
+        22
+      ],
+      "nine_slice_margins": [
+        24,
+        5,
+        8,
+        5
+      ],
+      "anchor": [
+        54,
+        22
+      ],
+      "states": {
+        "normal": "ui/pills/pill_track_event_normal.png",
+        "hover": "ui/pills/pill_track_event_hover.png"
+      },
+      "notes": "Track pill: Track Event! (y=12..34 inside 136px strip, y=128..135 untouched)"
+    },
+    {
+      "id": "pill_claim_crate",
+      "category": "ui_pill",
+      "frame_size": [
+        108,
+        22
+      ],
+      "nine_slice_margins": [
+        24,
+        5,
+        8,
+        5
+      ],
+      "anchor": [
+        54,
+        22
+      ],
+      "states": {
+        "normal": "ui/pills/pill_claim_crate_normal.png",
+        "hover": "ui/pills/pill_claim_crate_hover.png"
+      },
+      "notes": "Depot pill: Claim Crate! (y=12..34 inside 136px strip, y=128..135 untouched)"
+    },
+    {
+      "id": "pill_contracts",
+      "category": "ui_pill",
+      "frame_size": [
+        108,
+        22
+      ],
+      "nine_slice_margins": [
+        24,
+        5,
+        8,
+        5
+      ],
+      "anchor": [
+        54,
+        22
+      ],
+      "states": {
+        "normal": "ui/pills/pill_contracts_normal.png",
+        "hover": "ui/pills/pill_contracts_hover.png"
+      },
+      "notes": "Notice pill: Contracts! (y=12..34 inside 136px strip, y=128..135 untouched)"
+    },
+    {
+      "id": "quickbar_dock_bg",
+      "category": "ui_quickbar",
+      "single": "ui/quickbar/quickbar_dock_bg.png",
+      "frame_size": [
+        32,
+        26
+      ],
+      "nine_slice_margins": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "notes": "Quick-control mini toolbar tray background (docks at y=98..123 above safe buffer)"
+    },
+    {
+      "id": "quick_drawer",
+      "category": "ui_quickbar",
+      "sheet": "ui/quickbar/quick_drawer_sheet.png",
+      "frame_size": [
+        20,
+        20
+      ],
+      "sheet_size": [
+        60,
+        20
+      ],
+      "frame_count": 3,
+      "states": {
+        "normal": "ui/quickbar/quick_drawer_normal.png",
+        "hover": "ui/quickbar/quick_drawer_hover.png",
+        "active": "ui/quickbar/quick_drawer_active.png"
+      },
+      "notes": "Open Control Drawer"
+    },
+    {
+      "id": "quick_whistle",
+      "category": "ui_quickbar",
+      "sheet": "ui/quickbar/quick_whistle_sheet.png",
+      "frame_size": [
+        20,
+        20
+      ],
+      "sheet_size": [
+        60,
+        20
+      ],
+      "frame_count": 3,
+      "states": {
+        "normal": "ui/quickbar/quick_whistle_normal.png",
+        "hover": "ui/quickbar/quick_whistle_hover.png",
+        "active": "ui/quickbar/quick_whistle_active.png"
+      },
+      "notes": "Dispatch / Whistle"
+    },
+    {
+      "id": "quick_auto",
+      "category": "ui_quickbar",
+      "sheet": "ui/quickbar/quick_auto_sheet.png",
+      "frame_size": [
+        20,
+        20
+      ],
+      "sheet_size": [
+        60,
+        20
+      ],
+      "frame_count": 3,
+      "states": {
+        "normal": "ui/quickbar/quick_auto_normal.png",
+        "hover": "ui/quickbar/quick_auto_hover.png",
+        "active": "ui/quickbar/quick_auto_active.png"
+      },
+      "notes": "Auto-Dispatch toggle"
+    },
+    {
+      "id": "quick_focus",
+      "category": "ui_quickbar",
+      "sheet": "ui/quickbar/quick_focus_sheet.png",
+      "frame_size": [
+        20,
+        20
+      ],
+      "sheet_size": [
+        60,
+        20
+      ],
+      "frame_count": 3,
+      "states": {
+        "normal": "ui/quickbar/quick_focus_normal.png",
+        "hover": "ui/quickbar/quick_focus_hover.png",
+        "active": "ui/quickbar/quick_focus_active.png"
+      },
+      "notes": "Focus 25m quick start"
+    },
+    {
+      "id": "quick_mute",
+      "category": "ui_quickbar",
+      "sheet": "ui/quickbar/quick_mute_sheet.png",
+      "frame_size": [
+        20,
+        20
+      ],
+      "sheet_size": [
+        60,
+        20
+      ],
+      "frame_count": 3,
+      "states": {
+        "normal": "ui/quickbar/quick_mute_normal.png",
+        "hover": "ui/quickbar/quick_mute_hover.png",
+        "active": "ui/quickbar/quick_mute_active.png"
+      },
+      "notes": "Mute / Unmute audio"
+    },
+    {
+      "id": "quick_weather",
+      "category": "ui_quickbar",
+      "sheet": "ui/quickbar/quick_weather_sheet.png",
+      "frame_size": [
+        20,
+        20
+      ],
+      "sheet_size": [
+        60,
+        20
+      ],
+      "frame_count": 3,
+      "states": {
+        "normal": "ui/quickbar/quick_weather_normal.png",
+        "hover": "ui/quickbar/quick_weather_hover.png",
+        "active": "ui/quickbar/quick_weather_active.png"
+      },
+      "notes": "Weather cycle"
+    },
+    {
+      "id": "badge_hover_pip",
+      "category": "ui_hover_badge",
+      "single": "ui/quickbar/badge_hover_pip.png",
+      "frame_size": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        24
+      ],
+      "notes": "Floating hover indicator badge for pip"
+    },
+    {
+      "id": "badge_hover_mailbox",
+      "category": "ui_hover_badge",
+      "single": "ui/quickbar/badge_hover_mailbox.png",
+      "frame_size": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        24
+      ],
+      "notes": "Floating hover indicator badge for mailbox"
+    },
+    {
+      "id": "badge_hover_notice",
+      "category": "ui_hover_badge",
+      "single": "ui/quickbar/badge_hover_notice.png",
+      "frame_size": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        24
+      ],
+      "notes": "Floating hover indicator badge for notice"
+    },
+    {
+      "id": "badge_hover_decor",
+      "category": "ui_hover_badge",
+      "single": "ui/quickbar/badge_hover_decor.png",
+      "frame_size": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        24
+      ],
+      "notes": "Floating hover indicator badge for decor"
+    },
+    {
+      "id": "badge_hover_signal",
+      "category": "ui_hover_badge",
+      "single": "ui/quickbar/badge_hover_signal.png",
+      "frame_size": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        24
+      ],
+      "notes": "Floating hover indicator badge for signal"
+    },
+    {
+      "id": "badge_hover_outpost",
+      "category": "ui_hover_badge",
+      "single": "ui/quickbar/badge_hover_outpost.png",
+      "frame_size": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        24
+      ],
+      "notes": "Floating hover indicator badge for outpost"
     }
   ]
 }
