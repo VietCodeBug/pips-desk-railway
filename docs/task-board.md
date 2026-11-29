@@ -1,25 +1,25 @@
 # Pip’s Desk Railway — Commercial Upgrade Task Board
 
-**Active Branch:** `milestone-1` (merged ORION `b4e946d` + NOVA `commercial-gdd-v2.md`)  
+**Active Branch:** `milestone-1` (merged ORION `b4e946d` + NOVA `commercial-gdd-v2.md` + PIXEL `pips-art-pack-v2`)  
 **Last Updated:** 2026-11-29  
 **Coordinator:** ATLAS (CTO & Project Manager)
 
 ---
 
-## Wave 1 — Spec & Panoramic Architecture *(NOVA DONE · ORION IN PROGRESS)*
+## Wave 1 — Spec & Panoramic Architecture *(NOVA DONE · ORION BLOCKED ON ENGINE)*
 
 | ID | Owner | Deliverable | Dependencies | Acceptance Criteria | Status |
 |---|---|---|---|---|---|
 | **T1-NOVA** | NOVA | Commercial Game Design & UX Spec (`docs/commercial-gdd-v2.md`) covering panoramic layout (`WorkAreaWidth × 136` + presets), dual-tempo idle/active loop, economy (Coins/Stamps/Rep), Consists (Locomotives + Carriages), Chapters 1–5 (Ch.1–2 full vertical slice), 10+ trackside events, Control Drawer UI (7 tabs), Focus Timer, Audio Mixer, `save_v2.json` schema. | Commercial Master Plan | Complete GDD + exact UI layout/copy budgets + vertical slice scope clear enough for CIPHER, PIXEL, MUSE without guesswork. | **DONE (Approved)** |
-| **T1-ORION** | ORION | Technical Architecture (`docs/technical-architecture-v2.md`) + Panoramic Desktop Overlay Shell built on merged `milestone-1` (`b4e946d` Win32 no-focus, tray menu, multi-monitor/DPI/taskbar workarea docking, dynamic multi-rect passthrough across full desktop width + moving train/event pill hitboxes, auto-hide fullscreen option, modular `scripts/` + JSON `data/` layout). | Commercial Master Plan, `docs/commercial-gdd-v2.md`, `b4e946d` | Runnable Godot 4.7.2 project/patch with panoramic strip spanning desktop workarea above taskbar (`WorkAreaWidth × 136` + `Wide 1360×136` + `Compact 720×120`), zero focus steal, dynamic multi-zone click-through verified, clean interface for CIPHER & PIXEL. | **IN PROGRESS** |
+| **T1-ORION** | ORION | Technical Architecture (`docs/technical-architecture-v2.md`) + Panoramic Desktop Overlay Shell built on merged `milestone-1` (`b4e946d` Win32 no-focus, tray menu, multi-monitor/DPI/taskbar workarea docking, dynamic multi-rect passthrough across full desktop width + moving train/event pill hitboxes, auto-hide fullscreen option, modular `scripts/` + JSON `data/` layout). | Commercial Master Plan, `docs/commercial-gdd-v2.md`, `b4e946d` | Runnable Godot 4.7.2 project/patch with panoramic strip spanning desktop workarea above taskbar (`WorkAreaWidth × 136` + `Wide 1360×136` + `Compact 720×120`), zero focus steal, dynamic multi-zone click-through verified, clean interface for CIPHER & PIXEL. | **BLOCKED (Waiting engine switch)** |
 
 ---
 
-## Wave 2 — Vertical Slice Implementation & Art *(PIXEL IN PROGRESS · CIPHER QUEUED)*
+## Wave 2 — Vertical Slice Implementation & Art *(PIXEL DONE · CIPHER QUEUED)*
 
 | ID | Owner | Deliverable | Dependencies | Acceptance Criteria | Status |
 |---|---|---|---|---|---|
-| **T2-PIXEL** | PIXEL | Panoramic Pixel Art Pack: Modular track/scenery tiles (Ch.1 Clover Valley & Ch.2 Misty Harbour, `160×136`), Willowbrook Home Depot (Tier 1–2, empty bench `36×16`), 6 Destination Outposts (`260×136`), Pip Option A animations (`32×32`) + 3 Ch.1–2 NPCs, 2 Locomotives (`56×36`) + 4 Carriages (`42×26`), 8 Diorama Props, weather/time-of-day layers (`y < 128`), 6 Postcards (`392×160` + variants). | T1-NOVA (`docs/commercial-gdd-v2.md` dimensions & palette) | Crisp integer-friendly transparent PNGs (`Nearest`, `#3B2330` outline + top highlights) matching panoramic `136px` strip height; zero clipping into `y=128..135` taskbar safe zone; preview sheets attached for ATLAS review. | **IN PROGRESS** |
+| **T2-PIXEL** | PIXEL | Panoramic Pixel Art Pack: Modular track/scenery tiles (Ch.1 Clover Valley & Ch.2 Misty Harbour, `160×136`), Willowbrook Home Depot (Tier 1–2, empty bench `36×16`), 6 Destination Outposts (`260×136`), Pip Option A animations (`32×32`) + 3 Ch.1–2 NPCs, 2 Locomotives (`56×36`) + 4 Carriages (`42×26`), 8 Diorama Props, weather/time-of-day layers (`y < 128`), 6 Postcards (`392×160` + variants). | T1-NOVA (`docs/commercial-gdd-v2.md` dimensions & palette) | Crisp integer-friendly transparent PNGs (`Nearest`, `#3B2330` outline + top highlights) matching panoramic `136px` strip height; zero clipping into `y=128..135` taskbar safe zone; preview sheets attached for ATLAS review. | **DONE (Approved)** |
 | **T2-CIPHER** | CIPHER | Core Systems & Control Drawer UI: RouteRunner, Auto-Dispatch Loop, Economy (Coins/Stamps/Rep), Consist Builder (visual train + cars across panoramic track), Trackside Event Manager, Depot Decor placement, Postcard Album, Focus Express Timer, Audio Mixer, `save_v2.json` atomic save/migration. | T1-NOVA, T1-ORION | Full Chapter 1 & 2 playable loop on panoramic desktop; automated unit/headless tests passing; clean commit on integration repo. | **QUEUED** |
 
 ---

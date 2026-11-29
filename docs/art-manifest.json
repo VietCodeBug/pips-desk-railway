@@ -1,0 +1,1187 @@
+{
+  "pack_name": "pips-art-pack-v2",
+  "version": "0.2.0",
+  "scope": "Vertical Slice Ch.1 Clover Valley & Ch.2 Misty Harbour",
+  "technical_spec": {
+    "format": "RGBA PNG (Nearest, zero anti-aliasing)",
+    "outline_hex": "#3B2330",
+    "top_rim_highlights": [
+      "#FFF8EB",
+      "#E07662",
+      "#D9A05B"
+    ],
+    "strip_height_px": 136,
+    "baseline_floor_y": 104,
+    "ballast_y_range": [
+      105,
+      127
+    ],
+    "taskbar_safe_buffer_y": [
+      128,
+      135
+    ],
+    "taskbar_safe_buffer_verified_assets": 22
+  },
+  "total_entries": 72,
+  "total_png_files_verified": 101,
+  "assets": [
+    {
+      "id": "pip_idle",
+      "category": "character",
+      "sheet": "characters/pip_idle_sheet.png",
+      "single": "characters/pip_idle.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "sheet_size": [
+        128,
+        32
+      ],
+      "frame_count": 4,
+      "anchor": [
+        16,
+        32
+      ],
+      "notes": "Pip Option A idle breathing & blink"
+    },
+    {
+      "id": "pip_walk",
+      "category": "character",
+      "sheet": "characters/pip_walk_sheet.png",
+      "single": "characters/pip_walk.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "sheet_size": [
+        128,
+        32
+      ],
+      "frame_count": 4,
+      "anchor": [
+        16,
+        32
+      ],
+      "notes": "Pip Option A tiptoe walk cycle"
+    },
+    {
+      "id": "pip_stamp",
+      "category": "character",
+      "sheet": "characters/pip_stamp_sheet.png",
+      "single": "characters/pip_stamp.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "sheet_size": [
+        192,
+        32
+      ],
+      "frame_count": 6,
+      "anchor": [
+        16,
+        32
+      ],
+      "notes": "Pip Option A postmark stamp animation"
+    },
+    {
+      "id": "pip_wave",
+      "category": "character",
+      "sheet": "characters/pip_wave_sheet.png",
+      "single": "characters/pip_wave.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "sheet_size": [
+        128,
+        32
+      ],
+      "frame_count": 4,
+      "anchor": [
+        16,
+        32
+      ],
+      "notes": "Pip Option A train dispatch wave"
+    },
+    {
+      "id": "pip_ear_perk",
+      "category": "character",
+      "sheet": "characters/pip_ear_perk_sheet.png",
+      "single": "characters/pip_ear_perk.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "sheet_size": [
+        128,
+        32
+      ],
+      "frame_count": 4,
+      "anchor": [
+        16,
+        32
+      ],
+      "notes": "Pip Option A arrival alert ear perk"
+    },
+    {
+      "id": "pip_nap",
+      "category": "character",
+      "sheet": "characters/pip_nap_sheet.png",
+      "single": "characters/pip_nap.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "sheet_size": [
+        128,
+        32
+      ],
+      "frame_count": 4,
+      "anchor": [
+        16,
+        32
+      ],
+      "notes": "Pip Option A cozy curled nap"
+    },
+    {
+      "id": "pip_raincoat",
+      "category": "character",
+      "sheet": "characters/pip_raincoat_sheet.png",
+      "single": "characters/pip_raincoat.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "sheet_size": [
+        128,
+        32
+      ],
+      "frame_count": 4,
+      "anchor": [
+        16,
+        32
+      ],
+      "notes": "Pip Option A yellow raincoat"
+    },
+    {
+      "id": "npc_baker_rabbit",
+      "category": "character",
+      "sheet": "characters/npc_baker_rabbit_sheet.png",
+      "single": "characters/npc_baker_rabbit.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "sheet_size": [
+        128,
+        32
+      ],
+      "frame_count": 4,
+      "anchor": [
+        16,
+        32
+      ],
+      "notes": "Ch.1 NPC Baker Rabbit"
+    },
+    {
+      "id": "npc_pier_gull",
+      "category": "character",
+      "sheet": "characters/npc_pier_gull_sheet.png",
+      "single": "characters/npc_pier_gull.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "sheet_size": [
+        128,
+        32
+      ],
+      "frame_count": 4,
+      "anchor": [
+        16,
+        32
+      ],
+      "notes": "Ch.2 NPC Pier-Keeper Gull"
+    },
+    {
+      "id": "npc_night_mole",
+      "category": "character",
+      "sheet": "characters/npc_night_mole_sheet.png",
+      "single": "characters/npc_night_mole.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "sheet_size": [
+        128,
+        32
+      ],
+      "frame_count": 4,
+      "anchor": [
+        16,
+        32
+      ],
+      "notes": "Ch.2-3 NPC Night-Gardener Mole"
+    },
+    {
+      "id": "depot_tier1",
+      "category": "depot",
+      "single": "depot/depot_tier1.png",
+      "frame_size": [
+        136,
+        78
+      ],
+      "frame_count": 1,
+      "strip_xy": [
+        16,
+        26
+      ],
+      "anchor": [
+        0,
+        78
+      ],
+      "notes": "Willowbrook Depot Tier 1 (bench bay empty)"
+    },
+    {
+      "id": "depot_tier2",
+      "category": "depot",
+      "single": "depot/depot_tier2.png",
+      "frame_size": [
+        136,
+        88
+      ],
+      "frame_count": 1,
+      "strip_xy": [
+        16,
+        16
+      ],
+      "anchor": [
+        0,
+        88
+      ],
+      "notes": "Willowbrook Depot Tier 2 with clock gable & attic"
+    },
+    {
+      "id": "depot_bench_empty",
+      "category": "depot",
+      "single": "depot/depot_bench_empty.png",
+      "frame_size": [
+        36,
+        16
+      ],
+      "frame_count": 1,
+      "strip_xy": [
+        48,
+        88
+      ],
+      "anchor": [
+        0,
+        16
+      ],
+      "notes": "Strictly empty wooden bench"
+    },
+    {
+      "id": "mailbox",
+      "category": "depot",
+      "sheet": "depot/mailbox_sheet.png",
+      "states": {
+        "idle": "depot/mailbox_idle.png",
+        "new_mail": "depot/mailbox_new_mail.png",
+        "postcard": "depot/mailbox_postcard.png"
+      },
+      "frame_size": [
+        28,
+        34
+      ],
+      "frame_count": 3,
+      "strip_xy": [
+        214,
+        70
+      ],
+      "anchor": [
+        14,
+        34
+      ],
+      "notes": "3-state Mailbox (idle / new_mail / postcard)"
+    },
+    {
+      "id": "notice_board",
+      "category": "depot",
+      "single": "depot/notice_board.png",
+      "sheet": "depot/notice_board_sheet.png",
+      "frame_size": [
+        38,
+        44
+      ],
+      "frame_count": 2,
+      "strip_xy": [
+        256,
+        60
+      ],
+      "anchor": [
+        19,
+        44
+      ],
+      "notes": "Notice Board idle & with pinned contracts"
+    },
+    {
+      "id": "signal_tower_milepost0",
+      "category": "depot",
+      "single": "depot/signal_tower_milepost0.png",
+      "sheet": "depot/signal_tower_sheet.png",
+      "frame_size": [
+        24,
+        52
+      ],
+      "frame_count": 2,
+      "strip_xy": [
+        304,
+        52
+      ],
+      "anchor": [
+        12,
+        52
+      ],
+      "notes": "Signal Tower / Milepost 0"
+    },
+    {
+      "id": "depot_platform_strip",
+      "category": "depot",
+      "single": "depot/depot_platform_strip.png",
+      "frame_size": [
+        340,
+        136
+      ],
+      "frame_count": 1,
+      "strip_xy": [
+        0,
+        0
+      ],
+      "anchor": [
+        0,
+        104
+      ],
+      "notes": "Left Anchor 340x136 platform & rail base (y=128..135 100% transparent)"
+    },
+    {
+      "id": "prop_bunting",
+      "category": "prop",
+      "single": "props/prop_bunting.png",
+      "sheet": "props/prop_bunting_sheet.png",
+      "frame_size": [
+        96,
+        14
+      ],
+      "frame_count": 2,
+      "slot": "depot_roof_eaves",
+      "anchor": [
+        48,
+        0
+      ],
+      "notes": "Festive bunting under depot eaves"
+    },
+    {
+      "id": "prop_windmill_mini",
+      "category": "prop",
+      "single": "props/prop_windmill_mini.png",
+      "sheet": "props/prop_windmill_mini_sheet.png",
+      "frame_size": [
+        18,
+        28
+      ],
+      "frame_count": 4,
+      "slot": "track_slot_2",
+      "anchor": [
+        9,
+        28
+      ],
+      "notes": "Spinning mini weathervane"
+    },
+    {
+      "id": "prop_teapot",
+      "category": "prop",
+      "single": "props/prop_teapot.png",
+      "frame_size": [
+        16,
+        14
+      ],
+      "frame_count": 2,
+      "slot": "depot_bench_left",
+      "anchor": [
+        8,
+        14
+      ],
+      "notes": "Steaming teapot on bench",
+      "sheet": "props/prop_teapot_sheet.png"
+    },
+    {
+      "id": "prop_loaf",
+      "category": "prop",
+      "single": "props/prop_loaf.png",
+      "frame_size": [
+        16,
+        12
+      ],
+      "frame_count": 1,
+      "slot": "depot_bench_right",
+      "anchor": [
+        8,
+        12
+      ],
+      "notes": "Fresh clover bread loaf"
+    },
+    {
+      "id": "prop_driftwood_sign",
+      "category": "prop",
+      "single": "props/prop_driftwood_sign.png",
+      "frame_size": [
+        24,
+        24
+      ],
+      "frame_count": 1,
+      "slot": "depot_post_hook",
+      "anchor": [
+        12,
+        24
+      ],
+      "notes": "Gull Cove driftwood signpost"
+    },
+    {
+      "id": "prop_clover_pot",
+      "category": "prop",
+      "single": "props/prop_clover_pot.png",
+      "frame_size": [
+        16,
+        18
+      ],
+      "frame_count": 2,
+      "slot": "depot_platform_edge",
+      "anchor": [
+        8,
+        18
+      ],
+      "notes": "Four-leaf clover terracotta pot",
+      "sheet": "props/prop_clover_pot_sheet.png"
+    },
+    {
+      "id": "prop_rain_umbrella",
+      "category": "prop",
+      "single": "props/prop_rain_umbrella.png",
+      "frame_size": [
+        18,
+        28
+      ],
+      "frame_count": 1,
+      "slot": "depot_door_side",
+      "anchor": [
+        9,
+        28
+      ],
+      "notes": "Yellow umbrella in oak stand"
+    },
+    {
+      "id": "prop_milepost_lantern",
+      "category": "prop",
+      "single": "props/prop_milepost_lantern.png",
+      "frame_size": [
+        16,
+        28
+      ],
+      "frame_count": 2,
+      "slot": "track_slot_1",
+      "anchor": [
+        8,
+        28
+      ],
+      "notes": "Warm glowing track lantern",
+      "sheet": "props/prop_milepost_lantern_sheet.png"
+    },
+    {
+      "id": "loco_kettle",
+      "category": "train_locomotive",
+      "single": "trains/loco_kettle.png",
+      "sheet": "trains/loco_kettle_sheet.png",
+      "frame_size": [
+        56,
+        36
+      ],
+      "sheet_size": [
+        112,
+        36
+      ],
+      "frame_count": 2,
+      "anchor": [
+        28,
+        36
+      ],
+      "rail_offset_y": 2,
+      "coupling_y": 27,
+      "notes": "Teapot Kettle 0-4-0 locomotive (Ch.1)"
+    },
+    {
+      "id": "loco_puffin",
+      "category": "train_locomotive",
+      "single": "trains/loco_puffin.png",
+      "sheet": "trains/loco_puffin_sheet.png",
+      "frame_size": [
+        56,
+        36
+      ],
+      "sheet_size": [
+        112,
+        36
+      ],
+      "frame_count": 2,
+      "anchor": [
+        28,
+        36
+      ],
+      "rail_offset_y": 2,
+      "coupling_y": 27,
+      "notes": "Harbour Puffin 2-4-0 locomotive (Ch.2)"
+    },
+    {
+      "id": "car_mail",
+      "category": "train_carriage",
+      "single": "trains/car_mail.png",
+      "sheet": "trains/car_mail_sheet.png",
+      "frame_size": [
+        42,
+        26
+      ],
+      "sheet_size": [
+        84,
+        26
+      ],
+      "frame_count": 2,
+      "anchor": [
+        21,
+        26
+      ],
+      "rail_offset_y": 2,
+      "coupling_y": 17,
+      "notes": "Postal Mail Van (Ch.1)"
+    },
+    {
+      "id": "car_bakery",
+      "category": "train_carriage",
+      "single": "trains/car_bakery.png",
+      "sheet": "trains/car_bakery_sheet.png",
+      "frame_size": [
+        42,
+        26
+      ],
+      "sheet_size": [
+        84,
+        26
+      ],
+      "frame_count": 2,
+      "anchor": [
+        21,
+        26
+      ],
+      "rail_offset_y": 2,
+      "coupling_y": 17,
+      "notes": "Clover Bakery Car (Ch.1)"
+    },
+    {
+      "id": "car_tea",
+      "category": "train_carriage",
+      "single": "trains/car_tea.png",
+      "sheet": "trains/car_tea_sheet.png",
+      "frame_size": [
+        42,
+        26
+      ],
+      "sheet_size": [
+        84,
+        26
+      ],
+      "frame_count": 2,
+      "anchor": [
+        21,
+        26
+      ],
+      "rail_offset_y": 2,
+      "coupling_y": 17,
+      "notes": "Chamomile Tea Lounge (Ch.2)"
+    },
+    {
+      "id": "car_freight",
+      "category": "train_carriage",
+      "single": "trains/car_freight.png",
+      "sheet": "trains/car_freight_sheet.png",
+      "frame_size": [
+        42,
+        26
+      ],
+      "sheet_size": [
+        84,
+        26
+      ],
+      "frame_count": 2,
+      "anchor": [
+        21,
+        26
+      ],
+      "rail_offset_y": 2,
+      "coupling_y": 17,
+      "notes": "Harbour Freight Flatbed (Ch.2)"
+    },
+    {
+      "id": "smoke_puff",
+      "category": "vfx",
+      "single": "trains/smoke_puff.png",
+      "sheet": "trains/smoke_puff_sheet.png",
+      "frame_size": [
+        16,
+        16
+      ],
+      "sheet_size": [
+        64,
+        16
+      ],
+      "frame_count": 4,
+      "anchor": [
+        8,
+        12
+      ],
+      "notes": "Locomotive chimney steam puff cycle"
+    },
+    {
+      "id": "tile_ch1_meadow_fence",
+      "category": "tile",
+      "single": "tiles/tile_ch1_meadow_fence.png",
+      "frame_size": [
+        160,
+        136
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        104
+      ],
+      "safe_zone_verified": true,
+      "notes": "Ch.1 Clover Valley - Meadow Fence"
+    },
+    {
+      "id": "tile_ch1_wildflowers",
+      "category": "tile",
+      "single": "tiles/tile_ch1_wildflowers.png",
+      "frame_size": [
+        160,
+        136
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        104
+      ],
+      "safe_zone_verified": true,
+      "notes": "Ch.1 Clover Valley - Wildflowers & Telegraph"
+    },
+    {
+      "id": "tile_ch1_stone_arch",
+      "category": "tile",
+      "single": "tiles/tile_ch1_stone_arch.png",
+      "frame_size": [
+        160,
+        136
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        104
+      ],
+      "safe_zone_verified": true,
+      "notes": "Ch.1 Clover Valley - Stone Arch Culvert"
+    },
+    {
+      "id": "tile_ch1_creek_bridge",
+      "category": "tile",
+      "single": "tiles/tile_ch1_creek_bridge.png",
+      "frame_size": [
+        160,
+        136
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        104
+      ],
+      "safe_zone_verified": true,
+      "notes": "Ch.1 Clover Valley - Creek Trestle Bridge"
+    },
+    {
+      "id": "tile_ch2_pine_forest",
+      "category": "tile",
+      "single": "tiles/tile_ch2_pine_forest.png",
+      "frame_size": [
+        160,
+        136
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        104
+      ],
+      "safe_zone_verified": true,
+      "notes": "Ch.2 Misty Harbour - Pine Forest"
+    },
+    {
+      "id": "tile_ch2_coastal_cliff",
+      "category": "tile",
+      "single": "tiles/tile_ch2_coastal_cliff.png",
+      "frame_size": [
+        160,
+        136
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        104
+      ],
+      "safe_zone_verified": true,
+      "notes": "Ch.2 Misty Harbour - Coastal Cliff"
+    },
+    {
+      "id": "tile_ch2_harbour_pilings",
+      "category": "tile",
+      "single": "tiles/tile_ch2_harbour_pilings.png",
+      "frame_size": [
+        160,
+        136
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        104
+      ],
+      "safe_zone_verified": true,
+      "notes": "Ch.2 Misty Harbour - Harbour Pilings"
+    },
+    {
+      "id": "tile_ch2_fog_lamp",
+      "category": "tile",
+      "single": "tiles/tile_ch2_fog_lamp.png",
+      "frame_size": [
+        160,
+        136
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        104
+      ],
+      "safe_zone_verified": true,
+      "notes": "Ch.2 Misty Harbour - Fog Lamp"
+    },
+    {
+      "id": "outpost_arrival_buffer",
+      "category": "outpost_prop",
+      "single": "outposts/outpost_arrival_buffer.png",
+      "frame_size": [
+        28,
+        16
+      ],
+      "frame_count": 1,
+      "strip_rel_xy": [
+        220,
+        88
+      ],
+      "anchor": [
+        0,
+        16
+      ],
+      "notes": "Outpost rail end arrival buffer"
+    },
+    {
+      "id": "outpost_town_signboard",
+      "category": "outpost_prop",
+      "single": "outposts/outpost_town_signboard.png",
+      "frame_size": [
+        36,
+        48
+      ],
+      "frame_count": 1,
+      "strip_rel_xy": [
+        20,
+        56
+      ],
+      "anchor": [
+        18,
+        48
+      ],
+      "notes": "Outpost town signboard & status crest"
+    },
+    {
+      "id": "outpost_ch1_clover_bakery",
+      "category": "outpost",
+      "single": "outposts/outpost_ch1_clover_bakery.png",
+      "frame_size": [
+        260,
+        136
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        104
+      ],
+      "safe_zone_verified": true,
+      "notes": "Ch.1 Stop 1: Clover Bakery Stall"
+    },
+    {
+      "id": "outpost_ch1_old_windmill",
+      "category": "outpost",
+      "single": "outposts/outpost_ch1_old_windmill.png",
+      "frame_size": [
+        260,
+        136
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        104
+      ],
+      "safe_zone_verified": true,
+      "notes": "Ch.1 Stop 2: Old Windmill"
+    },
+    {
+      "id": "outpost_ch1_sunlit_viaduct",
+      "category": "outpost",
+      "single": "outposts/outpost_ch1_sunlit_viaduct.png",
+      "frame_size": [
+        260,
+        136
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        104
+      ],
+      "safe_zone_verified": true,
+      "notes": "Ch.1 Stop 3: Sunlit Viaduct"
+    },
+    {
+      "id": "outpost_ch2_pinewood_halt",
+      "category": "outpost",
+      "single": "outposts/outpost_ch2_pinewood_halt.png",
+      "frame_size": [
+        260,
+        136
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        104
+      ],
+      "safe_zone_verified": true,
+      "notes": "Ch.2 Stop 1: Pinewood Halt"
+    },
+    {
+      "id": "outpost_ch2_gull_cove_pier",
+      "category": "outpost",
+      "single": "outposts/outpost_ch2_gull_cove_pier.png",
+      "frame_size": [
+        260,
+        136
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        104
+      ],
+      "safe_zone_verified": true,
+      "notes": "Ch.2 Stop 2: Gull Cove Pier"
+    },
+    {
+      "id": "outpost_ch2_lighthouse_pier",
+      "category": "outpost",
+      "single": "outposts/outpost_ch2_lighthouse_pier.png",
+      "frame_size": [
+        260,
+        136
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        104
+      ],
+      "safe_zone_verified": true,
+      "notes": "Ch.2 Stop 3: Lighthouse Pier"
+    },
+    {
+      "id": "weather_morning_mist",
+      "category": "weather",
+      "single": "weather/weather_morning_mist.png",
+      "sheet": "weather/weather_morning_mist_sheet.png",
+      "frame_size": [
+        160,
+        136
+      ],
+      "frame_count": 2,
+      "safe_zone_verified": true,
+      "notes": "Morning mist wisps (y=48..104, y>=128 100% transparent)"
+    },
+    {
+      "id": "weather_light_rain",
+      "category": "weather",
+      "single": "weather/weather_light_rain.png",
+      "sheet": "weather/weather_light_rain_sheet.png",
+      "frame_size": [
+        160,
+        136
+      ],
+      "frame_count": 2,
+      "safe_zone_verified": true,
+      "notes": "Crisp diagonal pixel rain & rail splashes (y<124)"
+    },
+    {
+      "id": "weather_sunbeam",
+      "category": "weather",
+      "single": "weather/weather_sunbeam.png",
+      "frame_size": [
+        160,
+        136
+      ],
+      "frame_count": 1,
+      "safe_zone_verified": true,
+      "notes": "Diagonal warm sunbeams & dust motes (y<120)"
+    },
+    {
+      "id": "tod_dusk_tint",
+      "category": "weather",
+      "single": "weather/tod_dusk_tint.png",
+      "frame_size": [
+        160,
+        136
+      ],
+      "frame_count": 1,
+      "safe_zone_verified": true,
+      "notes": "Warm amber dusk atmospheric overlay (y<127)"
+    },
+    {
+      "id": "tod_night_stars",
+      "category": "weather",
+      "single": "weather/tod_night_stars.png",
+      "frame_size": [
+        160,
+        136
+      ],
+      "frame_count": 1,
+      "safe_zone_verified": true,
+      "notes": "Night indigo tint & starlight (y<127)"
+    },
+    {
+      "id": "postcard_01_before_sunrise",
+      "category": "postcard",
+      "single": "postcards/postcard_01_before_sunrise.png",
+      "frame_size": [
+        392,
+        160
+      ],
+      "frame_count": 1,
+      "notes": "Ch.1 Stop 1: Before Sunrise"
+    },
+    {
+      "id": "postcard_02_flour_and_dawn",
+      "category": "postcard",
+      "single": "postcards/postcard_02_flour_and_dawn.png",
+      "frame_size": [
+        392,
+        160
+      ],
+      "frame_count": 1,
+      "notes": "Ch.1 Stop 2: Flour & Dawn"
+    },
+    {
+      "id": "postcard_03_the_morning_table",
+      "category": "postcard",
+      "single": "postcards/postcard_03_the_morning_table.png",
+      "frame_size": [
+        392,
+        160
+      ],
+      "frame_count": 1,
+      "notes": "Ch.1 Stop 3: The Morning Table"
+    },
+    {
+      "id": "postcard_04_mist_over_the_pines",
+      "category": "postcard",
+      "single": "postcards/postcard_04_mist_over_the_pines.png",
+      "frame_size": [
+        392,
+        160
+      ],
+      "frame_count": 1,
+      "notes": "Ch.2 Stop 1: Mist Over the Pines"
+    },
+    {
+      "id": "postcard_05_rain_over_gull_cove",
+      "category": "postcard",
+      "single": "postcards/postcard_05_rain_over_gull_cove.png",
+      "frame_size": [
+        392,
+        160
+      ],
+      "frame_count": 1,
+      "notes": "Ch.2 Stop 2: Rain Over Gull Cove"
+    },
+    {
+      "id": "postcard_06_beacon_in_the_squall",
+      "category": "postcard",
+      "single": "postcards/postcard_06_beacon_in_the_squall.png",
+      "frame_size": [
+        392,
+        160
+      ],
+      "frame_count": 1,
+      "notes": "Ch.2 Stop 3: Beacon in the Squall"
+    },
+    {
+      "id": "var_warm_tea",
+      "category": "postcard_variant",
+      "single": "postcards/variants/var_warm_tea.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 1,
+      "notes": "Postcard variant stamp badge: var_warm_tea"
+    },
+    {
+      "id": "var_blue_ribbon",
+      "category": "postcard_variant",
+      "single": "postcards/variants/var_blue_ribbon.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 1,
+      "notes": "Postcard variant stamp badge: var_blue_ribbon"
+    },
+    {
+      "id": "var_stone_flour",
+      "category": "postcard_variant",
+      "single": "postcards/variants/var_stone_flour.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 1,
+      "notes": "Postcard variant stamp badge: var_stone_flour"
+    },
+    {
+      "id": "var_cinnamon_bundle",
+      "category": "postcard_variant",
+      "single": "postcards/variants/var_cinnamon_bundle.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 1,
+      "notes": "Postcard variant stamp badge: var_cinnamon_bundle"
+    },
+    {
+      "id": "var_honey_brioche",
+      "category": "postcard_variant",
+      "single": "postcards/variants/var_honey_brioche.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 1,
+      "notes": "Postcard variant stamp badge: var_honey_brioche"
+    },
+    {
+      "id": "var_postmaster_seal",
+      "category": "postcard_variant",
+      "single": "postcards/variants/var_postmaster_seal.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 1,
+      "notes": "Postcard variant stamp badge: var_postmaster_seal"
+    },
+    {
+      "id": "var_stray_kittens",
+      "category": "postcard_variant",
+      "single": "postcards/variants/var_stray_kittens.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 1,
+      "notes": "Postcard variant stamp badge: var_stray_kittens"
+    },
+    {
+      "id": "var_dry_kindling",
+      "category": "postcard_variant",
+      "single": "postcards/variants/var_dry_kindling.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 1,
+      "notes": "Postcard variant stamp badge: var_dry_kindling"
+    },
+    {
+      "id": "var_resin_lantern",
+      "category": "postcard_variant",
+      "single": "postcards/variants/var_resin_lantern.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 1,
+      "notes": "Postcard variant stamp badge: var_resin_lantern"
+    },
+    {
+      "id": "var_dry_flour_sack",
+      "category": "postcard_variant",
+      "single": "postcards/variants/var_dry_flour_sack.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 1,
+      "notes": "Postcard variant stamp badge: var_dry_flour_sack"
+    },
+    {
+      "id": "var_hot_chowder",
+      "category": "postcard_variant",
+      "single": "postcards/variants/var_hot_chowder.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 1,
+      "notes": "Postcard variant stamp badge: var_hot_chowder"
+    },
+    {
+      "id": "var_brass_wick",
+      "category": "postcard_variant",
+      "single": "postcards/variants/var_brass_wick.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 1,
+      "notes": "Postcard variant stamp badge: var_brass_wick"
+    },
+    {
+      "id": "var_star_chart",
+      "category": "postcard_variant",
+      "single": "postcards/variants/var_star_chart.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 1,
+      "notes": "Postcard variant stamp badge: var_star_chart"
+    }
+  ]
+}
