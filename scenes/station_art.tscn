@@ -5,6 +5,21 @@
 [ext_resource type="Texture2D" path="res://art/preview/train.png" id="3"]
 [ext_resource type="Texture2D" path="res://art/preview/mailbox_mail.png" id="4"]
 [ext_resource type="Texture2D" path="res://art/preview/loaf.png" id="5"]
+[ext_resource type="Texture2D" path="res://art/stage_a/car_bakery_cutaway_shell.png" id="6"]
+[ext_resource type="Texture2D" path="res://art/stage_a/car_bakery_wheels_sheet.png" id="7"]
+[ext_resource type="Texture2D" path="res://art/stage_a/interior_oven_sheet.png" id="8"]
+[ext_resource type="Texture2D" path="res://art/stage_a/interior_prep_table.png" id="9"]
+[ext_resource type="Texture2D" path="res://art/stage_a/nell_bake_loop_sheet.png" id="10"]
+[ext_resource type="Texture2D" path="res://art/stage_a/car_awning_cream.png" id="11"]
+[ext_resource type="Texture2D" path="res://art/stage_a/prop_roof_sparrows_sheet.png" id="12"]
+[ext_resource type="Texture2D" path="res://art/stage_a/prop_dock_bell_sheet.png" id="13"]
+[ext_resource type="Texture2D" path="res://art/trains/loco_kettle_sheet.png" id="14"]
+[ext_resource type="Texture2D" path="res://art/trains/smoke_puff_sheet.png" id="15"]
+[ext_resource type="Texture2D" path="res://art/stage_a/prop_suitcase_open.png" id="16"]
+[ext_resource type="Texture2D" path="res://art/stage_a/loaf_roll_sheet.png" id="17"]
+[ext_resource type="Texture2D" path="res://art/stage_a/nell_step_down_sheet.png" id="18"]
+[ext_resource type="Texture2D" path="res://art/characters/pip_idle_sheet.png" id="19"]
+[ext_resource type="Texture2D" path="res://art/props/prop_loaf.png" id="20"]
 
 [sub_resource type="StyleBoxFlat" id="Pill"]
 bg_color = Color(1, 0.973, 0.922, 1)
@@ -19,6 +34,41 @@ corner_radius_bottom_left = 7
 corner_radius_bottom_right = 7
 anti_aliasing = false
 
+[sub_resource type="StyleBoxFlat" id="SlotGlow"]
+bg_color = Color(0.965, 0.784, 0.373, 0.22)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.973, 0.922, 0.95)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="SwatchCream"]
+bg_color = Color(1, 0.973, 0.922, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.173, 0.106, 0.141, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="SwatchRed"]
+bg_color = Color(0.784, 0.294, 0.294, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.173, 0.106, 0.141, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+anti_aliasing = false
+
 [node name="StationArt" type="Node2D"]
 texture_filter = 1
 script = ExtResource("1")
@@ -31,6 +81,172 @@ centered = false
 position = Vector2(176, 40)
 texture = ExtResource("3")
 centered = false
+
+[node name="StageA" type="Node2D" parent="."]
+visible = false
+
+[node name="DockBell" type="Sprite2D" parent="StageA"]
+visible = false
+position = Vector2(96, 28)
+texture = ExtResource("13")
+centered = false
+hframes = 4
+
+[node name="Carriage" type="Node2D" parent="StageA"]
+position = Vector2(200, 26)
+
+[node name="Shell" type="Sprite2D" parent="StageA/Carriage"]
+texture = ExtResource("6")
+centered = false
+
+[node name="SlotLeftOutline" type="Panel" parent="StageA/Carriage"]
+visible = false
+offset_left = 8.0
+offset_top = 10.0
+offset_right = 40.0
+offset_bottom = 38.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SlotGlow")
+
+[node name="SlotRightOutline" type="Panel" parent="StageA/Carriage"]
+visible = false
+offset_left = 56.0
+offset_top = 10.0
+offset_right = 88.0
+offset_bottom = 38.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SlotGlow")
+
+[node name="PrepTable" type="Sprite2D" parent="StageA/Carriage"]
+visible = false
+position = Vector2(56, 10)
+texture = ExtResource("9")
+centered = false
+hframes = 2
+
+[node name="Oven" type="Sprite2D" parent="StageA/Carriage"]
+visible = false
+position = Vector2(8, 10)
+texture = ExtResource("8")
+centered = false
+hframes = 4
+
+[node name="DoorLoaf" type="Sprite2D" parent="StageA/Carriage"]
+visible = false
+position = Vector2(4, 28)
+texture = ExtResource("20")
+centered = false
+
+[node name="NellInside" type="Sprite2D" parent="StageA/Carriage"]
+visible = false
+position = Vector2(26, 7)
+texture = ExtResource("10")
+centered = false
+hframes = 6
+
+[node name="Awning" type="Sprite2D" parent="StageA/Carriage"]
+visible = false
+texture = ExtResource("11")
+centered = false
+
+[node name="Wheels" type="Sprite2D" parent="StageA/Carriage"]
+position = Vector2(0, 36)
+texture = ExtResource("7")
+centered = false
+hframes = 4
+
+[node name="Sparrows" type="Sprite2D" parent="StageA/Carriage"]
+visible = false
+position = Vector2(24, -14)
+texture = ExtResource("12")
+centered = false
+hframes = 4
+
+[node name="Loco" type="Sprite2D" parent="StageA"]
+position = Vector2(312, 36)
+texture = ExtResource("14")
+centered = false
+hframes = 2
+
+[node name="SmokePuff" type="Sprite2D" parent="StageA"]
+position = Vector2(342, 20)
+texture = ExtResource("15")
+centered = false
+hframes = 4
+
+[node name="Suitcase" type="Sprite2D" parent="StageA"]
+visible = false
+position = Vector2(184, 54)
+texture = ExtResource("16")
+centered = false
+
+[node name="LoafRoll" type="Sprite2D" parent="StageA"]
+visible = false
+position = Vector2(168, 58)
+texture = ExtResource("17")
+centered = false
+hframes = 4
+
+[node name="NellPlatform" type="Sprite2D" parent="StageA"]
+visible = false
+position = Vector2(188, 38)
+texture = ExtResource("18")
+centered = false
+hframes = 4
+
+[node name="Pip" type="Sprite2D" parent="StageA"]
+position = Vector2(146, 38)
+texture = ExtResource("19")
+centered = false
+hframes = 4
+
+[node name="OvenStaging" type="Sprite2D" parent="StageA"]
+visible = false
+position = Vector2(176, 42)
+texture = ExtResource("8")
+centered = false
+hframes = 4
+
+[node name="AwningSwatches" type="Node2D" parent="StageA"]
+visible = false
+
+[node name="Cream" type="Panel" parent="StageA/AwningSwatches"]
+offset_left = 200.0
+offset_top = 6.0
+offset_right = 246.0
+offset_bottom = 24.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SwatchCream")
+
+[node name="Text" type="Label" parent="StageA/AwningSwatches/Cream"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.173, 0.106, 0.141, 1)
+theme_override_font_sizes/font_size = 9
+text = "Cream"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Red" type="Panel" parent="StageA/AwningSwatches"]
+offset_left = 250.0
+offset_top = 6.0
+offset_right = 296.0
+offset_bottom = 24.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SwatchRed")
+
+[node name="Text" type="Label" parent="StageA/AwningSwatches/Red"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.973, 0.922, 1)
+theme_override_font_sizes/font_size = 9
+text = "Red"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Mailbox" type="Sprite2D" parent="."]
 position = Vector2(112, 34)

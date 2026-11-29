@@ -1,0 +1,22 @@
+{
+	"schema_version": 1,
+	"save_seq": 1,
+	"event_step": "EVT01_ARRIVAL",
+	"oven_slot": "none",
+	"awning_color": "none",
+	"delivery_choice": "none",
+	"tray_at_door": false,
+	"active_trip_id": 0,
+	"trip_departed_unix_ms": 0,
+	"trip_duration_ms": 30000,
+	"reward_claimed": false,
+	"claimed_trip_ids": [],
+	"completed_events": [],
+	"prefs": {
+		"anchor": 0,
+		"screen_index": 0,
+		"sound_enabled": false,
+		"station_hidden": false,
+		"click_through": false
+	}
+}

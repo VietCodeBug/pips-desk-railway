@@ -1,0 +1,22 @@
+{
+	"schema_version": 1,
+	"save_seq": 4,
+	"event_step": "STAGE_A_POST_PLAY",
+	"oven_slot": "right",
+	"awning_color": "cream",
+	"delivery_choice": "birds",
+	"tray_at_door": true,
+	"active_trip_id": 0,
+	"trip_departed_unix_ms": 0,
+	"trip_duration_ms": 30000,
+	"reward_claimed": true,
+	"claimed_trip_ids": [1],
+	"completed_events": ["01", "02"],
+	"prefs": {
+		"anchor": 0,
+		"screen_index": 0,
+		"sound_enabled": false,
+		"station_hidden": false,
+		"click_through": false
+	}
+}

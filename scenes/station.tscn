@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://scenes/controls.tscn" id="2"]
 [ext_resource type="Texture2D" path="res://art/tray.svg" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/station_art.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/action_popover.tscn" id="5"]
 
 [node name="Station" type="Node"]
 script = ExtResource("1")
@@ -18,6 +19,8 @@ render_target_update_mode = 0
 [node name="World" parent="Artwork" instance=ExtResource("4")]
 
 [node name="Controls" parent="." instance=ExtResource("2")]
+
+[node name="ActionPopover" parent="." instance=ExtResource("5")]
 
 [node name="Tray" type="StatusIndicator" parent="."]
 icon = ExtResource("3")

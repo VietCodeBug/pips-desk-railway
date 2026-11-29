@@ -1,0 +1,147 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/stage_a/icon_choice_dock_keeper.png" id="1"]
+[ext_resource type="Texture2D" path="res://art/stage_a/icon_choice_birds.png" id="2"]
+
+[sub_resource type="StyleBoxFlat" id="PopoverBg"]
+bg_color = Color(0.961, 0.914, 0.827, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.173, 0.106, 0.141, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+anti_aliasing = false
+
+[node name="ActionPopover" type="Window"]
+title = "Pip's Desk Railway"
+visible = false
+borderless = true
+always_on_top = true
+unresizable = true
+unfocusable = true
+force_native = true
+size = Vector2i(360, 152)
+content_scale_size = Vector2i(360, 152)
+content_scale_mode = 1
+
+[node name="Frame" type="PanelContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_styles/panel = SubResource("PopoverBg")
+
+[node name="Margin" type="MarginContainer" parent="Frame"]
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Box" type="VBoxContainer" parent="Frame/Margin"]
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Header" type="HBoxContainer" parent="Frame/Margin/Box"]
+theme_override_constants/separation = 6
+
+[node name="PopTitle" type="Label" parent="Frame/Margin/Box/Header"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.173, 0.106, 0.141, 1)
+theme_override_font_sizes/font_size = 13
+text = "Build Bakery"
+
+[node name="PopClose" type="Button" parent="Frame/Margin/Box/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 22)
+focus_mode = 0
+text = "X"
+
+[node name="PopBody" type="Label" parent="Frame/Margin/Box"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.231, 0.137, 0.188, 1)
+theme_override_font_sizes/font_size = 12
+text = "I brought the oven. I seem to have forgotten the bakery."
+autowrap_mode = 3
+
+[node name="PopOvenRow" type="HBoxContainer" parent="Frame/Margin/Box"]
+unique_name_in_owner = true
+visible = false
+theme_override_constants/separation = 8
+
+[node name="PopOvenLeft" type="Button" parent="Frame/Margin/Box/PopOvenRow"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Place Oven (Left)"
+
+[node name="PopOvenRight" type="Button" parent="Frame/Margin/Box/PopOvenRow"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Place Oven (Right)"
+
+[node name="PopAwningRow" type="HBoxContainer" parent="Frame/Margin/Box"]
+unique_name_in_owner = true
+visible = false
+theme_override_constants/separation = 8
+
+[node name="PopAwningCream" type="Button" parent="Frame/Margin/Box/PopAwningRow"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Cream Awning"
+
+[node name="PopAwningRed" type="Button" parent="Frame/Margin/Box/PopAwningRow"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Red Awning"
+
+[node name="PopChoiceRow" type="HBoxContainer" parent="Frame/Margin/Box"]
+unique_name_in_owner = true
+visible = false
+theme_override_constants/separation = 8
+
+[node name="PopChoiceDock" type="Button" parent="Frame/Margin/Box/PopChoiceRow"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Dock Keeper"
+icon = ExtResource("1")
+
+[node name="PopChoiceBirds" type="Button" parent="Frame/Margin/Box/PopChoiceRow"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Feed the Birds"
+icon = ExtResource("2")
+
+[node name="PopChoiceSub" type="Label" parent="Frame/Margin/Box"]
+unique_name_in_owner = true
+visible = false
+theme_override_colors/font_color = Color(0.32, 0.21, 0.24, 1)
+theme_override_font_sizes/font_size = 11
+text = "Dock Keeper: Hang a landing bell · Birds: Share broken loaves"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="PopPostRow" type="HBoxContainer" parent="Frame/Margin/Box"]
+unique_name_in_owner = true
+visible = false
+theme_override_constants/separation = 6
+
+[node name="PopTrayDoor" type="Button" parent="Frame/Margin/Box/PopPostRow"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Share Crumbs at Door"
+
+[node name="PopSwapOven" type="Button" parent="Frame/Margin/Box/PopPostRow"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Move Oven Side"
