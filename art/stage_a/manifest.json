@@ -12,7 +12,7 @@
   ],
   "outline_hex": "#2C1B24",
   "smoke_puff_rim_upgraded": true,
-  "total_assets": 17,
+  "total_assets": 18,
   "assets": [
     {
       "id": "car_bakery_cutaway_shell",
@@ -336,6 +336,25 @@
         0
       ],
       "notes": "Visual choice card icon for Feed the Birds"
+    },
+    {
+      "id": "station_base_clean",
+      "category": "stage_a",
+      "single": "stage_a/station_base_clean.png",
+      "frame_size": [
+        400,
+        96
+      ],
+      "sheet_size": [
+        400,
+        96
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "notes": "Clean Stage A station backdrop derived from art/preview/station.png with baked-in shelter Pip and small left bell removed; 0px in y=88..95"
     }
   ]
 }
