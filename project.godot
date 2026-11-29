@@ -1,0 +1,19 @@
+config_version=5
+
+[application]
+
+config/name="Pip's Desk Railway"
+run/main_scene="res://scenes/station.tscn"
+config/features=PackedStringArray("4.0", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=400
+window/size/viewport_height=96
+window/stretch/mode="canvas_items"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+textures/canvas_textures/default_texture_filter=0

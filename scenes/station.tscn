@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[node name="Station" type="Node2D"]
+
+[node name="Platform" type="Polygon2D" parent="."]
+color = Color(0.44, 0.29, 0.28, 1)
+polygon = PackedVector2Array(12, 72, 388, 72, 388, 88, 12, 88)
+
+[node name="PipPlaceholder" type="Polygon2D" parent="."]
+color = Color(0.96, 0.83, 0.64, 1)
+polygon = PackedVector2Array(48, 72, 48, 53, 52, 44, 59, 51, 66, 51, 73, 44, 77, 53, 77, 72)
+
+[node name="TrainPlaceholder" type="Polygon2D" parent="."]
+color = Color(0.7, 0.28, 0.22, 1)
+polygon = PackedVector2Array(185, 72, 185, 54, 202, 54, 202, 44, 227, 44, 227, 54, 248, 54, 248, 72)
