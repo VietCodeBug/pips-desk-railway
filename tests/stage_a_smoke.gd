@@ -224,6 +224,13 @@ func _test_scene_integration_zero_focus_and_hidden_pause() -> void:
 		and station.world.get_node("StageA/Carriage/NellInside").texture.resource_path.ends_with("nell_serve_door_sheet.png"),
 		"Preset Birds shows 2 roof sparrows and Nell serving crumbs at doorway"
 	)
+	_check(
+		station.stage_a.step() == "STAGE_A_POST_PLAY"
+		and station.stage_a.oven_slot() == "right"
+		and station.stage_a.tray_at_door()
+		and station.world.get_node("StageA/Carriage/DoorLoaf").visible,
+		"Preset B (oven_slot == right, tray_at_door == true) shows DoorLoaf at doorway"
+	)
 
 	# Hidden / Fullscreen pauses SubViewport rendering and skips _process animation
 	station.menu.id_pressed.emit(station.Menu.HIDE)

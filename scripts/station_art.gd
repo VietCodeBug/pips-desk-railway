@@ -149,7 +149,7 @@ func update_stage_a(snapshot: Dictionary) -> void:
 		prep_table.frame = 1 if has_loaves else 0
 
 	var serving_at_door := (step == "STAGE_A_POST_PLAY") and tray_at_door and not is_replay
-	door_loaf.visible = serving_at_door and effective_oven == "left"
+	door_loaf.visible = serving_at_door and effective_oven in ["left", "right"]
 
 	# Nell inside carriage
 	nell_inside.visible = effective_oven in ["left", "right"]
