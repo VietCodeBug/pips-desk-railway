@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pip’s Desk Railway | Willow Line</title>
+<style>
+:root{color-scheme:dark;--bg:#171e21;--tile:#232c2c;--ink:#faf0d8;--quiet:#babfaf;--edge:#4b5750;--saffron:#efbf77;--jade:#85bc9e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 10%,#4a433a,transparent 68%),var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;color:inherit;background:#323c38;border:1px solid #5d685b;border-radius:9px;padding:8px 12px;font-weight:650;white-space:normal}button:hover:not(:disabled){border-color:var(--saffron);background:#4b4b3d}button:disabled{opacity:.45;cursor:default}button:focus-visible,[tabindex]:focus-visible{outline:2px solid #ffe3ab;outline-offset:3px}.major{background:#e7b970;color:#242519;border-color:#e7b970}.major:hover:not(:disabled){background:#ffd999}
+main{max-width:1270px;margin:auto;padding:25px 32px 24px}header{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:0 1px 12px;border-bottom:1px solid #ffffff23}.logo{font-size:11px;font-weight:800;letter-spacing:.19em;display:flex;gap:10px;align-items:center}.seal{display:grid;place-items:center;width:30px;height:30px;border:1px solid #a3835d;border-radius:50%;color:var(--saffron);background:#413c30;font-size:16px}.tools{display:flex;flex-wrap:wrap;gap:6px}.tools button{font-size:11px;padding:5px 9px}button[aria-pressed="true"]{border-color:var(--jade);color:#e4f4d5}
+.title{display:flex;align-items:end;justify-content:space-between;margin:16px 0 13px;gap:12px}.eyebrow{color:var(--saffron);letter-spacing:.19em;font-weight:750;text-transform:uppercase;font-size:10px;margin:0 0 5px}.title h1{font:normal clamp(36px,6vw,64px)/.96 Georgia,serif;letter-spacing:-.035em;margin:0}.title>p{color:#dad3bd;font:italic 16px Georgia,serif;text-align:right;margin:0 0 6px}
+.scene-wrap{border:1px solid #aa987171;border-radius:13px;overflow:hidden;position:relative;background:#344842;box-shadow:0 16px 55px #1017148f}svg#scene{display:block;width:100%;height:auto;user-select:none;touch-action:none;overflow:hidden}.scene-wrap .stamp{position:absolute;z-index:1;top:8px;left:9px;font-size:8px;color:#feebbb;background:#263b34dd;border:1px solid #e3bc7a7a;padding:4px 8px;border-radius:50px;letter-spacing:.12em;pointer-events:none}
+.board{margin-top:15px;padding:14px 15px 13px;border:1px solid var(--edge);border-radius:11px;background:#222c2be8}.steps{display:flex;gap:8px;border-bottom:1px solid #ffffff18;padding-bottom:9px;margin-bottom:10px;font-size:10px;letter-spacing:.11em;font-weight:750;flex-wrap:wrap}.steps span{color:#9aab9b}.steps .now{color:var(--saffron)}.steps .past{color:#a2cdb3}
+.operation{display:grid;grid-template-columns: minmax(225px,.8fr) minmax(290px,1.2fr);gap:18px;align-items:center;min-height:104px}.instr h2{font:normal 27px/1.1 Georgia,serif;margin:0 0 4px}.instr p{margin:0;color:#e4dac4;font-size:13px;max-width:52ch}.control{min-width:0}.control-line{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.control .message{color:#b9c7b7;margin:6px 0 0;font-size:12px}.control-line button{font-size:13px}
+.statusbar{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:13px;color:#a7b8a8;text-transform:uppercase;letter-spacing:.12em;font-size:10px}.statusbar .last{margin-left:auto;color:#c8bda3;text-align:right}.token{font-size:10px;border-radius:5px;padding:3px 7px;border:1px solid #5d6959;color:#b4bfac;letter-spacing:.02em;text-transform:none}.token.got{border-color:#a8bc80;color:#e7edb0;background:#435338}
+[data-cart],#switch,#branch,#breadA,#breadB,#engine{cursor:pointer}.hidden{display:none}#highlight{pointer-events:none}.routes{transition:opacity .18s}.hint-ring{animation:pulse 1.8s ease-in-out infinite}.active-guest{animation:guest-bob 1.2s ease-in-out infinite}.smoke{animation:steam 1.7s linear infinite;transform-box:fill-box;transform-origin:center}.smoke.two{animation-delay:-.82s}.cloud{animation:cloud 21s ease-in-out infinite alternate}.windflag{animation:flag 1.2s ease-in-out infinite alternate;transform-origin:100% 50%;transform-box:fill-box}.eye{animation:blink 5s linear infinite;transform-box:fill-box;transform-origin:center}.working{animation:tug .37s ease-in-out alternate infinite;transform-origin:50% 100%;transform-box:fill-box}.coupled{animation:jolt .35s ease-out}
+svg .label{font:800 10px system-ui,sans-serif;letter-spacing:.11em;paint-order:stroke;stroke:#2b362e;stroke-width:2;fill:#fff3d0}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}@keyframes steam{0%{transform:translate(0,0) scale(.4);opacity:0}24%{opacity:.67}100%{transform:translate(-17px,-20px) scale(2);opacity:0}}
+@keyframes pulse{50%{opacity:.39}}@keyframes guest-bob{50%{transform:translateY(-2px)}}@keyframes cloud{to{transform:translateX(48px)}}@keyframes flag{to{transform:scaleY(.65)}}@keyframes tug{to{transform:rotate(-12deg)}}@keyframes jolt{42%{transform:translateX(3px)}} 
+body.size main{max-width:none;padding-bottom:95px}body.size .scene-wrap{position:fixed;width:min(400px,100vw - 18px);bottom:10px;left:12px;border-radius:6px;z-index:10}body.size .stamp{display:none}body.calm *{animation:none!important;transition:none!important}
+#scene .bread{cursor:grab}#scene .bread:active,[data-cart]:active{cursor:grabbing}
+#pip-stage{pointer-events:none}#pip-stage.is-yard{pointer-events:all;cursor:pointer}#pip-hit{pointer-events:all;fill:transparent}
+.motion-reel{margin-top:15px;border:1px solid #52625588;border-radius:10px;background:#202a28;color:#ebdbbb}
+.motion-reel summary{cursor:pointer;padding:9px 13px;font-weight:700}
+.reel-grid{display:grid;grid-template-columns:minmax(130px,200px) 1fr;gap:13px;align-items:center;padding:6px 13px 13px}
+.reel-art{height:144px;border-radius:8px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 75%,#6f7750,#314d44 68%,#2b403c);overflow:hidden}
+.reel-art>svg{max-width:100%;overflow:visible}
+.reel-notes p{margin:0 0 7px;color:#dcd0b7;font-size:13px}.reel-buttons{display:flex;flex-wrap:wrap;gap:5px}.reel-buttons button{font-size:11px;padding:4px 8px}
+body.size .motion-reel{display:none}
+@media(max-width:480px){.reel-grid{grid-template-columns:90px 1fr}.reel-art{height:105px}}
+@media(max-width:700px){main{padding:12px}.title{margin:13px 0}.title>p{display:none}header{align-items:start}.logo{letter-spacing:.08em}.seal{display:none}.operation{grid-template-columns:1fr;gap:10px;min-height:0}.instr h2{font-size:24px}.statusbar .last{margin-left:0}.board{margin-top:10px}.scene-wrap{border-radius:8px}}
+/* Layer coordinates are in the actor’s 60×68 viewBox. Do not scale the rig to animate it. */
+[data-actor="pip"]{overflow:visible;pointer-events:none}
+.rig-happy-eyes,.rig-smile,.rig-blush{display:none}
+[data-pose="idle"] .rig-eyes{animation:pip-blink 4.7s step-end infinite}
+[data-pose="idle"] .rig-body{animation:pip-breathe 2.6s ease-in-out infinite}
+[data-pose="idle"] .rig-tail{animation:pip-tail 2.8s ease-in-out infinite}
+[data-pose="idle"] .rig-ear{animation:pip-ear 4.6s ease-in-out infinite}
+[data-pose="wave"] .rig-arm{animation:pip-wave .48s ease-in-out 2}
+[data-pose="wave"] .rig-head{transform:rotate(-9deg)}
+[data-pose="walk"] .rig-body{animation:pip-step .32s ease-in-out infinite alternate}
+[data-pose="walk"] .rig-foot-a,[data-pose="walk"] .rig-arm-far{animation:pip-stride .44s ease-in-out infinite alternate}
+[data-pose="walk"] .rig-foot-b,[data-pose="walk"] .rig-arm{animation:pip-stride .44s ease-in-out -.44s infinite alternate}
+[data-pose="walk"] .rig-tail{animation:pip-tail .47s ease-in-out infinite alternate}
+[data-pose="inspect"] .rig-head{animation:pip-inspect .76s ease-in-out both}
+[data-pose="inspect"] .rig-arm{animation:pip-reach .76s ease-in-out both}
+[data-pose="board"] .rig-arm{transform:rotate(-123deg)}
+[data-pose="board"] .rig-foot-a{transform:rotate(28deg)}
+[data-pose="board"] .rig-foot-b{transform:rotate(-33deg)}
+[data-pose="board"] .rig-tail{transform:rotate(22deg)}
+[data-pose="board"] .rig-head{transform:rotate(13deg)}
+[data-pose="ride"] .rig-body{animation:pip-breathe .39s ease-in-out infinite alternate}
+[data-pose="ride"] .rig-tail,[data-pose="ride"] .rig-scarf{animation:pip-tail .58s ease-in-out infinite}
+[data-pose="ride"] .rig-eyes{animation:pip-blink 3.4s step-end infinite}
+[data-pose="brace"] .rig-body{transform:rotate(12deg)}
+[data-pose="brace"] .rig-head{transform:rotate(11deg)}
+[data-pose="brace"] .rig-arm{transform:rotate(-74deg)}
+[data-pose="pull"] .rig-body{animation:pip-haul .30s ease-in-out infinite alternate}
+[data-pose="pull"] .rig-head{transform:rotate(-17deg)}
+[data-pose="pull"] .rig-arm{transform:rotate(-109deg)}
+[data-pose="pull"] .rig-arm-far{transform:rotate(-117deg)}
+[data-pose="pull"] .rig-tail{transform:rotate(23deg)}
+[data-pose="pull"] .rig-foot-a{transform:rotate(20deg)}
+[data-pose="pull"] .rig-foot-b{transform:rotate(-18deg)}
+[data-pose="win"] .rig-body{animation:pip-win .55s ease-out 2}
+[data-pose="win"] .rig-arm,[data-pose="win"] .rig-arm-far{transform:rotate(-143deg)}
+[data-pose="win"] .rig-cap{animation:pip-hat .55s ease-out 2}
+[data-pose="wave"] :is(.rig-happy-eyes,.rig-smile,.rig-blush),
+[data-pose="win"] :is(.rig-happy-eyes,.rig-smile,.rig-blush),
+[data-pose="pull"] .rig-happy-eyes{display:inline}
+[data-pose="wave"] :is(.rig-eyes,.rig-mouth),[data-pose="win"] :is(.rig-eyes,.rig-mouth),[data-pose="pull"] .rig-eyes{display:none}
+@keyframes pip-blink{44%,48%,96%,100%{transform:scaleY(1)}46%,98%{transform:scaleY(.13)}}
+@keyframes pip-breathe{50%{transform:scaleY(.972)}}
+@keyframes pip-tail{50%{transform:rotate(-19deg)}}
+@keyframes pip-ear{67%,76%{transform:rotate(0)}71%{transform:rotate(15deg)}}
+@keyframes pip-wave{0%,100%{transform:rotate(-146deg)}50%{transform:rotate(-111deg)}}
+@keyframes pip-step{to{transform:translateY(-2.7px)}}
+@keyframes pip-stride{from{transform:rotate(-19deg)}to{transform:rotate(25deg)}}
+@keyframes pip-inspect{44%,64%{transform:rotate(19deg) translate(0,3px)}}
+@keyframes pip-reach{33%,65%{transform:rotate(-61deg)}}
+@keyframes pip-haul{from{transform:rotate(-12deg)}to{transform:rotate(-24deg) translateX(-3px)}}
+@keyframes pip-win{0%,100%{transform:none}37%{transform:translateY(-8px)}78%{transform:scale(1.05,.92)}}
+@keyframes pip-hat{37%{transform:translateY(-4px) rotate(8deg)}}
+
+#night-wash{transition:opacity 1.5s}body[data-chapter="2"] #night-wash{opacity:.18}body[data-chapter="3"] #night-wash{opacity:.6}
+.map-label,.map-note,.rider-name{fill:#f5dda8;font-family:system-ui,sans-serif;font-weight:750;paint-order:stroke;stroke:#283932;stroke-width:1.05;pointer-events:none}
+.map-label{font-size:9px;letter-spacing:.10em}.map-note{font-size:8px}.rider-name{font-size:8px}
+[data-rider],[data-slot],[data-point]{cursor:pointer}[data-rider]:active{cursor:grabbing}[data-slot]:hover rect,[data-point]:hover{stroke:#fff5c8;stroke-width:2}
+.warm-lamp{filter:drop-shadow(0 0 6px #f6b66e)}#fireflies{animation:lit-glance 3s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes lit-glance{50%{opacity:.25;transform:translate(4px,-5px)}}
+@media(max-width:460px){body.size .scene-wrap{width:calc(100vw - 24px)}}
+
+/* Keyboard outlines stay visible, mouse input will not outline the moving locomotive. */
+#scene :focus-visible{outline:0}
+body.keys #scene :focus-visible{outline:2px solid #ffe3ab;outline-offset:2px}
+.scene-quick{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:6px;max-width:76%;pointer-events:none;font-size:11px;color:#fff0cb;white-space:nowrap}
+.scene-quick span:not(:empty){background:#26342bea;border:1px solid #ceab6e;border-radius:100px;padding:3px 8px}.scene-quick button{pointer-events:auto;font-size:11px;padding:4px 8px;color:#24290f;background:#f5cb84;border-color:#dec184;white-space:nowrap}
+body.size .scene-quick{top:3px;font-size:8px}body.size .scene-quick span:not(:empty){padding:1px 4px}body.size .scene-quick button{font-size:8px;padding:2px 4px}
+[data-phase="drive"] #spot .stop-line{fill:#f0c66b}
+[data-phase="drive"][data-approach="near"] #spot .stop-line{fill:#eff4aa}
+#arrival-dot{display:none}body[data-phase="work"] #arrival-dot{display:block}
+@media(max-height:535px){main{padding-top:7px}.title{margin:8px 0}.title h1{font-size:32px}.board{margin-top:7px;padding:8px 10px}.steps{padding-bottom:4px;margin-bottom:5px}.operation{min-height:0;gap:7px}.instr h2{font-size:21px}.instr p,.control-line button{font-size:12px}.statusbar{margin-top:7px}.motion-reel{margin-top:9px}}
+@media(max-width:450px){.scene-quick{left:69%;max-width:59%;font-size:8px}.scene-quick button{font-size:8px;padding:2px 4px}}
+</style></head>
+<body>
+<main>
+<header><div class="logo"><span class="seal">◆</span><span>IANLAB / PIP’S DESK RAILWAY</span></div><div class="tools"><button id="view" aria-pressed="false">400×96 view</button><button id="motion" aria-pressed="false">Calm motion</button><button id="restart">Restart chapter</button></div></header>
+<div class="title"><div><p class="eyebrow" id="chapter-kicker">Willow Line · Chapter 1 / 3</p><h1 id="chapter-title">After the storm</h1></div><p id="chapter-sub">A blocked line. Two wagons.</p></div>
+<div class="scene-wrap"><span class="stamp" id="chapter-stamp">WILLOW HALT · 16:40</span>
+<div class="scene-quick"><span id="scene-hint"></span><button id="scene-action" hidden></button></div>
+<svg id="scene" viewBox="0 0 800 192" width="800" height="192" aria-label="Interactive toy railway">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#4d6a6e"/><stop offset=".6" stop-color="#a1aaa0"/><stop offset="1" stop-color="#e8c38b"/></linearGradient>
+<linearGradient id="ground" x2=".16" y2="1"><stop stop-color="#6a7750"/><stop offset=".5" stop-color="#43593f"/><stop offset="1" stop-color="#253d31"/></linearGradient>
+<linearGradient id="house" x2="0" y2="1"><stop stop-color="#e3b577"/><stop offset="1" stop-color="#ae7351"/></linearGradient>
+<linearGradient id="copper" x2="0" y2="1"><stop stop-color="#f2b782"/><stop offset=".47" stop-color="#bb664e"/><stop offset="1" stop-color="#773f39"/></linearGradient>
+<linearGradient id="engineMetal" x2="0" y2="1"><stop stop-color="#85b08b"/><stop offset=".47" stop-color="#507c6a"/><stop offset="1" stop-color="#2d5049"/></linearGradient>
+<linearGradient id="brass" x2="0" y2="1"><stop stop-color="#ffe1a0"/><stop offset=".52" stop-color="#d1a35e"/><stop offset="1" stop-color="#956345"/></linearGradient>
+<linearGradient id="glass" x2="0" y2="1"><stop stop-color="#fff0aa"/><stop offset="1" stop-color="#d79059"/></linearGradient>
+<pattern id="roof" width="8" height="7" patternUnits="userSpaceOnUse"><path d="M0 1h8M3 1v6" fill="none" opacity=".15" stroke="#f9cf99"/></pattern>
+<pattern id="grain" width="37" height="29" patternUnits="userSpaceOnUse"><path d="M3 6h1m14-4h1m10 13h1M11 21h2m18 7h2" stroke="#f5deb2" opacity=".17"/><path d="M7 13h1m14 8h2" stroke="#37392e" opacity=".19"/></pattern>
+<symbol id="wheel" viewBox="-12 -12 24 24"><circle r="11" fill="#292d27" stroke="#202824" stroke-width="1.5"/><circle r="8.3" fill="#593f35" stroke="#bf8e62" stroke-width="1.5"/><path d="M0-7v14M-7 0H7M-5-5 5 5m0-10L-5 5" stroke="#cd9d70" stroke-width="1.45"/><circle r="2.7" fill="#f2c47d"/></symbol>
+<symbol id="repairCart" viewBox="0 0 82 44"><path d="M2 28h78v7H2z" fill="#715745" stroke="#272e27" stroke-width="2"/><path d="M7 12h63v17H7z" fill="#704e38" stroke="#2c3229" stroke-width="2"/><path d="M8 14h61m-62 6h64m-61 6h57" fill="none" stroke="#c59363" stroke-width="1.6"/><path d="M11 15v13m55-13v13" stroke="#423b2e" stroke-width="3"/><rect x="15" y="4" width="22" height="17" rx="2" fill="#d29853" stroke="#292f26" stroke-width="2"/><path d="M21 4V1h10v3M15 10h22M22 10v4h6v-4" stroke="#584538" fill="none" stroke-width="1.5"/><path d="m42 21 8-13 13 4-9 6-6 5z" fill="#888a72" stroke="#333a31" stroke-width="1.5"/><path d="M59 12 72 6" stroke="#d0a76d" stroke-width="3"/><path d="M2 29h78" stroke="#e6bd73"/><use href="#wheel" x="9" y="28" width="17" height="17"/><use href="#wheel" x="56" y="28" width="17" height="17"/></symbol>
+<symbol id="bakeryCart" viewBox="0 0 82 48"><path d="M4 13h72v24H4z" fill="#ab7554" stroke="#332f28" stroke-width="2.2"/><path d="M9 16h64v15H9z" fill="#5e4935"/><rect x="12" y="19" width="18" height="12" rx="2" fill="#292f28"/><path d="M15 22h12v6H15z" fill="#efa964"/><path d="M16 27q4-7 10 0" fill="#ffdfa0"/><path d="M39 22h26v9H39z" fill="#dcb386"/><path d="M43 21q3-7 7 0m4 0q4-8 8 0" fill="#e8ad61" stroke="#6b4d35" stroke-width="1"/><path d="M3 13 8 5h65l6 8v4H2z" fill="#e8ba76" stroke="#3e302a" stroke-width="2"/><path d="M14 6h6l-2 10h-7zm16 0h7v10h-8zm18 0h7l2 10h-8zm17 0h7l5 10h-8z" fill="#ac6352"/><path d="M4 34h74v5H4z" fill="#4e7864" stroke="#303a2d" stroke-width="2"/><use href="#wheel" x="9" y="32" width="17" height="17"/><use href="#wheel" x="56" y="32" width="17" height="17"/></symbol>
+<symbol id="nell" viewBox="0 0 34 43"><path d="M12 17Q4 1 10 1q7 1 10 15m0 0q1-15 7-14 5 3-3 17" fill="#ead0ab" stroke="#564631" stroke-width="1.6"/><path d="m10 4 6 12m11-12-5 13" stroke="#bd857e" stroke-width="1.6"/><path d="M11 28h14l5 13H6z" fill="#ad655c" stroke="#4a392d" stroke-width="1.7"/><path d="M13 30h10l2 10H11z" fill="#edbd82"/><ellipse cx="18" cy="23" rx="11" ry="9" fill="#ead8b6" stroke="#4a392d" stroke-width="1.6"/><g class="eye" fill="#473b31"><circle cx="13.9" cy="22.7" r="1.1"/><circle cx="23" cy="22.7" r="1.1"/></g><path d="m16.9 26 3 .1m-8 1-2-1m17 0 2-1" fill="none" stroke="#ad7770" stroke-width="1.5" stroke-linecap="round"/></symbol>
+<symbol id="guest" viewBox="0 0 29 37"><path d="M6 27h16l4 9H4z" fill="#8a7867" stroke="#3a3b2d" stroke-width="1.6"/><circle cx="14" cy="17" r="10" fill="#d3a87a" stroke="#493d2d" stroke-width="1.7"/><path d="M4 13q4-14 15-8l5 7z" fill="#637861" stroke="#3e4938" stroke-width="1.5"/><path d="m11 18 .3 1m7-1 .3 1" stroke="#3b332d" stroke-width="1.9" stroke-linecap="round"/><path d="M7 26q7 4 16-1" fill="none" stroke="#eda961" stroke-width="2.5"/></symbol>
+<symbol id="coachCart" viewBox="0 0 82 47"><path d="M1 15h80v20H1z" fill="#926d58" stroke="#2e3b31" stroke-width="2"/>
+<path d="m1 16 4-8h71l5 8z" fill="#aa6450" stroke="#3c382d" stroke-width="1.8"/><path d="M8 9h65" stroke="#e1aa74" stroke-width="1"/>
+<path d="M5 18h71v13H5z" fill="#514736" stroke="#baa16b" stroke-width="1"/>
+<path d="M10 20h12v9H10zm16 0h12v9H26zm17 0h12v9H43zm17 0h12v9H60z" fill="#f5d28d"/><path d="M16 20v9m16-9v9m17-9v9m17-9v9" stroke="#9b7354"/>
+<path d="M3 34h76v4H3z" fill="#426f5d" stroke="#334537" stroke-width="1.5"/><use href="#wheel" x="9" y="29" width="17" height="17"/><use href="#wheel" x="55" y="29" width="17" height="17"/></symbol>
+<symbol id="lampCart" viewBox="0 0 82 47"><path d="M1 18h80v17H1z" fill="#7c6958" stroke="#303a32" stroke-width="2"/>
+<path d="M3 17q6-9 14-9h51q7 0 13 9z" fill="#375a5c" stroke="#354333" stroke-width="1.7"/><path d="M7 19h67v12H7z" fill="#424c42" stroke="#9a9069" stroke-width="1"/>
+<path d="M15 27v-5l8-3 8 3v5l-8 4zm33 0v-5l8-3 8 3v5l-8 4z" fill="#ecc17c" stroke="#98805c" stroke-width="1"/>
+<path d="M2 34h77v4H2z" fill="#738866" stroke="#374834" stroke-width="1.5"/><use href="#wheel" x="9" y="29" width="17" height="17"/><use href="#wheel" x="55" y="29" width="17" height="17"/></symbol>
+<symbol id="lyn" viewBox="0 0 36 41"><path d="M4 39q0-14 14-14t14 14" fill="#9486a0" stroke="#473e43" stroke-width="1.7"/>
+<path d="m9 18-2-9q0-5 4-4l6 10m5 0 4-10q4-1 4 3l-1 11" fill="#cfaa92" stroke="#574739" stroke-width="1.7"/>
+<path d="M6 21q0-11 12-11t13 11q0 12-13 12-12 0-12-12" fill="#e6c6aa" stroke="#5d4c44" stroke-width="1.7"/>
+<path d="M11 22q2-3 4 0m6 0q3-3 5 0m-9 4h3" stroke="#514442" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<path d="M8 31q10 5 21 0m-12 3v4" stroke="#ba8a8a" stroke-width="2.5" fill="none"/>
+</symbol>
+</defs>
+<!-- Landscape; no text baked into the illustrations. -->
+<path d="M0 0h800v192H0z" fill="url(#sky)"/><circle cx="649" cy="48" r="25" fill="#f5ce8e" opacity=".85"/>
+<g class="cloud" fill="none" stroke="#e9d9b7" stroke-linecap="round" opacity=".43"><path d="M78 32q72-5 124 1m215-19q58-7 142 6m137 15 84 1" stroke-width="4"/><path d="M226 48h126m-131 4h86m286 8h100" stroke-width="1.5"/></g>
+<path d="M0 88 46 75 86 76l69-27 56 16 43-9 47 25 73-23 28 3 24-14 34 15 57 2 31 12 63 3 41-13 42 9 44-12 62 24v80H0z" fill="#7d9387"/>
+<path d="M0 100q76-29 150-17t148 11q87-22 162-9 53 7 127 10t113-12 100 6v103H0z" fill="url(#ground)"/>
+<path d="M0 117q55-13 117-6m231-6q53-9 110-5m110 9q35 0 76-10m87 48 50-9" fill="none" stroke="#b5c286" stroke-width="2" opacity=".38"/><path d="M0 97h800v95H0z" fill="url(#grain)"/>
+<g fill="#2e5142">
+<path d="M7 99 26 63l18 37zM24 101 44 54l18 47zM166 98l13-31 14 31zM176 103l24-49 21 49zM201 94l13-34 13 34zM758 94l18-41 18 41zM745 104l15-29 12 29zM785 108l13-38 15 38z"/>
+</g>
+<!-- Willow Halt, two linked sheds, timber, tiled copper roof. -->
+<g transform="translate(30 56)" stroke-linejoin="round">
+<path d="M1 55h128v9H1z" fill="#5c4a38"/><path d="M10 19h87v39H10z" fill="url(#house)" stroke="#3f4430" stroke-width="2"/>
+<path d="M14 22v36m10-36v34m12-34v34m10-34v34m14-34v34m18-34v35m11-33v32" stroke="#8b6142" opacity=".52"/>
+<path d="m1 22 24-23h58l23 23-5 5H6z" fill="url(#copper)" stroke="#3d3d30" stroke-width="2.2"/><path d="m4 22 21-21h58l20 21z" fill="url(#roof)"/>
+<path d="M15 19h82m-71-9h61" fill="none" stroke="#f5bb7b" opacity=".51"/>
+<path d="M66 4V-7h10V8" fill="#af7858" stroke="#52483a" stroke-width="1.5"/><path d="M64-7h14" stroke="#de9b64" stroke-width="2"/>
+<path d="M97 31h30v26H97z" fill="#536d5c" stroke="#334535" stroke-width="2"/><path d="M92 33h39l-6-7H97z" fill="#b97a53" stroke="#3b4533" stroke-width="2"/>
+<rect x="20" y="31" width="16" height="15" rx="1.5" fill="#344638"/><rect x="70" y="31" width="16" height="15" rx="1.5" fill="#344638"/>
+<path d="M22 33h12v11H22zm50 0h12v11H72z" fill="url(#glass)"/><path d="M28 32v13m-7-6h14m43-7v13m-7-6h14" stroke="#706043"/>
+<path d="M45 56V35h15v21z" fill="#405f53" stroke="#434331" stroke-width="1.7"/><path d="M48 39h9v8h-9z" fill="#cba678"/><circle cx="56" cy="51" r="1" fill="#f3cd82"/>
+<path d="M9 57h115" stroke="#dfae73" stroke-width="2"/><path d="M14 60h105" stroke="#9b7252" stroke-width="2"/>
+<path d="M113 37h9v8h-9z" fill="#e1ad70" stroke="#3b503b" stroke-width="1.4"/>
+</g>
+<rect id="night-wash" width="800" height="192" fill="#152b4b" opacity="0" pointer-events="none"/>
+<!-- Station elements and rails. -->
+<g id="rails" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <path id="road-main" d="M6 132H515Q555 132 594 117T798 106" stroke="#24382d" stroke-width="15"/>
+ <path id="road-lower" d="M511 132Q548 132 581 151T798 162" stroke="#24382d" stroke-width="15"/>
+ <path class="ties" d="M6 132H515Q555 132 594 117T798 106 M511 132Q548 132 581 151T798 162" stroke="#8a7251" stroke-dasharray="1 7" stroke-width="12"/>
+ <path d="M6 129H515Q555 129 594 114T798 103 M6 135H515Q555 135 594 120T798 109 M511 129Q548 129 581 148T798 159 M511 135Q548 135 581 154T798 165" stroke="#c6b78f" stroke-width="1.5"/>
+ <path id="route-up" d="M511 132Q555 132 594 117T798 106" stroke="#f1cc7c" stroke-width="2.5" opacity=".25"/>
+ <path id="route-down" d="M511 132Q548 132 581 151T798 162" stroke="#eac578" stroke-width="2.5" opacity=".25"/>
+</g>
+<path d="M11 151h151v5H11z" fill="#795e40"/><path d="M13 151h148" stroke="#b48d56" stroke-width="1.5"/>
+<g fill="#859e65"><path d="m24 145-4-9 7 4 3-9 2 13zm140 7-4-9 8 4 4-10 3 14zm49 19-4-9 7 6 4-10 1 13zm305 5-3-7 6 3 5-9 2 12zm154 7-6-8 8 2 7-7-1 12zm101-40-3-8 8 4 5-7v11z"/></g>
+<path d="M598 136q39-8 78-6h82v5H674z" fill="#987854"/><path d="M602 136h150" stroke="#c09f6d" stroke-width="1.5"/>
+<g transform="translate(738 107)"><path d="M5 34V3m29 31V3" stroke="#4b4a33" stroke-width="2.8"/><path d="M0 8 6 0h30l6 8z" fill="#c38961" stroke="#5d4e39" stroke-width="1.5"/><path d="M7 27h24v3H7z" fill="#ceac73"/><path class="windflag" d="m12 12 14 2-14 5z" fill="#f1bb6b"/></g>
+<g id="open-sign" class="hidden" transform="translate(633 74)"><path d="M4 21V4h16" fill="none" stroke="#334431" stroke-width="2.8"/><path d="M19 7h10v9H19z" fill="#b8d28e" stroke="#3f5f44" stroke-width="1.7"/><path d="m21 11 2 2 3-4" fill="none" stroke="#4e6a43" stroke-width="1.5"/></g>
+<g id="branch" transform="translate(692 103)">
+ <path d="M-24 6Q-8-7 25-4m-37 3-8-10-8-2m15 17 13 8 15-1m-1-14 10-8" fill="none" stroke="#3b3526" stroke-width="6" stroke-linecap="round"/>
+ <path d="M-25 6Q-8-7 25-4m-37 3-8-10m7 16 13 8m14-15 10-8" fill="none" stroke="#906a48" stroke-width="2.1" stroke-linecap="round"/>
+ <path d="M-31-11q-10-10-13-1 5 6 13 1m54 0q10-11 19-9-7 10-19 9m-8 21q9-8 15-2-7 7-15 2" fill="#748859"/>
+ <ellipse id="branch-halo" class="hint-ring hidden" cx="0" cy="0" rx="40" ry="17" fill="none" stroke="#f6d18c" stroke-width="2" stroke-dasharray="4 4"/><rect x="-42" y="-22" width="84" height="45" fill="transparent"/>
+</g>
+<g id="switch" transform="translate(538 109)" aria-label="Track lever" role="button" tabindex="0">
+ <path d="M-8 14h17v7H-8z" fill="#8b7250" stroke="#354335" stroke-width="2"/>
+ <g id="lever-arm"><path d="M0 15 8-5" fill="none" stroke="#233a2f" stroke-width="6" stroke-linecap="round"/><path d="M0 15 8-5" fill="none" stroke="#c8ad6f" stroke-width="2.7" stroke-linecap="round"/><circle cx="8" cy="-5" r="5" fill="#d58a61" stroke="#584b34" stroke-width="1.7"/></g>
+ <circle id="switch-halo" class="hint-ring hidden" cx="3" cy="4" r="18" fill="none" stroke="#ffe1a0" stroke-dasharray="4 3" stroke-width="1.5"/><rect x="-20" y="-18" width="41" height="42" fill="transparent"/>
+</g>
+<g id="guest-a" transform="translate(687 129)"><g class="guest"><use href="#guest" x="-9" y="-12" width="23" height="28"/></g></g>
+<g id="guest-b" transform="translate(714 129)"><g class="guest"><use href="#guest" x="-9" y="-12" width="23" height="28" style="filter:hue-rotate(22deg)"/></g></g>
+<g id="guest-table" class="hidden" transform="translate(678 142)"><path d="M0-5h53v5H0zm6 5v5m42-5v5" fill="#946943" stroke="#473f2c" stroke-width="1.5"/><path d="M9-5q3-7 7 0m12 0q4-7 7 0m9 0q4-7 7 0" fill="#efbe71"/><path d="M6-2h40" stroke="#e1ae76" stroke-width="1"/></g>
+<g id="coupler-target" transform="translate(210 132)"><rect x="-78" y="-44" width="80" height="42" rx="8" fill="#e7bb621e" stroke="#f0ce84" stroke-dasharray="5 4" stroke-width="1.4"/><path d="M-7-8h9m-3-4 4 4-4 4" fill="none" stroke="#f5d285" stroke-width="1.4"/></g>
+<g id="yard-repair" data-cart="repair" transform="translate(325 91)" tabindex="0" role="button" aria-label="Couple repair wagon">
+<path d="M-2 5h86v46H-2z" fill="transparent"/><use href="#repairCart" width="82" height="44"/>
+</g>
+<g id="yard-bakery" data-cart="bakery" transform="translate(429 88)" tabindex="0" role="button" aria-label="Couple bakery wagon">
+<path d="M-2 3h86v49H-2z" fill="transparent"/><use href="#bakeryCart" width="82" height="48"/>
+</g>
+<g id="trainset" transform="translate(212 132)">
+ <g id="cart-mount" class="hidden" transform="translate(-80 -42)"><use id="cart-use" href="#repairCart" width="82" height="44"/><path d="M78 29h11" stroke="#cc9d5d" stroke-width="3.5" stroke-linecap="round"/></g>
+ <g id="engine" role="button" aria-label="Drive or brake" tabindex="0">
+  <path d="M-7-45h109v48H-7z" fill="transparent"/>
+  <path d="M-5-7h103v6H-5z" fill="#3a4435" stroke="#26362b" stroke-width="1.6"/>
+  <path d="M6-34h28v24H6z" fill="url(#engineMetal)" stroke="#323e30" stroke-width="2"/>
+  <path d="M0-35q4-7 13-7h17q9 0 12 7z" fill="url(#copper)" stroke="#403930" stroke-width="1.8"/>
+  <path d="M13-31h15v14H13z" fill="url(#glass)" stroke="#344635" stroke-width="1.4"/><path d="M21-30v12m-7-7h12" stroke="#604f39" stroke-width="1.3"/>
+  <path d="M35-26h37q12 2 13 12v6H34z" fill="url(#engineMetal)" stroke="#314436" stroke-width="2"/>
+  <path d="M37-24h35q7 1 11 8" fill="none" stroke="#bdd29b" stroke-width="1.4"/>
+  <path d="M45-25h4v17h-4zm24 0h4v17h-4z" fill="url(#brass)"/>
+  <path d="M51-26v-6q5-5 10 0v6" fill="url(#brass)" stroke="#554532" stroke-width="1.3"/>
+  <path d="M76-24v-10h-3v-4h13v4h-3v12" fill="url(#copper)" stroke="#493a2c" stroke-width="1.5"/>
+  <path d="m83-18 9-3v7l-9 0z" fill="url(#brass)" stroke="#493f29" stroke-width="1.2"/><circle cx="92" cy="-17" r="2.5" fill="#ffe89a"/>
+  <path d="M4-12h83l10 8H3z" fill="url(#copper)" stroke="#473b2c" stroke-width="1.7"/>
+  <path d="M5-10h83" stroke="#f4c087" stroke-width="1.2"/><path d="M87-10v6m4-4v4" stroke="#694736"/>
+  <g id="w1" transform="translate(17 -4)"><use href="#wheel" x="-9" y="-9" width="18" height="18"/></g><g id="w2" transform="translate(45 -3)"><use href="#wheel" x="-11" y="-11" width="22" height="22"/></g><g id="w3" transform="translate(73 -3)"><use href="#wheel" x="-11" y="-11" width="22" height="22"/></g>
+  <g fill="#e5ddc9"><ellipse class="smoke" cx="79" cy="-40" rx="4" ry="2.8"/><ellipse class="smoke two" cx="79" cy="-40" rx="5" ry="3"/></g>
+ </g>
+</g>
+<g id="pip-stage" class="is-yard" tabindex="0" role="button" aria-label="Wave to Pip">
+  <ellipse id="pip-shadow" cx="0" cy="15" rx="16" ry="3.5" fill="#1f3028" opacity=".48"/>
+  <g id="pip-figure"></g><rect id="pip-hit" x="-19" y="-38" width="38" height="55" rx="6"/>
+</g>
+<g id="worker" class="hidden" transform="translate(650 72)"><g id="worker-sprite"><use id="worker-use" href="#nell" width="31" height="36"/></g></g>
+<path id="rope" class="hidden" d="M0 0" fill="none" stroke="#f5cf86" stroke-dasharray="3 3" stroke-width="1.5"/>
+<g id="breadA" class="bread hidden" transform="translate(619 138)" tabindex="0" role="button" aria-label="Serve left guest"><rect x="-12" y="-14" width="26" height="24" fill="transparent"/><path d="M-8 2H9" stroke="#ffffad" stroke-width="2"/><path d="M-6 0q0-9 7-9 7 0 7 9z" fill="#e8a658" stroke="#553f30" stroke-width="1.5"/><path d="m-1-5 3 2m1-3 3 2" stroke="#ffe3a4" stroke-width="1.2"/></g>
+<g id="breadB" class="bread hidden" transform="translate(643 138)" tabindex="0" role="button" aria-label="Serve right guest"><rect x="-12" y="-14" width="26" height="24" fill="transparent"/><path d="M-8 2H9" stroke="#ffffad" stroke-width="2"/><path d="M-6 0q0-9 7-9 7 0 7 9z" fill="#e8a658" stroke="#553f30" stroke-width="1.5"/><path d="m-1-5 3 2m1-3 3 2" stroke="#ffe3a4" stroke-width="1.2"/></g>
+<g id="spot" class="hidden"><path class="stop-line" d="M-16 7h32v4h-32z" fill="#e5ba64"/><path d="M-12 10h24" stroke="#273c2f" stroke-width="1.4" stroke-dasharray="3 2"/></g>
+<g aria-hidden="true"><text x="39" y="180" class="label">WILLOW HALT</text><text x="662" y="68" class="label">WOOD CUT</text><text x="710" y="185" class="label">MARKET</text><text id="cart-caption" x="331" y="150" class="label">REPAIR</text><text id="cart-caption-b" x="439" y="150" class="label">BAKERY</text></g>
+<!-- In-world props and itinerary panels -->
+<g id="lamp-row" class="hidden" pointer-events="none">
+ <g id="evening-stars" fill="#ffe8a1"><circle cx="190" cy="25" r=".9"/><circle cx="319" cy="32" r="1.2"/><circle cx="473" cy="23" r=".9"/><circle cx="569" cy="37" r="1.2"/><circle cx="705" cy="24" r=".9"/></g>
+ <path d="M158 129V91q0-8 9-8h8m588 74v-52q0-6 8-6h5M548 140v-45q0-8 9-8h6" stroke="#393832" stroke-width="3.5" fill="none"/>
+ <g class="warm-lamp" stroke="#393832" stroke-width="1.3" fill="#ffe1a0"><path d="m171 85 6 0 2 8h-10z"/><path d="m557 89 6 0 2 8h-10z"/><path d="m774 101 6 0 2 8h-10z"/></g>
+ <g id="fireflies" class="hidden" fill="#ffedb2"><circle cx="154" cy="137" r="1.3"/><circle cx="305" cy="82" r="1.3"/><circle cx="484" cy="93" r="1.3"/><circle cx="733" cy="77" r="1.3"/><circle cx="769" cy="123" r="1.3"/></g>
+</g>
+<circle id="arrival-dot" class="hint-ring" cx="0" cy="0" r="7" fill="none" stroke="#f7d995" stroke-width="1.7" pointer-events="none"/>
+<g id="seat-plane" class="hidden" transform="translate(531 57)">
+ <path d="M0-7h240q8 0 8 8v68q0 8-8 8H0q-8 0-8-8V1q0-8 8-8z" fill="#293c34" stroke="#e0be80" stroke-width="1.6"/>
+ <text class="map-label" x="4" y="8">COACH BOARDING</text>
+ <path d="M5 17h98v39H5zm124 0h98v39h-98z" fill="#5d6246" stroke="#a99061" stroke-width="1"/>
+ <g id="seat-spots"></g>
+ <text class="map-note" x="4" y="70">WINDOW + TWO BENCHES</text>
+</g>
+<g id="rider-trio" class="hidden"></g>
+<g id="signal-panel" class="hidden" transform="translate(516 32)">
+ <path d="M0 0h264q7 0 7 7v83q0 7-7 7H0q-7 0-7-7V7q0-7 7-7z" fill="#242e32" stroke="#d4b677" stroke-width="1.5"/>
+ <text class="map-label" x="4" y="13">NIGHT SIGNAL BOX</text>
+ <path d="M8 62H35l26-20h28l24 20h19l24-20h28l26 20h21m-196 0 26 20h28l24-20m19 0 24 20h28l26-20" fill="none" stroke="#58645f" stroke-width="2"/>
+ <g id="signal-markers"></g>
+ <text class="map-note" x="4" y="90">TRACING THE LANTERN EXPRESS</text>
+</g>
+<g id="final-decoration" class="hidden" transform="translate(309 70)" pointer-events="none">
+ <path d="M0 10q47 25 108 0" fill="none" stroke="#ddc187" stroke-width="1.2"/>
+ <path d="m11 15 16 6-10 10zm24 7 16 3-7 12zm25 4 17-1-8 13zm26-4 17-7-5 14z" fill="#ebb370"/>
+ <path d="m35 22 16 3-7 12zm51 0 17-7-5 14z" fill="#ba7667"/>
+ <path d="M7 15v31m97-34v34" stroke="#a98c61" stroke-width="2"/>
+</g>
+</svg></div>
+<section class="board" aria-label="Railway controls">
+<div class="steps" id="steps"></div>
+<div class="operation"><div class="instr"><p class="eyebrow" id="phase-label"></p><h2 id="heading"></h2><p id="body-text"></p></div><div class="control"><div class="control-line" id="controls"></div><p class="message" id="feedback" aria-live="polite"></p></div></div>
+</section>
+<div class="statusbar"><span>Yard log</span><span class="token" id="shortcut">◇ Shortcut</span><span class="token" id="regulars">◇ Market regulars</span><span class="token" id="riders-reward">◇ Coach cleared</span><span class="token" id="lights-reward">◇ Lanterns lit</span><span class="last">CLEARANCE PLAYTEST · V06</span></div>
+<details class="motion-reel" id="reel"><summary>Pip’s animation reel</summary>
+ <div class="reel-grid"><div class="reel-art" id="reel-art"></div><div class="reel-notes"><p id="motion-caption"></p><div class="reel-buttons" id="reel-buttons"></div></div></div>
+</details>
+</main>
+<template id="pip-template">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 68" data-actor="pip" data-pose="idle">
+<title>Pip · IANLAB conductor</title>
+<style>
+.st{stroke:#352b27;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}.fur{fill:#d78152}.light{fill:#eaa56b}.cream{fill:#ffdda2}.coat{fill:#39756a}.dark{fill:#263f3b}
+</style>
+<g class="rig-tail" style="transform-origin:42px 53px">
+ <path class="st fur" d="M39 52c10 0 14-4 12-10-2-7 4-9 6-3 5 12-3 19-16 19Z"/>
+ <path d="M51 42q3 2 7 1l-1-4q-4-5-6 0z" fill="#ffce89"/><path d="M50 48q3 2 7 1m-10 3 3 3" stroke="#a7553a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+</g>
+<g class="rig-body" style="transform-origin:30px 58px">
+ <g class="rig-foot-a" style="transform-origin:23px 54px"><path class="st dark" d="M19 53h9l1 10q-3 3-11 2-4-1-2-5z"/><path d="M18 62h7" stroke="#749284" stroke-linecap="round"/></g>
+ <g class="rig-foot-b" style="transform-origin:34px 54px"><path class="st dark" d="M31 53h9l4 8q1 4-10 4-3 0-3-3z"/><path d="M35 62h5" stroke="#749284" stroke-linecap="round"/></g>
+ <path class="st coat" d="M15 40q4-6 13-6h7q8 0 12 9l1 13q-4 7-20 6-13 0-15-7Z"/>
+ <path d="M21 43q2-3 6-3l3 17-11 1z" fill="#548e7a"/><path class="st dark" d="M28 40l5 5 6-5-1 20-7 1z"/>
+ <path d="M36 49h7v6h-7z" fill="#71a08a"/><path d="M37 50h5" stroke="#dfbc75" stroke-linecap="round"/>
+ <circle cx="33" cy="50" r="1.35" fill="#f3cd73"/><circle cx="33" cy="56" r="1.35" fill="#f3cd73"/>
+ <g class="rig-arm-far" style="transform-origin:18px 43px">
+  <path class="st coat" d="M16 42q-5 0-6 7l3 5h6l2-9z"/>
+  <path class="st cream" d="M12 52q4-1 7 2l-1 4q-6 3-7-3z"/>
+ </g>
+ <g class="rig-arm" style="transform-origin:43px 43px">
+  <path class="st coat" d="M40 42q6-1 8 3l2 7-3 4-7-1-2-7z"/>
+  <path class="st cream" d="M46 52q5-1 7 4l-2 4q-5 2-8-2z"/>
+  <path d="m47 56 1 2m2-3 1 2" fill="none" stroke="#c48658" stroke-width=".8" stroke-linecap="round"/>
+ </g>
+ <g class="rig-scarf" style="transform-origin:39px 41px">
+  <path class="st" d="m39 39 14 3 3 7-5-1-4 2-5-6z" fill="#ac5d49"/><path d="m48 43 3 4" stroke="#efb27d" stroke-width="1.25"/>
+  <path class="st" d="M21 36q11 3 19 0l3 5-7 5-15-4z" fill="#b6604b"/><path d="m26 39 4 3 7 0" fill="none" stroke="#efaa70" stroke-width="1.4"/>
+ </g>
+</g>
+<g class="rig-head" style="transform-origin:30px 37px">
+ <g class="rig-ear" style="transform-origin:48px 24px">
+  <path class="st fur" d="M40 20 49 9q4-3 5 2l-1 16z"/>
+  <path d="m46 19 5-7v10z" fill="#f9b08a"/>
+ </g>
+ <path class="st fur" d="M9 26 7 12q-1-6 4-4l14 11z"/>
+ <path d="m11 12 9 7-7 4z" fill="#f3a483"/>
+ <path class="st light" d="M12 19q8-7 21-6 14 1 20 12l3 5-4 2 2 3q-8 9-21 10-15 1-25-9l3-4-3-2z"/>
+ <path d="M11 30q7-5 14 0 3-3 7-3 6 0 9 4 6-5 13-1l-2 5q-7 8-20 8-15 0-22-8z" fill="#ffdfab"/>
+ <path d="M24 17q1 4 5 7l1-7m6 0-1 5m14 0-4 4" fill="none" stroke="#aa593f" stroke-width="1.5" stroke-linecap="round"/>
+ <ellipse cx="15.5" cy="34" rx="3.5" ry="1.8" fill="#db8568"/><ellipse cx="48.3" cy="33.4" rx="3.5" ry="1.8" fill="#db8568"/>
+ <path d="m18 36-4 1m4 0-3 2m30-4 4 1m-5 0 3 2" stroke="#bc805c" stroke-width=".7" fill="none" stroke-linecap="round"/>
+ <g class="rig-eyes" style="transform-origin:32px 28px">
+  <ellipse cx="21" cy="27.6" rx="3" ry="3.6" fill="#342d2a"/><ellipse cx="42" cy="27.6" rx="3" ry="3.6" fill="#342d2a"/>
+  <circle cx="20.1" cy="26.5" r=".93" fill="#fff3d0"/><circle cx="41.2" cy="26.5" r=".93" fill="#fff3d0"/>
+ </g>
+ <g class="rig-happy-eyes" fill="none" stroke="#513a2e" stroke-width="1.5" stroke-linecap="round"><path d="M18 29q2.5-4 6 0m15 0q2.5-4 6 0"/></g>
+ <path d="M28.5 32q3-1.7 6 0l-3 3.6z" fill="#a36350"/>
+ <path class="rig-mouth" d="M31.5 35q-2.4 3-5.1 1.4m5.1-1.4q2.4 3 5.1 1.4" stroke="#674734" stroke-width="1.25" fill="none" stroke-linecap="round"/>
+ <path class="rig-smile" d="M27 35.4q4.5 3.5 9 0-1.3 5.7-4.5 5.7-3.3 0-4.5-5.7" fill="#874b3e"/><path class="rig-blush" d="M28.3 39q3.3-2 6.3 0-2.8 3.1-6.3 0" fill="#eda482"/>
+ <g class="rig-cap" style="transform-origin:31px 17px">
+  <path class="st coat" d="M16 16q-2-8 2-12 15-8 27 1l1 11-17 4z"/>
+  <path d="M20 5q12-5 23 1l1 4q-12-6-24 0z" fill="#619986"/>
+  <path class="st dark" d="M16 13q13-3 30-1l1 4-17 2-14-1z"/>
+  <path d="M18 14q13-2 27-1" stroke="#edbd71" stroke-width="1.2" fill="none"/>
+  <path class="st dark" d="M15 17q15-4 33-2 5 2 3 4-20 5-36 0z"/>
+  <path d="M17 18q13-2 28-1" stroke="#729d86" fill="none" stroke-width="1"/>
+  <path d="M30 5l4 2v4l-4 2-4-2V7z" fill="#edbe70" stroke="#795747" stroke-width=".85"/>
+  <path d="m29 10 2-3m-2 1h3" stroke="#a8774a" stroke-width=".8" stroke-linecap="round"/>
+ </g>
+</g>
+</svg>
+</template>
+<script>
+'use strict';
+const $=(x)=>document.getElementById(x), svg=$('scene');
+const KEY='ianlab.pip.willow-line.v05';
+const CART={
+ repair:{name:'Repair wagon',route:'up',label:'Wood Cut',node:'yard-repair',href:'#repairCart',yx:91,xx:325,stop:570},
+ bakery:{name:'Bakery wagon',route:'down',label:'Market',node:'yard-bakery',href:'#bakeryCart',yx:88,xx:429,stop:617},
+ coach:{name:'Passenger coach',route:'down',label:'Market',node:'yard-repair',href:'#coachCart',yx:91,xx:325,stop:617},
+ lamp:{name:'Lantern car',route:'down',label:'Market',node:'yard-repair',href:'#lampCart',yx:91,xx:325,stop:590}
+};
+const stages=['Couple','Switch','Drive','Work','Return'];
+const routeName={up:'Wood Cut',down:'Market'};
+const allowed={couple:0,switch:1,drive:2,work:3,return:4,follow:4,done:4};
+const gPositions=[[686,142],[713,142]], loafPositions=[[619,140],[644,140]];
+function readSave(){try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');return {shortcut:o.shortcut===true,regulars:o.regulars===true,last:[0,1,2,3].includes(o.last)?o.last:0,coachSide:o.coachSide==='west'?'west':o.coachSide==='east'?'east':null};}catch{return {shortcut:false,regulars:false,last:0,coachSide:null};}}
+let log=readSave();
+let chapter=Math.min(3,log.last+1);
+let phase=log.last===3?'done':'couple', cart=null, route=null, tx=212, vx=0, braking=false, brakePulse=0, roll=0, drag=null;
+let brakeAge=0, autoDock=false;
+let ended=false, missionTimer=0, doneWork=false, follow=false, served=[false,false], ropeTip=null, branchX=692, branchY=103;
+let branchStart=true, outcomeCommitted=false, note='', storageOk=true, last=0;
+let actorPhase='', actorAge=0, actorX=95, actorY=124, boardX=95, boardY=124, waveFor=0;
+const reelPoses={
+ idle:['Idle','Blink, breathe, flick an ear and curl the tail.'],
+ wave:['Wave','Tap Pip at the yard to greet him.'],
+ walk:['Trot','His feet alternate as he approaches the wagon.'],
+ inspect:['Inspect','He checks the coupling before boarding.'],
+ board:['Climb','Reach for the cab and tuck both feet.'],
+ ride:['Ride','He rides with his scarf in the wind.'],
+ brace:['Brake','He leans against the train’s deceleration.'],
+ pull:['Pull','He plants both feet and hauls on the rope.'],
+ win:['Celebrate','Arms up, hat bouncing after the job.']
+};
+const clonePip=()=>$('pip-template').content.querySelector('svg').cloneNode(true);
+const gamePip=clonePip();
+gamePip.setAttribute('x','-30');gamePip.setAttribute('y','-50');gamePip.setAttribute('width','60');gamePip.setAttribute('height','68');
+$('pip-figure').append(gamePip);
+const reelPip=clonePip();reelPip.setAttribute('width','108');reelPip.setAttribute('height','122');$('reel-art').append(reelPip);
+let reelPose='idle';
+function setReel(p){
+ if(!Object.hasOwn(reelPoses,p))return;
+ reelPose=p;
+ reelPip.removeAttribute('data-pose');void reelPip.getBoundingClientRect();reelPip.setAttribute('data-pose',p);
+ $('motion-caption').textContent=reelPoses[p][1];
+ $('reel-buttons').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.show===p)));
+}
+$('reel-buttons').innerHTML=Object.entries(reelPoses).map(([k,[label]])=>'<button data-show="'+k+'">'+label+'</button>').join('');
+$('reel-buttons').addEventListener('click',e=>{const p=e.target.closest('[data-show]')?.dataset.show;if(p)setReel(p);});
+setReel('idle');
+$('pip-stage').addEventListener('click',waveAtPip);
+$('pip-stage').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();waveAtPip();}});
+function waveAtPip(){if(phase==='couple'){waveFor=1.04;pipTick(0);}}
+const clamp01=(x)=>Math.max(0,Math.min(1,x));
+const smooth=(x)=>{x=clamp01(x);return x*x*(3-2*x);};
+const mix=(a,b,t)=>a+(b-a)*t;
+const isCalm=()=>document.body.classList.contains('calm');
+function pipTick(dt){
+ if(actorPhase!==phase){
+   actorPhase=phase;actorAge=0;boardX=actorX;boardY=actorY;
+ }
+ actorAge+=dt;waveFor=Math.max(0,waveFor-dt);
+ const t=actorAge, cabX=tx+19, cabY=lineY(tx+45)-13;
+ let mode='idle', x=95, feet=124, size=.77;
+ if(phase==='couple')mode=waveFor?'wave':'idle';
+ else if(phase==='switch'){
+   const a=smooth(t/.84);x=mix(95,196,a);feet=128;mode=t<.81?'walk':t<1.55?'inspect':'idle';
+ }else if(phase==='drive'){
+   if(t<.74){
+     const a=smooth(t/.74);x=mix(boardX,cabX,a);feet=mix(boardY,cabY,a)-(isCalm()?0:Math.sin(Math.PI*a)*11);size=mix(.77,.46,a);mode='board';
+   }else{x=cabX;feet=cabY;size=.46;mode=braking?'brace':'ride';}
+ }else if(phase==='work'&&cart==='repair'){
+   const a=smooth(t/.79);
+   if(t<.79){x=mix(cabX,653,a);feet=mix(cabY,108,a)-(isCalm()?0:Math.sin(Math.PI*a)*6);size=mix(.46,.72,a);mode='walk';}
+   else{x=ropeTip?648:653;feet=108;size=.73;mode=ropeTip?'pull':'idle';}
+ }else if(phase==='work'){
+   x=cabX;feet=cabY;size=.46;mode='ride';
+ }else if(phase==='return'){
+   const a=smooth(t/.25); x=cart==='repair'?mix(boardX,652,a):mix(cabX,cabX-4,a);
+   feet=cart==='repair'?108:cabY;size=cart==='repair'?.73:.52;mode=t<1.23?'win':'idle';
+ }else if(phase==='follow'){
+   x=cabX;feet=cabY;size=.46;mode='ride';
+ }else{x=95;feet=124;mode='idle';}
+ const signature=[phase,x,feet,size,mode].join(':');
+ if(pipTick.signature===signature)return;
+ pipTick.signature=signature;
+ actorX=x;actorY=feet;
+ $('pip-stage').classList.toggle('is-yard',phase==='couple');
+ $('pip-stage').setAttribute('tabindex',phase==='couple'?'0':'-1');
+ hidden('pip-hit',phase!=='couple');
+ move('pip-stage',x,feet-15*size,' scale('+size+')');
+ if(gamePip.getAttribute('data-pose')!==mode)gamePip.setAttribute('data-pose',mode);
+ $('pip-shadow').setAttribute('opacity',mode==='ride'||mode==='brace'||mode==='board'?'.12':'.42');
+}
+function hidden(id,hide){$(id).classList.toggle('hidden',!!hide);}
+function move(id,x,y,extra=''){$(id).setAttribute('transform','translate('+x+' '+y+')'+extra)}
+function pokeAnimation(node,klass){node.classList.remove(klass);void node.getBoundingClientRect();node.classList.add(klass);clearTimeout(node._cue);node._cue=setTimeout(()=>node.classList.remove(klass),420);}
+function writeSave(){try{localStorage.setItem(KEY,JSON.stringify(log));storageOk=true;}catch{storageOk=false;}}
+function point(evt){const pt=new DOMPoint(evt.clientX,evt.clientY).matrixTransform(svg.getScreenCTM().inverse());return [pt.x,pt.y];}
+function button(id,label,major=false){return '<button id="'+id+'"'+(major?' class="major"':'')+'>'+label+'</button>';}
+const sceneDescriptions={
+ couple:['1 · Pick a wagon',null],switch:['2 · Match the label','Flip lever'],
+ drive:['3 · Approaching stop','Auto dock'],work:['4 · Work at the stop',null],
+ return:['5 · Job done','Run next trip'],follow:['Running the next trip',null],done:['At Willow Halt',null]
+};
+function sceneGuide(){
+ const [label,action]=sceneDescriptions[phase];
+ let hint=label, cmd=action;
+ if(phase==='drive'&&braking&&!autoDock)hint='Braking · safe resume enabled';
+ if(phase==='drive'&&autoDock){hint='Auto dock · rolling in';cmd=null;}
+ if(phase==='switch'&&route===CART[cart].route){hint='Track ready';cmd='Depart';}
+ if(phase==='work'){
+  if(chapter===1&&cart==='repair'){hint='Pull the branch up';cmd='Clear branch';}
+  else if(chapter===1)hint='Give each guest a bun';
+  else if(chapter===2)hint='Drag travellers into the seats';
+  else hint='Check the three points';
+ }
+ const el=$('scene-hint'), b=$('scene-action');
+ if(el.textContent!==hint)el.textContent=hint;
+ if(b.textContent!==(cmd||''))b.textContent=cmd||'';
+ b.hidden=!cmd;
+}
+function hud(){
+ campaignHud();
+ const step=allowed[phase];
+ $('steps').innerHTML=stages.map((s,i)=>'<span class="'+(i===step?'now':i<step?'past':'')+'">0'+(i+1)+' '+s.toUpperCase()+'</span>').join('');
+ const C=cart?CART[cart]:null;
+ let title='',caption='',buttons='',a='';
+ if(phase==='couple'){
+   a='01 / The yard';title='Connect one wagon';
+   caption='Drag a wagon into the outline behind the engine, or click its button. Repair opens the shortcut; Bakery serves the market.';
+   buttons=button('fit-repair','Couple repair wagon')+button('fit-bakery','Couple bakery wagon');
+   if(chapter===2){title='Pick up the coach';caption='Lyn is worn out and will only take the window. Moss and Fern want to share one bench.';buttons=button('fit-coach','Couple passenger coach',true);}
+   if(chapter===3){title='Bring light to the line';caption=log.shortcut?'The Wood Cut you cleared is available tonight. Haul the lantern car there.':'The Wood Cut is still blocked. Haul the lantern car via Market.';buttons=button('fit-lamp','Couple lantern car',true);}
+ }else if(phase==='switch'){
+   const ready=route===C.route;
+   a='02 / Set the track';title=ready?'Track ready: depart':'Set the track to '+C.label;
+   caption=ready?'The track points to '+C.label+'. Press Depart.':'Click the red lever by the fork until it points to '+C.label+'.';
+   buttons=button('set-switch',route?'Flip lever · '+routeName[route]:'Flip lever',!ready)+button('launch','Depart',ready)+button('uncouple','Change wagon');
+ }else if(phase==='drive'){
+   a='03 / On the line';title='Brake before the stop';
+   caption=autoDock?'Automatic docking is on. The train will stop at the marker.':'Press Brake near the gold marker or use Auto dock. A brake applied too early releases itself.';
+   buttons=button('brake',braking?'Release brake':'Apply brake',!autoDock)+button('auto-dock',autoDock?'Auto dock active':'Auto dock',false);
+ }else if(phase==='work'&&chapter===2){
+   a='04 / Board the coach';title='Seat the travellers';
+   caption='Lyn needs either W seat. Moss and Fern share a bench; their bench decides where the coach parks tonight.';
+   buttons=button('confirm-seat','Check seats',true)+button('seat-next','Seat next guest');
+ }else if(phase==='work'&&chapter===3){
+   const want=targetPoints();
+   a='04 / Wire the route';title='Clear all three points';
+   caption=(log.shortcut?'The Wood Cut is open. ':'The Wood Cut is blocked. ')+'The coach is parked on '+occupiedTrack()+'. '+(log.regulars?'The regulars are waiting at Supper siding.':'The only evening crew is at Willow depot.');
+   buttons=dial.map((v,i)=>button('point-'+i,(i+1)+'. '+POINTS[i][v])).join('')+button('dispatch','Set departure signal',true);
+ }else if(phase==='work'&&cart==='repair'){
+   a='04 / Wood Cut';title='Clear the fallen branch';
+   caption='Pull the branch up off the rails. Pip puts his weight into the rope, and the shortcut stays open.';
+   buttons=button('clear-branch','Clear branch',true);
+ }else if(phase==='work'){
+   a='04 / Market siding';title='Serve the waiting guests';
+   caption='Drag a bun to each of the two customers on the platform. Nell carries it over.';
+   buttons=button('serve-a',served[0]?'Guest 1 served':'Serve guest 1',true)+button('serve-b',served[1]?'Guest 2 served':'Serve guest 2',true);
+ }else if(phase==='return'){
+   a='05 / After the work';title=cart==='repair'?'The shortcut is open':'The regulars will be back';
+   caption=cart==='repair'?'Your next train can take the direct cut. Run it and see the signal stay green.':'There are two fresh orders on the platform. Run the return trip and see the regulars come back.';
+   buttons=button('follow','Run the follow-up',true)+button('again','Restart chapter');
+   if(chapter===2){title='All aboard';caption='The siblings exit by their bench. The coach will park on '+occupiedTrack()+', so steer around it on the night run.';}
+   if(chapter===3){title='Green signal';caption='Run the Lantern Express to bring the evening lights on.';}
+
+ }else if(phase==='follow'){
+   a='05 / The next trip';title=cart==='repair'?'Through the open cut':'Back to the market';
+   caption=cart==='repair'?'The branch is gone. This train can carry on through.':'The two regulars are waiting again. What you do changes the next trip, not just a score.';
+   if(chapter===2){title='A seat for every traveller';caption='A full coach is on the move, headed back to Willow Halt.';}
+   if(chapter===3){title='Lanterns along the line';caption='Look at the station: lit windows, platform lamps and bunting.';}
+
+ }else{
+   a='05 / Back at Willow Halt';title='That change stays';
+   caption='Your yard log survives closing the file in this browser. Replay the event to compare the other job; it keeps the rewards you’ve earned.';
+   if(chapter<3){title=chapter===1?'The first job is done':'The coach is home';
+     caption=chapter===1?'Next, bring the evening travellers home. Your decision after the storm stays in the world.':'Next, get the lantern train through the points before dark.';
+     buttons=button('next-chapter',chapter===1?'Chapter 2 · Board the coach':'Chapter 3 · Lantern Express',true)+button('again','Replay chapter');}
+   else{a='FINISH / WILLOW HALT';title='Lantern Night';caption='The railway is open for the evening. Your yard log remembers the shortcut or the market regulars. Try the other storm job to see the different night route.';buttons=button('campaign-replay','Replay from the storm',true);}
+
+ }
+ $('phase-label').textContent=a;$('heading').textContent=title;$('body-text').textContent=caption;$('controls').innerHTML=buttons;
+ const feedback=note||(!storageOk?'This browser blocked local save. Keep the tab open to keep your progress.':'');
+ $('feedback').textContent=feedback;
+ if($('brake'))$('brake').disabled=autoDock;
+ if($('auto-dock'))$('auto-dock').disabled=autoDock;
+ if($('serve-a'))$('serve-a').disabled=served[0];
+ if($('serve-b'))$('serve-b').disabled=served[1];
+ $('shortcut').textContent=(log.shortcut?'◆ ':'◇ ')+'Shortcut';
+ $('regulars').textContent=(log.regulars?'◆ ':'◇ ')+'Market regulars';
+ $('shortcut').classList.toggle('got',log.shortcut);$('regulars').classList.toggle('got',log.regulars);
+ document.body.dataset.phase=phase;
+ sceneGuide();
+ render();
+}
+function lineY(x){
+ let t=Math.max(0,Math.min(1,(x-515)/170));t=t*t*(3-2*t);
+ return 132+(route==='up'?-26:30)*t;
+}
+function render(){
+ const C=cart?CART[cart]:null;
+ const moving=phase==='drive'||phase==='follow';
+ const parked=phase==='work'||phase==='return';
+ const initial=phase==='couple'||phase==='switch';
+ const y=route&&!initial?lineY(tx+45):132;
+ const cy=route&&!initial?lineY(tx-38):132;
+ move('trainset',tx,y);
+ if(phase==='drive')document.body.dataset.approach=C.stop-tx<70?'near':'far';
+ if(phase==='work')move('arrival-dot',cart==='repair'?649:chapter===1?621:510,cart==='repair'?87:chapter===1?139:68);
+
+ const tilt=!initial&&route?(lineY(tx+70)-lineY(tx+25))*1.18:0;
+ $('engine').setAttribute('transform','rotate('+tilt+' 45 -3)');
+ const h=cart==='bakery'?46:cart==='coach'||cart==='lamp'?45:42;
+ move('cart-mount',-80,cy-y-h);
+ $('cart-use').setAttribute('href',C?.href||'#repairCart');
+ $('cart-use').setAttribute('height',cart==='bakery'?48:cart==='coach'||cart==='lamp'?47:44);
+ hidden('cart-mount',!C);
+ hidden('coupler-target',phase!=='couple');
+ for(const id in CART){
+   hidden(CART[id].node,phase!=='couple');
+   if(!drag||drag.kind!==id)move(CART[id].node,CART[id].xx,CART[id].yx);
+ }
+ hidden('cart-caption',phase!=='couple');hidden('cart-caption-b',phase!=='couple');
+
+ $('route-up').setAttribute('opacity',route==='up'?'.94':'.12');
+ $('route-down').setAttribute('opacity',route==='down'?'.94':'.12');
+ $('lever-arm').setAttribute('transform','rotate('+(route==='down'?-53:route==='up'?22:0)+' 0 15)');
+ hidden('switch-halo',phase!=='switch');
+ hidden('branch',(!branchStart||cart==='repair'&&doneWork));
+ if(!drag||drag.kind!=='limb')move('branch',branchX,branchY);
+ hidden('branch-halo',!(phase==='work'&&cart==='repair'&&!doneWork));
+ hidden('open-sign',branchStart&&!(cart==='repair'&&doneWork));
+ hidden('spot',phase!=='drive');
+ if(C&&phase==='drive')move('spot',C.stop+45,lineY(C.stop+45));
+ $('w1').setAttribute('transform','translate(17 -4) rotate('+roll+')');
+ $('w2').setAttribute('transform','translate(45 -3) rotate('+roll+')');
+ $('w3').setAttribute('transform','translate(73 -3) rotate('+roll+')');
+ const worker=parked&&cart==='bakery'&&(phase==='work'||!ended);
+ hidden('worker',!worker);
+ if(worker){
+   $('worker-use').setAttribute('href','#nell');
+   const w=cart==='repair'?[641,77]:[657,124];
+   const completing=Math.min(1,missionTimer/.8);
+   move('worker',w[0]+(doneWork?Math.sin(completing*Math.PI)*12:0),w[1]);
+ }
+ $('worker-sprite').classList.toggle('working',!!ropeTip||doneWork&&phase==='return'&&!ended);
+ hidden('rope',!ropeTip);
+ if(ropeTip)$('rope').setAttribute('d','M666 99L'+ropeTip[0]+' '+(ropeTip[1]+5));
+ const serve=phase==='work'&&cart==='bakery';
+ ['breadA','breadB'].forEach((id,i)=>{
+   hidden(id,!serve||served[i]); if(!drag||drag.kind!==id)move(id,...loafPositions[i]);
+ });
+ ['guest-a','guest-b'].forEach((id,i)=>$(id).querySelector('.guest').classList.toggle('active-guest',cart==='bakery'&&served[i]||phase==='follow'&&log.regulars));
+ hidden('guest-table',!(cart==='bakery'&&doneWork||chapter>1&&log.regulars||phase==='follow'&&log.regulars));
+ campaignRender();
+ if(phase==='drive'&&brakePulse>0) $('engine').style.opacity='0.88';else $('engine').style.opacity='';
+}
+function focusId(id){$(id)?.focus({preventScroll:true});}
+function couple(id){
+ if(phase!=='couple'||!CART[id])return;
+ cart=id;phase='switch';route=null;note='Wagon coupled. Set the points before departing.';hud();
+ pokeAnimation($('cart-use'),'coupled');
+ focusId('set-switch');
+}
+function throwSwitch(){
+ if(phase!=='switch')return;
+ route=route==='up'?'down':'up';note='Set to '+routeName[route]+'.';hud();
+}
+function depart(){
+ if(phase!=='switch')return;
+ if(route!==CART[cart].route){note=route?'Wrong line for this wagon. The signal holds.':'Set the lever to '+CART[cart].label+' first.';hud();focusId('set-switch');return;}
+ phase='drive';vx=0;braking=false;brakeAge=0;autoDock=false;note='Brake near the gold marker, or let the train dock itself.';hud();focusId('brake');
+}
+function brake(){
+ if(phase!=='drive'||autoDock)return;
+ braking=!braking;brakeAge=0;brakePulse=.2;
+ note=braking?'Brake applied. If the stop is still ahead, the train resumes automatically.':'Brake released.';
+ hud();focusId('brake');
+}
+function automaticDock(reason){
+ if(phase!=='drive')return;
+ autoDock=true;braking=false;brakeAge=0;
+ note=reason||'Auto dock on. No further input needed.';
+ hud();if(document.activeElement===document.body&&document.body.classList.contains('keys'))focusId('auto-dock');
+}
+$('scene-action').onclick=()=>{
+ if(phase==='switch'){if(route===CART[cart].route)depart();else throwSwitch();}
+ else if(phase==='drive')automaticDock();
+ else if(phase==='work'&&chapter===1&&cart==='repair')repair();
+ else if(phase==='return')followup();
+};
+window.addEventListener('keydown',e=>{if(['Tab','Enter',' '].includes(e.key))document.body.classList.add('keys');});
+window.addEventListener('pointerdown',()=>document.body.classList.remove('keys'));
+function cancelDrag(){
+ const captures=[drag?.id,riderDrag?.id];
+ if(!drag&&!riderDrag)return;
+ drag=null;riderDrag=null;ropeTip=null;$('rider-trio')._current=null;
+ for(const id of captures)if(id!==undefined&&svg.hasPointerCapture(id))svg.releasePointerCapture(id);
+ note='Drag cancelled. Try again or use the buttons.';hud();
+}
+window.addEventListener('blur',cancelDrag);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelDrag();});
+
+function repair(){
+ if(phase!=='work'||cart!=='repair'||doneWork)return;
+ ropeTip=null;branchY=64;branchX=729;finishWork();
+}
+function deliver(i){
+ if(phase!=='work'||cart!=='bakery'||served[i]||doneWork)return;
+ served[i]=true;
+ if(served[0]&&served[1])finishWork();
+ else{note='One guest served. Bring the second guest their bun.';hud();focusId(i===0?'serve-b':'serve-a');}
+}
+function finishWork(){
+ doneWork=true;missionTimer=0;ended=false;
+ if(!outcomeCommitted){
+   if(chapter===1)log[cart==='repair'?'shortcut':'regulars']=true;
+   log.last=Math.max(chapter,log.last);writeSave();outcomeCommitted=true;
+ }
+ phase='return';note=chapter===2?'All seating requests satisfied.':chapter===3?'All three points are clear.':cart==='repair'?'Shortcut restored and recorded in the yard log.':'Both orders served and recorded in the yard log.';hud();focusId('follow');
+}
+function followup(){
+ if(phase!=='return')return;
+ phase='follow';branchStart=!log.shortcut;follow=true;missionTimer=0;tx=208;vx=0;note=cart==='repair'?'The repaired train route now runs straight through.':'The market now has a standing bakery order.';hud();
+}
+function restart(){
+ phase='couple';cart=null;route=null;tx=212;vx=0;roll=0;braking=false;drag=null;ropeTip=null;branchStart=true;
+ outcomeCommitted=false;note='';doneWork=false;missionTimer=0;ended=false;follow=false;served=[false,false];branchX=692;branchY=103;waveFor=0;
+ if(chapter>1)branchStart=!log.shortcut;
+ resetPuzzle();hud();pipTick(0);
+}
+function update(t){
+ const dt=last?Math.min(.035,(t-last)/1000):0;last=t;
+ brakePulse=Math.max(0,brakePulse-dt);
+ if(phase==='drive'){
+   const stop=CART[cart].stop;
+   // Pull the intended braking distance before the stop. A safety catch prevents overshoot.
+   const rem=stop-tx;
+   // Brake is a timed intervention unless the train completes the stop.
+   // Early presses cannot leave the only exit hidden below the fold.
+   if(braking){
+     brakeAge+=dt;
+     if(brakeAge>=1.15&&rem>=16)automaticDock('Braked early. Auto dock resumed and will bring you to the stop.');
+   }
+   const desired=braking?0:Math.min(112,Math.sqrt(22*rem*2)+8);
+   vx+=(desired-vx)*Math.min(1,dt*(braking?4.5:2.5));
+   const dx=vx*dt;tx=Math.min(stop,tx+dx);roll=(roll+dx*5.8)%360;
+   if(stop-tx<=.6||(braking&&rem<16&&vx<4)){
+      tx=stop;vx=0;braking=false;phase='work';note=chapter===2?'Arrived. Assign seats for three travellers.':chapter===3?'Arrived. Check the three points.':cart==='repair'?'Arrived. Pull the branch or press Clear branch.':'Arrived. Drag one bun to each guest.';hud();focusId(chapter===2?'confirm-seat':chapter===3?'point-0':cart==='repair'?'clear-branch':'serve-a');
+   }
+   render();
+ }else if(phase==='follow'){
+   vx=Math.min(cart==='repair'?180:115,vx+dt*170);const dx=vx*dt;tx+=dx;roll=(roll+dx*5.8)%360;
+   if(tx>890){phase='done';tx=212;vx=0;note=chapter<3?'Chapter complete. You can take the next job.':'All three chapters complete. The station is lit.';hud();}
+   render();
+ }else if(phase==='return'&&!ended){missionTimer+=dt;if(missionTimer>1.25)ended=true;render();}
+ pipTick(dt);
+ requestAnimationFrame(update);
+}
+function activeTarget(e){return e.target.closest('[data-cart],#engine,#switch,#branch,#breadA,#breadB');}
+function onDown(e){
+ if(e.button!==0||drag)return;
+ const hit=activeTarget(e);if(!hit)return;
+ const [x,y]=point(e);
+ if(phase==='couple'&&hit.dataset.cart){
+   const kind=hit.dataset.cart;const c=CART[kind];drag={kind,node:hit.id,px:x,py:y,ox:x-c.xx,oy:y-c.yx,id:e.pointerId};
+ }else if(phase==='work'&&cart==='repair'&&hit.id==='branch'){
+   drag={kind:'limb',node:hit.id,px:x,py:y,ox:x-branchX,oy:y-branchY,id:e.pointerId};ropeTip=[branchX,branchY];render();
+ }else if(phase==='work'&&cart==='bakery'&&hit.id.startsWith('bread')){
+   drag={kind:hit.id,node:hit.id,px:x,py:y,ox:0,oy:0,id:e.pointerId};
+ }else return;
+ svg.setPointerCapture(e.pointerId);e.preventDefault();
+}
+function onMove(e){
+ if(!drag||drag.id!==e.pointerId)return;
+ const [x,y]=point(e);
+ move(drag.node,x-drag.ox,y-drag.oy);
+ if(drag.kind==='limb'){ropeTip=[x-drag.ox,y-drag.oy];render();}
+}
+function onUp(e){
+ if(!drag||drag.id!==e.pointerId)return;
+ const d=drag;drag=null;ropeTip=null;
+ if(e.type==='pointercancel'){render();return;}
+ const [x,y]=point(e), moverX=x-d.ox,moverY=y-d.oy;
+ const tapped=Math.hypot(x-d.px,y-d.py)<8;
+ if(CART[d.kind]&&(tapped||moverX>95&&moverX<172&&moverY>62&&moverY<115)){couple(d.kind);return;}
+ if(d.kind==='limb'&&(tapped||moverY<79||Math.abs(moverX-692)>51)){repair();return;}
+ if(d.kind.startsWith('bread')){
+   const i=d.kind==='breadA'?0:1;
+   const gi=gPositions.findIndex(([gx,gy])=>Math.hypot(gx-x,gy-y)<19);
+   if(gi>=0&&!served[gi]||tapped&&!served[i]){deliver(gi>=0&&!served[gi]?gi:i);return;}
+ }
+ note=d.kind==='limb'?'Pull the branch further clear of the rails.':d.kind.startsWith('bread')?'Drop the bun next to a customer who hasn’t been served.':'Drop the wagon into the dotted coupling bay.';hud();
+}
+svg.addEventListener('pointerdown',onDown);svg.addEventListener('pointermove',onMove);svg.addEventListener('pointerup',onUp);svg.addEventListener('pointercancel',onUp);
+svg.addEventListener('click',(e)=>{
+ const hit=activeTarget(e);if(!hit)return;
+ if(hit.id==='switch')throwSwitch();
+ if(hit.id==='engine'){if(phase==='switch')depart();else brake();}
+});
+svg.addEventListener('keydown',(e)=>{
+ if(e.key!=='Enter'&&e.key!==' ')return;
+ const hit=activeTarget(e);if(!hit)return;e.preventDefault();
+ if(hit.dataset.cart)couple(hit.dataset.cart);
+ else if(hit.id==='switch')throwSwitch();
+ else if(hit.id==='engine'){if(phase==='switch')depart();else brake();}
+ else if(hit.id==='breadA')deliver(0);
+ else if(hit.id==='breadB')deliver(1);
+});
+$('controls').addEventListener('click',(e)=>{
+ switch(e.target.closest('button')?.id){
+ case 'fit-repair':couple('repair');break;case 'fit-bakery':couple('bakery');break;
+ case 'fit-coach':couple('coach');break;case 'fit-lamp':couple('lamp');break;
+ case 'confirm-seat':seatsReady();break;case 'seat-next':autoSeat();break;
+ case 'point-0':cyclePoint(0);break;case 'point-1':cyclePoint(1);break;case 'point-2':cyclePoint(2);break;
+ case 'dispatch':dispatch();break;case 'next-chapter':nextChapter();break;case 'campaign-replay':startAgain(true);break;
+
+ case 'set-switch':throwSwitch();focusId('set-switch');break;case 'launch':depart();break;
+ case 'uncouple':restart();focusId('fit-repair');break;case 'brake':brake();break;case 'auto-dock':automaticDock();break;case 'clear-branch':repair();break;
+ case 'serve-a':deliver(0);break;case 'serve-b':deliver(1);break;
+ case 'follow':followup();break;case 'again':restart();focusId('fit-repair');break;
+ }
+});
+$('view').onclick=()=>{$('view').setAttribute('aria-pressed',document.body.classList.toggle('size'));};
+$('motion').onclick=()=>{$('motion').setAttribute('aria-pressed',document.body.classList.toggle('calm'));};
+$('restart').onclick=()=>restart();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.body.classList.add('calm');$('motion').setAttribute('aria-pressed','true');}
+/* Campaign rules, separate from the reusable railway movement and Pip rig. */
+const CHAPTERS=[
+ {title:'After the storm',subtitle:'A blocked line. Two wagons.',stamp:'WILLOW HALT · 16:40'},
+ {title:'Room for three',subtitle:'Two siblings. One tired traveller.',stamp:'MARKET PLATFORM · 17:55'},
+ {title:'Lantern Express',subtitle:'Set a safe route before night falls.',stamp:'WILLOW SIGNAL BOX · 20:10'}
+];
+const RIDERS=[
+ {name:'Lyn',kind:'window',sprite:'#lyn',origin:[618,137],tone:'#aa93b3',mark:'L'},
+ {name:'Moss',kind:'twin',sprite:'#guest',origin:[656,137],tone:'#9fba79',mark:'M'},
+ {name:'Fern',kind:'twin',sprite:'#guest',origin:[694,137],tone:'#d89976',mark:'F'}
+];
+const SEATS=[[559,94],[608,94],[683,94],[732,94]];
+const POINTS=[
+ ['Wood Cut','Market'],['Goods siding','Clear platform'],['Supper siding','Willow depot']
+];
+let seats=[null,null,null,null],dial=[0,0,0],selectedRider=null,riderDrag=null;
+let dispatchEnd=false;
+function resetPuzzle(){
+ seats=[null,null,null,null];dial=[0,0,0];selectedRider=null;riderDrag=null;
+ CART.lamp.route=log.shortcut?'up':'down';CART.lamp.label=log.shortcut?'Wood Cut':'Market';
+}
+function advanced(){return chapter>1;}
+function targetPoints(){return [log.shortcut?0:1,log.coachSide==='west'?0:1,log.regulars?0:1];}
+function occupiedTrack(){return log.coachSide==='west'?'the platform road':'the goods siding';}
+function placeRider(index,slot) {
+ if(phase!=='work'||chapter!==2||index<0||index>=3||slot<0||slot>=4)return;
+ const from=seats.indexOf(index), prior=seats[slot];
+ if(from===slot){seats[slot]=null;}
+ else {
+  if(from>=0)seats[from]=prior;
+  seats[slot]=index;
+ }
+ selectedRider=null;
+ if(document.activeElement?.dataset?.slot!==undefined)document.activeElement.blur();
+ note=RIDERS[index].name+' '+(from===slot?'is back on the platform.':'is seated.');hud();
+}
+function autoSeat(){
+ if(phase!=='work'||chapter!==2)return;
+ const i=RIDERS.findIndex((_,i)=>!seats.includes(i));const j=seats.indexOf(null);
+ if(i>=0&&j>=0)placeRider(i,j);
+}
+function seatsReady() {
+ if(seats[0]!==0&&seats[3]!==0){note='Lyn needs a marked window seat. Swap guests or drag Lyn again.';hud();return;}
+ const a=seats.indexOf(1),b=seats.indexOf(2);
+ if(a<0||b<0||Math.floor(a/2)!==Math.floor(b/2)){note='Moss and Fern need to share one bench.';hud();return;}
+ log.coachSide=a<2?'west':'east';
+ finishWork();
+}
+function cyclePoint(i){
+ if(phase!=='work'||chapter!==3)return;
+ dial[i]=1-dial[i];
+ const wanted=targetPoints();const live=dial.findIndex((v,i)=>v!==wanted[i]);
+ note=live===-1?'Green signal. The route is clear.':'Route stops at Point '+(live+1)+'. Check the instructions above.';hud();
+}
+function dispatch(){
+ if(phase!=='work'||chapter!==3)return;
+ if(dial.some((v,i)=>v!==targetPoints()[i])){note='Hold at red. The complete route must be clear to depart.';hud();return;}
+ finishWork();
+}
+function nextChapter(){
+ if(phase!=='done'||chapter>=3)return;
+ chapter++;
+ restart();
+}
+function startAgain(replay=false){
+ if(replay){if(!window.confirm('Start a fresh campaign? This resets this file’s yard log.'))return;chapter=1;log={shortcut:false,regulars:false,last:0,coachSide:null};writeSave();}
+ restart();
+}
+function riderMarkup(){
+ return RIDERS.map((r,i)=>{
+  const seat=seats.indexOf(i);const [x,y]=seat>=0?SEATS[seat]:r.origin;
+  return '<g data-rider="'+i+'" transform="translate('+x+' '+y+')" role="button" tabindex="0" aria-label="'+r.name+'"><circle r="16" fill="#2e403c" stroke="'+r.tone+'" stroke-width="1.6"/>'+
+    '<use href="'+r.sprite+'" x="-10" y="-12" width="21" height="24" pointer-events="none"/><text class="rider-name" text-anchor="middle" x="0" y="23">'+r.name+'</text></g>';
+ }).join('');
+}
+function seatMarkup(){
+ return SEATS.map(([x,y],i)=>'<g data-slot="'+i+'" transform="translate('+(x-531)+' '+(y-57)+')" tabindex="0" role="button" aria-label="Seat '+(i+1)+'"><rect x="-20" y="-16" width="40" height="31" rx="4" fill="#344f43" stroke="'+(i===0||i===3?'#e2bf77':'#b4ae7e')+'" stroke-dasharray="3 2"/><text class="map-label" text-anchor="middle" x="0" y="3">'+(i===0||i===3?'W':i+1)+'</text></g>').join('');
+}
+function signalMarkup(){
+ let good=true, out='';
+ for(let i=0;i<3;i++){
+  good=good&&dial[i]===targetPoints()[i];
+  const x=44+i*87;
+  out+='<g transform="translate('+x+' 0)"><path d="M-30 62h20l20 '+(dial[i]?'19':'-20')+'h18" fill="none" stroke="'+(good?'#b8d88b':'#f0b984')+'" stroke-width="3" stroke-linecap="round"/>'+
+   '<rect x="-26" y="20" width="65" height="15" rx="4" data-point="'+i+'" fill="'+(good?'#526c4a':'#6b6153')+'" stroke="#c4b48a"/>'+
+   '<text class="map-note" x="6" y="30.5" text-anchor="middle" pointer-events="none">'+POINTS[i][dial[i]]+'</text></g>';
+ }
+ return out;
+}
+function campaignRender() {
+ const work=phase==='work';
+ hidden('seat-plane',!(work&&chapter===2));
+ hidden('rider-trio',!(work&&chapter===2));
+ hidden('signal-panel',!(work&&chapter===3));
+ hidden('lamp-row',chapter!==3&&log.last<3);
+ hidden('fireflies',log.last<3);
+ hidden('final-decoration',log.last<3);
+ if(chapter===2&&work&&!riderDrag){
+  setMarkup('seat-spots',seatMarkup());
+  setMarkup('rider-trio',riderMarkup());
+ }
+ if(chapter===3&&work)setMarkup('signal-markers',signalMarkup());
+ if(chapter>=2&&phase==='couple'){
+  $('cart-caption').textContent=chapter===2?'COACH':'LANTERN CAR';
+  $('yard-repair').dataset.cart=chapter===2?'coach':'lamp';
+  $('yard-repair').querySelector('use').setAttribute('href',chapter===2?'#coachCart':'#lampCart');
+  hidden('yard-bakery',true);hidden('cart-caption-b',true);
+ }else{
+  $('cart-caption').textContent='REPAIR';
+  $('yard-repair').dataset.cart='repair';
+  $('yard-repair').querySelector('use').setAttribute('href','#repairCart');
+ }
+}
+function setMarkup(id,s){const n=$(id);if(n._current!==s){n._current=s;n.innerHTML=s;}}
+function campaignHud(){
+ const data=CHAPTERS[chapter-1];
+ $('chapter-title').textContent=data.title;
+ $('chapter-sub').textContent=data.subtitle;
+ $('chapter-stamp').textContent=data.stamp;
+ $('chapter-kicker').textContent='WILLOW LINE · CHAPTER '+chapter+' / 3';
+ document.body.dataset.chapter=String(chapter);
+ $('riders-reward').classList.toggle('got',log.last>=2);
+ $('riders-reward').textContent=(log.last>=2?'◆ ':'◇ ')+'Coach cleared';
+ $('lights-reward').classList.toggle('got',log.last>=3);
+ $('lights-reward').textContent=(log.last>=3?'◆ ':'◇ ')+'Lanterns lit';
+}
+function beginRider(e) {
+ if(phase!=='work'||chapter!==2||riderDrag||e.button!==0)return;
+ const n=e.target.closest('[data-rider]');
+ if(!n)return;
+ const [x,y]=point(e);
+ riderDrag={id:e.pointerId,index:Number(n.dataset.rider),x,y,n};
+ svg.setPointerCapture(e.pointerId);e.preventDefault();
+}
+function moveRider(e) {
+ if(!riderDrag||riderDrag.id!==e.pointerId)return;
+ const [x,y]=point(e);
+ riderDrag.n.setAttribute('transform','translate('+x+' '+y+')');
+}
+function endRider(e) {
+ if(!riderDrag||riderDrag.id!==e.pointerId)return;
+ const search=riderDrag;riderDrag=null;
+ const [x,y]=point(e);
+ const target=SEATS.findIndex(([a,b])=>Math.abs(a-x)<24&&Math.abs(b-y)<18);
+ $('rider-trio')._current=null;
+ if(e.type!=='pointercancel'&&target>=0){placeRider(search.index,target);return;}
+ if(e.type!=='pointercancel'&&Math.hypot(search.x-x,search.y-y)<8){
+  selectedRider=search.index;note='Selected '+RIDERS[search.index].name+'. Click or tab to a seat.';
+ }else note='Drop a traveller onto one of the four outlined seats.';
+ hud();
+}
+svg.addEventListener('pointerdown',beginRider);
+svg.addEventListener('pointermove',moveRider);
+svg.addEventListener('pointerup',endRider);
+svg.addEventListener('pointercancel',endRider);
+svg.addEventListener('click',e=>{
+ const slot=e.target.closest('[data-slot]')?.dataset.slot;
+ const p=e.target.closest('[data-point]')?.dataset.point;
+ if(slot!==undefined&&selectedRider!==null)placeRider(selectedRider,+slot);
+ if(p!==undefined)cyclePoint(+p);
+});
+svg.addEventListener('keydown',e=>{
+ if(e.key!=='Enter'&&e.key!==' '||phase!=='work'||chapter!==2)return;
+ const rider=e.target.closest('[data-rider]')?.dataset.rider;
+ const slot=e.target.closest('[data-slot]')?.dataset.slot;
+ if(rider!==undefined){e.preventDefault();selectedRider=+rider;note='Selected '+RIDERS[+rider].name+'. Choose a seat.';hud();}
+ else if(slot!==undefined&&selectedRider!==null){e.preventDefault();placeRider(selectedRider,+slot);}
+});
+
+resetPuzzle();
+if(chapter>1)branchStart=!log.shortcut;
+hud();pipTick(0);requestAnimationFrame(update);
+</script>
+</body></html>
