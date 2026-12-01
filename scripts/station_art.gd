@@ -3,7 +3,7 @@ extends Node2D
 const Layout := preload("res://scripts/station_layout.gd")
 
 const LEGACY_PLATFORM := preload("res://art/preview/station.png")
-const STAGE_A_PLATFORM := preload("res://art/stage_a/station_base_clean.png")
+const STAGE_A_PLATFORM := preload("res://art/sunrise/sunrise_depot.svg")
 const MAILBOX_FRAMES := [
 	preload("res://art/preview/mailbox_mail.png"),
 	preload("res://art/preview/mailbox_transit.png"),
@@ -11,8 +11,8 @@ const MAILBOX_FRAMES := [
 	preload("res://art/preview/mailbox_done.png"),
 ]
 const STAGE_A_MAILBOX_SHEET := preload("res://art/depot/mailbox_sheet.png")
-const AWNING_CREAM := preload("res://art/stage_a/car_awning_cream.png")
-const AWNING_RED := preload("res://art/stage_a/car_awning_red.png")
+const AWNING_CREAM := preload("res://art/sunrise/awning_cream.svg")
+const AWNING_RED := preload("res://art/sunrise/awning_red.svg")
 const NELL_BAKE_SHEET := preload("res://art/stage_a/nell_bake_loop_sheet.png")
 const NELL_SERVE_SHEET := preload("res://art/stage_a/nell_serve_door_sheet.png")
 const PIP_IDLE_SHEET := preload("res://art/characters/pip_idle_sheet.png")
@@ -41,8 +41,12 @@ const PIP_CRUMB_HAPPY_SHEET := preload("res://art/stage_a/pip_crumb_happy_sheet.
 @onready var awning_swatches: Node2D = $StageA/AwningSwatches
 
 
+@onready var bakery_counter: Node2D = $SunriseCounter
+
+
 func update_station(state: int, train_x: int) -> void:
 	stage_a_root.visible = false
+	bakery_counter.hide()
 	$Platform.texture = LEGACY_PLATFORM
 	$Train.visible = train_x < Layout.CANVAS.x
 	$Train.position = Vector2(train_x, 40)
@@ -76,9 +80,12 @@ func update_stage_a(snapshot: Dictionary) -> void:
 	var replay_ms: int = int(snapshot.get("replay_elapsed_ms", 0))
 	var anim_tick: int = int(snapshot.get("anim_tick", 0))
 	var car_x: int = int(snapshot.get("carriage_x", 200))
-	var loco_x: int = int(snapshot.get("loco_x", 312))
+	var loco_x: int = int(snapshot.get("loco_x", 307))
 	var dragging_oven: bool = bool(snapshot.get("dragging_oven", false))
 	var drag_pos: Vector2 = snapshot.get("drag_pos", Vector2(176, 42))
+	bakery_counter.visible = step == "STAGE_A_POST_PLAY" and reward_claimed and not is_replay
+	if bakery_counter.visible:
+		bakery_counter.update_order(snapshot)
 	var arrival_roll_t: float = float(snapshot.get("arrival_roll_t", 1.0))
 
 	# Mailbox (28x34 @ 114, 36)

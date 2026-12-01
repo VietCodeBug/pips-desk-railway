@@ -2,12 +2,12 @@ extends RefCounted
 
 const StageASave := preload("res://scripts/stage_a/stage_a_save.gd")
 
-const DEFAULT_TRIP_MS := 30000
+const DEFAULT_TRIP_MS := StageASave.FIRST_RUN_MS
 const FAST_TRIP_MS := 2000
 const MAX_LEG_MS := 1400
 const CAR_UNCOUPLED_X := 200
 const CAR_COUPLED_X := 212
-const LOCO_REST_X := 312
+const LOCO_REST_X := 307
 const OFFSCREEN_RIGHT_CAR_X := 408
 const OFFSCREEN_LEFT_CAR_X := -160
 const REPLAY_01_MS := 4200
@@ -93,6 +93,25 @@ func tray_at_door() -> bool:
 
 func reward_claimed() -> bool:
 	return bool(data.get("reward_claimed", false))
+
+
+func oven_stamps() -> int:
+	return int(data.get("oven_stamps", 0))
+
+
+func award_oven_stamp(recipe: int) -> bool:
+	if step() != "STAGE_A_POST_PLAY" or not reward_claimed() or is_replay or recipe < 0 or recipe > 1:
+		return false
+	var mask := 1 << recipe
+	if oven_stamps() & mask != 0:
+		return true
+	# Publish the visual reward only after its save succeeds.
+	var updated := data.duplicate(true)
+	updated["oven_stamps"] = oven_stamps() | mask
+	if not StageASave.save_atomic(updated, save_path):
+		return false
+	data = updated
+	return true
 
 
 func active_trip_id() -> int:
@@ -313,7 +332,7 @@ func loco_x(current_unix_ms: int = -1) -> int:
 	if is_replay:
 		if replay_event_id == "01":
 			return LOCO_REST_X
-		return carriage_x(current_unix_ms) + 100
+		return carriage_x(current_unix_ms) + (LOCO_REST_X - CAR_COUPLED_X)
 	if step() == "EVT02_TRIP_30S":
-		return carriage_x(current_unix_ms) + 100
+		return carriage_x(current_unix_ms) + (LOCO_REST_X - CAR_COUPLED_X)
 	return LOCO_REST_X

@@ -179,7 +179,7 @@ func _test_scene_integration_zero_focus_and_hidden_pause() -> void:
 	var pill: Panel = station.world.get_node("Pill")
 	var pill_label: Label = pill.get_node("Text")
 	var platform: Sprite2D = station.world.get_node("Platform")
-	_check(platform.texture.resource_path.ends_with("station_base_clean.png"), "Stage A uses clean station_base_clean.png without baked Pip/bell")
+	_check(platform.texture.resource_path.ends_with("sunrise_depot.svg") and platform.texture.get_size() == Vector2(400, 96), "Stage A uses the Sunrise depot at native overlay size")
 	_check(pill.visible and pill_label.text == "Build Bakery", "Stage A starts with Build Bakery pill")
 	_check(not station.controls.visible and not station.action_popover.visible, "startup opens zero popups or controls")
 	_check(station.action_popover.unfocusable, "ActionPopover is strictly unfocusable (zero focus steal)")

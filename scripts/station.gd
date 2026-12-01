@@ -4,6 +4,8 @@ const Layout := preload("res://scripts/station_layout.gd")
 const StageASave := preload("res://scripts/stage_a/stage_a_save.gd")
 const StageAState := preload("res://scripts/stage_a/stage_a_state.gd")
 
+const OvenOrder := preload("res://scripts/sunrise/oven_order.gd")
+
 const TRIP_MS := 8000
 const LEG_MS := 1400
 const REST_X := 176
@@ -85,6 +87,8 @@ var _layer: RefCounted
 var _owner_handle := 0
 
 var stage_a := StageAState.new()
+var order := OvenOrder.new()
+var _order_button := Button.new()
 var _stage_a_active := false
 var _legacy_m1_mode := false
 var _anim_accum := 0.0
@@ -127,6 +131,9 @@ func _ready() -> void:
 	display_button.pressed.connect(next_display)
 
 	_connect_stage_a_ui()
+	stage_actions_box.add_child(_order_button)
+	stage_actions_box.move_child(_order_button, 0)
+	_order_button.pressed.connect(_on_oven_order_pressed)
 	AudioServer.set_bus_mute(0, true)
 	_desktop = DisplayServer.get_name().to_lower() == "windows"
 	if _desktop:
@@ -182,6 +189,7 @@ func activate_stage_a(args: PackedStringArray = PackedStringArray()) -> void:
 		elif arg == "--fast-trip":
 			fast_trip = true
 
+	order.reset()
 	stage_a.fast_trip = fast_trip
 	stage_a.load_from_disk(save_path)
 	if do_reset:
@@ -414,7 +422,9 @@ func _handle_stage_a_input(event: InputEvent) -> void:
 			if regions[0].has_point(point):
 				_toggle_action_popover()
 		"STAGE_A_POST_PLAY":
-			if regions[1].has_point(point):
+			if not stage_a.is_replay and Layout.SUNRISE_ORDER_BUTTON.has_point(point):
+				_on_oven_order_pressed()
+			elif regions[1].has_point(point):
 				_on_toggle_tray_at_door()
 			elif regions[0].has_point(point):
 				_toggle_action_popover()
@@ -534,6 +544,11 @@ func _paint_world() -> void:
 			"loco_x": stage_a.loco_x(),
 			"dragging_oven": _dragging_oven,
 			"drag_pos": _drag_pos,
+			"oven_stamps": stage_a.oven_stamps(),
+			"order_active": order.active,
+			"order_meter": order.meter(),
+			"order_feedback": order.feedback,
+			"order_recipe": order.RECIPES[order.recipe],
 			"arrival_roll_t": clampf(float(_arrival_elapsed_ms) / float(ARRIVAL_ROLL_MS), 0.0, 1.0),
 		}
 		world.call("update_stage_a", snap)
@@ -585,6 +600,13 @@ func _process_stage_a(delta: float) -> void:
 		stage_a.couple_progress = minf(1.0, stage_a.couple_progress + delta * 1.6)
 		needs_paint = true
 
+	if order.active:
+		if order.advance(delta):
+			_sync_controls()
+		elif controls.visible:
+			_update_order_prompt()
+		needs_paint = true
+
 	if stage_a.is_replay:
 		var prev_replay := stage_a.is_replay
 		var still_playing := stage_a.tick_replay(roundi(delta * 1000.0))
@@ -611,6 +633,24 @@ func _process_stage_a(delta: float) -> void:
 
 	if needs_paint:
 		_paint_world()
+
+
+func _on_oven_order_pressed() -> void:
+	if stage_a.step() != "STAGE_A_POST_PLAY" or not stage_a.reward_claimed() or stage_a.is_replay:
+		return
+	if order.active:
+		var recipe := order.lift()
+		if recipe >= 0:
+			if stage_a.award_oven_stamp(recipe):
+				order.after_success(stage_a.oven_stamps())
+			else:
+				order.feedback = "Save failed"
+	else:
+		order.start(stage_a.oven_stamps())
+		if action_popover.visible:
+			action_popover.hide()
+	_sync_controls()
+	_paint_world()
 
 
 func _on_build_bakery_pressed() -> void:
@@ -681,6 +721,7 @@ func _on_swap_oven_side() -> void:
 
 func _on_replay_event(event_id: String) -> void:
 	if stage_a.start_replay(event_id):
+		order.reset()
 		_sync_controls()
 		_paint_world()
 
@@ -691,6 +732,7 @@ func _on_qa_fast_trip_toggled(pressed: bool) -> void:
 
 
 func _on_qa_load_preset(preset_id: String) -> void:
+	order.reset()
 	_dragging_oven = false
 	if preset_id == "fresh":
 		stage_a.reset_to_fresh(true)
@@ -731,7 +773,8 @@ func _sync_action_popover() -> void:
 			pop_body.text = "Nell is baking while Pip watches the line."
 		"STAGE_A_POST_PLAY":
 			pop_title.text = "Nell's Bakery"
-			pop_body.text = "Move the loaf tray or rearrange the oven anytime."
+			pop_body.text = "Bake Order: lift the loaf while the marker is in gold.
+Each recipe earns a stamp on the station."
 			pop_post_row.visible = true
 			pop_tray_door.text = "Tray to Counter" if stage_a.tray_at_door() else "Share Crumbs at Door"
 
@@ -796,15 +839,32 @@ func _sync_controls() -> void:
 		btn_choice_dock.text = "Selected: Dock Keeper" if chosen == "dock_keeper" else "Dock Keeper"
 		btn_choice_birds.text = "Selected: Feed the Birds" if chosen == "birds" else "Feed the Birds"
 		btn_send_first_run.disabled = not (chosen in ["dock_keeper", "birds"])
-		btn_send_first_run.text = ("Send First Run (2s)" if stage_a.fast_trip else "Send First Run (30s)")
+		btn_send_first_run.text = ("Send First Run (2s)" if stage_a.fast_trip else "Send First Run (%ds)" % (StageAState.DEFAULT_TRIP_MS / 1000.0))
 
 	var show_post := step == "STAGE_A_POST_PLAY"
+	_order_button.visible = show_post and stage_a.reward_claimed()
+	_order_button.disabled = stage_a.is_replay
+	_order_button.text = ("Lift " if order.active else "Bake ") + order.RECIPES[order.recipe if order.active or stage_a.oven_stamps() != 1 else 1]
+	_order_button.tooltip_text = "Watch the station meter and lift when the marker reaches gold."
+	if _order_button.visible and order.active:
+		_update_order_prompt()
+	elif _order_button.visible and not order.feedback.is_empty():
+		nell_prompt_label.text = order.feedback
 	btn_tray_door.get_parent().visible = show_post
 	btn_tray_door.text = "Tray to Counter" if stage_a.tray_at_door() else "Share Crumbs at Door"
 
 	btn_replay_01.disabled = not stage_a.can_replay_event("01") or stage_a.is_replay
 	btn_replay_02.disabled = not stage_a.can_replay_event("02") or stage_a.is_replay
 	qa_fast_trip_check.set_pressed_no_signal(stage_a.fast_trip)
+
+
+func _update_order_prompt() -> void:
+	if order.is_ready():
+		nell_prompt_label.text = "Golden! Lift now."
+	elif order.elapsed > order.READY_UNTIL[order.recipe]:
+		nell_prompt_label.text = "A little too toasted."
+	else:
+		nell_prompt_label.text = "Warming up… lift when the marker reaches gold."
 
 
 func _on_controls_window_input(event: InputEvent) -> void:

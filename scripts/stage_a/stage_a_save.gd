@@ -1,7 +1,8 @@
 extends RefCounted
 
-const DEFAULT_SAVE_PATH := "user://stage_a_save.json"
+const DEFAULT_SAVE_PATH := "user://sunrise_stage_a_save.json"
 const SCHEMA_VERSION := 1
+const FIRST_RUN_MS := 8000
 
 const VALID_STEPS := [
 	"EVT01_ARRIVAL",
@@ -36,8 +37,9 @@ static func default_data() -> Dictionary:
 		"tray_at_door": false,
 		"active_trip_id": 0,
 		"trip_departed_unix_ms": 0,
-		"trip_duration_ms": 30000,
+		"trip_duration_ms": FIRST_RUN_MS,
 		"reward_claimed": false,
+		"oven_stamps": 0,
 		"claimed_trip_ids": [],
 		"completed_events": [],
 		"prefs": {
@@ -110,6 +112,9 @@ static func sanitize(raw: Dictionary) -> Dictionary:
 	out["trip_departed_unix_ms"] = maxi(0, int(raw.get("trip_departed_unix_ms", 0)))
 	out["trip_duration_ms"] = maxi(100, int(raw.get("trip_duration_ms", 30000)))
 	out["reward_claimed"] = bool(raw.get("reward_claimed", false))
+	var stamps: Variant = raw.get("oven_stamps", 0)
+	if (stamps is int or stamps is float) and out["event_step"] == "STAGE_A_POST_PLAY" and out["reward_claimed"]:
+		out["oven_stamps"] = clampi(int(stamps), 0, 3)
 
 	var claimed: Array = []
 	var raw_claimed: Variant = raw.get("claimed_trip_ids", [])

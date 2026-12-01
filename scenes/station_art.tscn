@@ -5,21 +5,23 @@
 [ext_resource type="Texture2D" path="res://art/preview/train.png" id="3"]
 [ext_resource type="Texture2D" path="res://art/preview/mailbox_mail.png" id="4"]
 [ext_resource type="Texture2D" path="res://art/preview/loaf.png" id="5"]
-[ext_resource type="Texture2D" path="res://art/stage_a/car_bakery_cutaway_shell.png" id="6"]
+[ext_resource type="Texture2D" path="res://art/sunrise/sunrise_carriage.svg" id="6"]
 [ext_resource type="Texture2D" path="res://art/stage_a/car_bakery_wheels_sheet.png" id="7"]
 [ext_resource type="Texture2D" path="res://art/stage_a/interior_oven_sheet.png" id="8"]
 [ext_resource type="Texture2D" path="res://art/stage_a/interior_prep_table.png" id="9"]
 [ext_resource type="Texture2D" path="res://art/stage_a/nell_bake_loop_sheet.png" id="10"]
-[ext_resource type="Texture2D" path="res://art/stage_a/car_awning_cream.png" id="11"]
+[ext_resource type="Texture2D" path="res://art/sunrise/awning_cream.svg" id="11"]
 [ext_resource type="Texture2D" path="res://art/stage_a/prop_roof_sparrows_sheet.png" id="12"]
 [ext_resource type="Texture2D" path="res://art/stage_a/prop_dock_bell_sheet.png" id="13"]
-[ext_resource type="Texture2D" path="res://art/trains/loco_kettle_sheet.png" id="14"]
+[ext_resource type="Texture2D" path="res://art/sunrise/sunrise_kettle.svg" id="14"]
 [ext_resource type="Texture2D" path="res://art/trains/smoke_puff_sheet.png" id="15"]
 [ext_resource type="Texture2D" path="res://art/stage_a/prop_suitcase_open.png" id="16"]
 [ext_resource type="Texture2D" path="res://art/stage_a/loaf_roll_sheet.png" id="17"]
 [ext_resource type="Texture2D" path="res://art/stage_a/nell_step_down_sheet.png" id="18"]
 [ext_resource type="Texture2D" path="res://art/characters/pip_idle_sheet.png" id="19"]
 [ext_resource type="Texture2D" path="res://art/props/prop_loaf.png" id="20"]
+
+[ext_resource type="Script" path="res://scripts/sunrise/bakery_counter.gd" id="21"]
 
 [sub_resource type="StyleBoxFlat" id="Pill"]
 bg_color = Color(1, 0.973, 0.922, 1)
@@ -258,6 +260,10 @@ visible = false
 position = Vector2(32, 53)
 texture = ExtResource("5")
 centered = false
+
+[node name="SunriseCounter" type="Node2D" parent="."]
+visible = false
+script = ExtResource("21")
 
 [node name="Pill" type="Panel" parent="."]
 offset_left = 96.0
