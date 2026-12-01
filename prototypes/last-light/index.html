@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pip’s Desk Railway • The Last Light</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="game.js"></script>
+</head>
+<body data-scene="mail">
+<main>
+ <header>
+  <div class="brand"><span class="logo">✦</span><span>PIP’S DESK RAILWAY <small>IANLAB • PLAYTEST V02</small></span></div>
+  <div class="tools"><button id="desk" aria-pressed="false">Desk view</button><button id="motion" aria-pressed="false">Calm motion</button><button id="reset">New playtest</button></div>
+ </header>
+ <div class="intro">
+  <div><p class="kicker">THE BRINEWATCH LINE&nbsp; / &nbsp;CHAPTER 01</p><h1>The Last Light</h1></div>
+  <p>A little railway.<br>A harbor that remembers.</p>
+ </div>
+ <section class="theatre" aria-label="Brinewatch harbor">
+  <div class="scene-tag"><span></span> BRINEWATCH <b id="weather">AFTER THE STORM</b></div>
+  <div class="harbor"><!-- @harbor --></div>
+  <div class="safe"><div class="character pip"><!-- @pip --></div><div class="character nell"><!-- @nell --></div>
+   <div class="train"><!-- @train --></div></div>
+  <svg class="rewards" viewBox="0 0 1200 326" aria-hidden="true">
+   <g class="bell" transform="translate(243 174)">
+    <path d="M-13 69V12q0-9 9-9h36" fill="none" stroke="#25343d" stroke-width="6" stroke-linecap="round"/>
+    <g class="bell-swing" style="transform-origin:28px 5px"><path d="M21 8h15v6q0 8 8 13H13q8-6 8-13z" fill="#e9ac67" stroke="#4b3842" stroke-width="3"/><path d="M20 24h17" fill="none" stroke="#ffe1a2" stroke-width="2"/><circle cx="29" cy="29" r="3" fill="#ffcb7e"/></g>
+    <path d="M-20 68h24v5h-24z" fill="#192b37"/>
+   </g>
+   <g class="bunting" transform="translate(233 191)">
+    <path d="m0 1q51 30 116 5" fill="none" stroke="#e9cca5" stroke-width="2"/>
+    <path d="m9 5 17 5-12 15zm27 8 17 2-7 14zm29 3 16-1-8 14zm26-3 16-4-5 17z" fill="#e5a66f"/>
+    <path d="m36 13 17 2-7 14zm55 0 16-4-5 17z" fill="#a97180"/>
+   </g>
+   <g class="supper" transform="translate(235 215)">
+    <path d="M0 24h102l-5 5H6zM12 26v10m74-10v10" fill="#a66d58" stroke="#2c3640" stroke-width="3"/>
+    <path d="M15 24q7-13 18 0m16 0q7-11 17 0m10 0q7-11 13 0" fill="#e8ba79" stroke="#3a343d" stroke-width="2"/>
+    <circle cx="41" cy="18" r="4" fill="#ffde9d"/><circle cx="71" cy="18" r="4" fill="#ffde9d"/>
+   </g>
+  </svg>
+  <div id="track" class="track" hidden><i></i></div>
+ </section>
+ <section class="console" aria-label="Play the chapter">
+  <div class="story"><p class="kicker" id="chapter"></p><h2 id="headline"></h2><p id="dialogue"></p></div>
+  <div id="action" class="action"></div>
+ </section>
+ <section class="journal" aria-label="Postcard collection"><span class="caps">POSTCARD BOOK</span><div id="cards"></div><span class="build">BROWSER PROTOTYPE • NOT WINDOWS QA</span></section>
+ <p id="status" class="sr" aria-live="polite"></p>
+</main>
+</body>
+</html>

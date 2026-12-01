@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 326">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#27364f"/><stop offset=".59" stop-color="#845e74"/><stop offset="1" stop-color="#e0a383"/></linearGradient>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#5b7387"/><stop offset="1" stop-color="#173d4a"/></linearGradient>
+ <linearGradient id="rock" x2=".2" y2="1"><stop stop-color="#435a5b"/><stop offset="1" stop-color="#1e303c"/></linearGradient>
+ <radialGradient id="sunGlow"><stop stop-color="#ffbc7c" stop-opacity=".77"/><stop offset="1" stop-color="#f6ba92" stop-opacity="0"/></radialGradient>
+ <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#df8b6e"/><stop offset="1" stop-color="#7f424a"/></linearGradient>
+ <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#fff1ab"/><stop offset="1" stop-color="#cb7a53"/></linearGradient>
+ <pattern id="hatch" width="23" height="24" patternUnits="userSpaceOnUse"><path d="M4 0v24m12-19v16" stroke="#592f38" opacity=".33"/></pattern>
+ <pattern id="sleepers" width="36" height="20" patternUnits="userSpaceOnUse"><path d="M3 1h17l-3 17H0z" fill="#705b54"/><path d="M4 3h14" stroke="#b18a69" stroke-width="2" opacity=".6"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0h1200v326H0z"/>
+<ellipse cx="543" cy="139" rx="185" ry="121" opacity=".7" fill="url(#sunGlow)"/>
+<circle cx="543" cy="132" r="27" fill="#ffd692" opacity=".89"/>
+<path d="M0 131q64-19 123-8t151 1q74-16 154 1l6 10H0m663-26q67-23 144-14t152 0q66-10 133 8l108 1v14H663" fill="#e7a790" opacity=".37"/>
+<path d="M0 63q100-19 218 1m456-15q95-13 154 13m82 5q138-29 290-12" fill="none" stroke="#ecc0ad" opacity=".36" stroke-width="4" stroke-linecap="round"/>
+<path d="M0 162 72 127l38-1 38 16 43-13 58 20 52-3 72 24H0m801 3 35-18 47-12 54 7 65-28 50 9 37-16 61 21 50-14v50z" fill="#65627a"/>
+<path d="M0 174 105 155l96 10 83-6 129 22 307-1 129-15 154 8 88-15 109 15v18H0" fill="#8c7885"/>
+<path d="M0 164h1200v126H0z" fill="url(#sea)"/>
+<g opacity=".4" fill="none" stroke-linecap="round" stroke-width="2" stroke="#c9a59d">
+ <path class="waves" d="M55 178h113m79 7h73m108-9h88m49 0h70m-186 12h171m56 26h105m-413 15h142m87 14h84m-250 4h135m313-60h138m-96 11h60"/>
+ <path d="M398 199h126m31 1h128m-447 13h91m501 15h80m108-35h75"/>
+</g>
+<path d="M0 206l86-16 78 1 28 8 74 12 34 19 48 8 55 30 192 5 82-19 60-27 63-4 46-14 53-17 57-5 48-17 48 1 40-12 108 5v161H0z" fill="url(#rock)"/>
+<path d="M0 206l86-16 78 1 28 8 74 12 34 19 48 8 55 30 192 5 82-19 60-27 63-4 46-14 53-17 57-5 48-17 48 1 40-12 108 5" stroke="#7b8b70" stroke-width="6" fill="none"/>
+<path d="M8 221 64 204l-23 33 65-26 92 11-32 15 108-10 31 20m512-16 72-12-22 24 97-28-8 18 110-39" fill="none" stroke="#9bb184" opacity=".29" stroke-width="3"/>
+<!-- Depot, one modular silhouette: paintwork, timber, window cutouts -->
+<g transform="translate(38 141)">
+ <path d="M27 37h163v79H27z" fill="#40595b" stroke="#192c37" stroke-width="4"/>
+ <path d="M32 42h155v69H32z" fill="url(#hatch)"/>
+ <path d="M1 41 36 9h114l53 32-7 9H7z" fill="url(#roof)" stroke="#2e2937" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M14 38h176M26 28h151m-136-8h118" stroke="#ffbc89" opacity=".53" fill="none"/>
+ <path d="M170 23V0h15v32" fill="#985e57" stroke="#362c39" stroke-width="3"/>
+ <rect x="167" y="-1" width="22" height="6" rx="2" fill="#bd7e68"/>
+ <path d="M34 74h26v40H34z" fill="#253f4a" stroke="#222e38" stroke-width="3"/>
+ <path d="M40 80h14v14H40z" fill="#879e95"/>
+ <path d="M83 74h27v22H83zm42 0h27v22h-27z" fill="#7f8586" stroke="#202d3a" stroke-width="5"/>
+ <path class="depot-glass" d="M85 76h23v18H85zm42 0h23v18h-23z" fill="url(#glass)"/>
+ <path d="M96 74v22m-13-11h27m28-11v22m-13-11h27" stroke="#384651" stroke-width="2"/>
+ <rect x="70" y="48" width="94" height="19" rx="4" fill="#203941" stroke="#d4ad78"/>
+ <text x="117" y="61" text-anchor="middle" fill="#e9c694" font-family="Georgia,serif" font-weight="700" font-size="10" letter-spacing="2">BRINEWATCH</text>
+ <path d="M6 112h195v8H6z" fill="#956d5c"/><path d="M8 113h191" stroke="#c9a287" stroke-width="2"/>
+ <path d="M176 72v6m-4 0h8v12h-8z" fill="none" stroke="#161f25" stroke-width="3"/>
+ <rect x="173" y="79" width="6" height="9" fill="#fdc780"/>
+</g>
+<!-- Lighthouse; separate lens glow state -->
+<g transform="translate(1060 77)">
+ <path d="m-58 23-267 70 275-56 52-4Z" class="beam" fill="#ffe29c"/>
+ <path d="m17 40 195 46 0 21L17 49Z" class="beam" fill="#ffe29c"/>
+ <circle class="lens" cx="5" cy="33" r="48" fill="url(#sunGlow)"/>
+ <path d="M-16 47h40l13 73h-64z" fill="#e7bcaa" stroke="#313542" stroke-width="4"/>
+ <path d="m-20 64 48 1 5 30h-57z" fill="#b0665e"/>
+ <path d="M-22 44v-9h52v9z" fill="#253743"/>
+ <path d="M-15 37V17h38v20z" fill="#746d7c" stroke="#283441" stroke-width="4"/>
+ <path d="M-11 19h30v15h-30z" fill="#ffcf84" class="lens"/>
+ <path d="M1 17v21m12-21v21" stroke="#324357" stroke-width="2"/>
+ <path d="M-23 18 4-4l27 22z" fill="#984f54" stroke="#303442" stroke-width="4"/>
+ <path d="M-36 119h84l7 10h-99z" fill="#2b404a"/>
+ <path d="M-3 120v-15q9-10 16 0v15" fill="#53606b"/>
+</g>
+<!-- Ground stage / endless track -->
+<path d="M0 259h1200v67H0z" fill="#273b42"/>
+<path d="M0 256q228 12 419 5t396-1q224 5 385-4v8H0z" fill="#6a7464"/>
+<path d="M0 276h1200v23H0z" fill="#20313a"/>
+<path d="M0 276h1200v22H0z" fill="url(#sleepers)"/>
+<path d="M0 277h1200m-1200 14h1200" stroke="#c9ac89" stroke-width="3"/>
+<path d="M0 280h1200m-1200 15h1200" stroke="#5c6260" stroke-width="3"/>
+<path d="M0 303h1200" stroke="#476364" opacity=".5"/>
+<g fill="#658879"><path d="m57 305-9-12 11 5 4-14 3 16 10-6-7 11zm1052 3-10-13 13 6 3-17 4 18 11-6-9 12z"/></g>
+<path class="rain" d="m98 26-15 29m69-1-11 22m127-7-14 26m103-76-16 28m66 31-12 24m116-105-15 24m125 29-16 29m55 31-11 20m99-117-12 22m79 57-12 21m113-80-16 29m113 5-12 23m70-74-11 25m86 13-12 23m-718 78-11 22m111-61-12 24m121 12-15 26m303-80-13 25m-867-16-11 22" stroke="#dbcbea" stroke-opacity=".31" stroke-width="2" stroke-linecap="round"/>
+</svg>
