@@ -18,7 +18,7 @@ replace('<span class="last">HTML PLAYTEST · NOT WINDOWS OVERLAY</span>','<span 
 replace('</defs>', (root/'extra-stock.svg').read_text()+'</defs>')
 replace('<!-- Station elements and rails. -->','''<rect id="night-wash" width="800" height="192" fill="#152b4b" opacity="0" pointer-events="none"/>
 <!-- Station elements and rails. -->''')
-replace('<g aria-hidden="true"><text x="39"',(root/'campaign-ui.svg').read_text()+'<g aria-hidden="true"><text x="39"')
+replace('</svg></div>', (root/'campaign-ui.svg').read_text()+'</svg></div>')
 replace('</style></head>','''
 #night-wash{transition:opacity 1.5s}body[data-chapter="2"] #night-wash{opacity:.18}body[data-chapter="3"] #night-wash{opacity:.6}
 .map-label,.map-note,.rider-name{fill:#f5dda8;font-family:system-ui,sans-serif;font-weight:750;paint-order:stroke;stroke:#283932;stroke-width:1.05;pointer-events:none}
