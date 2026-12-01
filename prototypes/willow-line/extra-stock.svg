@@ -1,0 +1,15 @@
+<symbol id="coachCart" viewBox="0 0 82 47"><path d="M1 15h80v20H1z" fill="#926d58" stroke="#2e3b31" stroke-width="2"/>
+<path d="m1 16 4-8h71l5 8z" fill="#aa6450" stroke="#3c382d" stroke-width="1.8"/><path d="M8 9h65" stroke="#e1aa74" stroke-width="1"/>
+<path d="M5 18h71v13H5z" fill="#514736" stroke="#baa16b" stroke-width="1"/>
+<path d="M10 20h12v9H10zm16 0h12v9H26zm17 0h12v9H43zm17 0h12v9H60z" fill="#f5d28d"/><path d="M16 20v9m16-9v9m17-9v9m17-9v9" stroke="#9b7354"/>
+<path d="M3 34h76v4H3z" fill="#426f5d" stroke="#334537" stroke-width="1.5"/><use href="#wheel" x="9" y="29" width="17" height="17"/><use href="#wheel" x="55" y="29" width="17" height="17"/></symbol>
+<symbol id="lampCart" viewBox="0 0 82 47"><path d="M1 18h80v17H1z" fill="#7c6958" stroke="#303a32" stroke-width="2"/>
+<path d="M3 17q6-9 14-9h51q7 0 13 9z" fill="#375a5c" stroke="#354333" stroke-width="1.7"/><path d="M7 19h67v12H7z" fill="#424c42" stroke="#9a9069" stroke-width="1"/>
+<path d="M15 27v-5l8-3 8 3v5l-8 4zm33 0v-5l8-3 8 3v5l-8 4z" fill="#ecc17c" stroke="#98805c" stroke-width="1"/>
+<path d="M2 34h77v4H2z" fill="#738866" stroke="#374834" stroke-width="1.5"/><use href="#wheel" x="9" y="29" width="17" height="17"/><use href="#wheel" x="55" y="29" width="17" height="17"/></symbol>
+<symbol id="lyn" viewBox="0 0 36 41"><path d="M4 39q0-14 14-14t14 14" fill="#9486a0" stroke="#473e43" stroke-width="1.7"/>
+<path d="m9 18-2-9q0-5 4-4l6 10m5 0 4-10q4-1 4 3l-1 11" fill="#cfaa92" stroke="#574739" stroke-width="1.7"/>
+<path d="M6 21q0-11 12-11t13 11q0 12-13 12-12 0-12-12" fill="#e6c6aa" stroke="#5d4c44" stroke-width="1.7"/>
+<path d="M11 22q2-3 4 0m6 0q3-3 5 0m-9 4h3" stroke="#514442" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<path d="M8 31q10 5 21 0m-12 3v4" stroke="#ba8a8a" stroke-width="2.5" fill="none"/>
+</symbol>

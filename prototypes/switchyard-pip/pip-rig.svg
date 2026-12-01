@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 68" data-actor="pip" data-pose="idle">
+<title>Pip · IANLAB conductor</title>
+<style>
+.st{stroke:#352b27;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}.fur{fill:#d78152}.light{fill:#eaa56b}.cream{fill:#ffdda2}.coat{fill:#39756a}.dark{fill:#263f3b}
+</style>
+<g class="rig-tail" style="transform-origin:42px 53px">
+ <path class="st fur" d="M39 52c10 0 14-4 12-10-2-7 4-9 6-3 5 12-3 19-16 19Z"/>
+ <path d="M51 42q3 2 7 1l-1-4q-4-5-6 0z" fill="#ffce89"/><path d="M50 48q3 2 7 1m-10 3 3 3" stroke="#a7553a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+</g>
+<g class="rig-body" style="transform-origin:30px 58px">
+ <g class="rig-foot-a" style="transform-origin:23px 54px"><path class="st dark" d="M19 53h9l1 10q-3 3-11 2-4-1-2-5z"/><path d="M18 62h7" stroke="#749284" stroke-linecap="round"/></g>
+ <g class="rig-foot-b" style="transform-origin:34px 54px"><path class="st dark" d="M31 53h9l4 8q1 4-10 4-3 0-3-3z"/><path d="M35 62h5" stroke="#749284" stroke-linecap="round"/></g>
+ <path class="st coat" d="M15 40q4-6 13-6h7q8 0 12 9l1 13q-4 7-20 6-13 0-15-7Z"/>
+ <path d="M21 43q2-3 6-3l3 17-11 1z" fill="#548e7a"/><path class="st dark" d="M28 40l5 5 6-5-1 20-7 1z"/>
+ <path d="M36 49h7v6h-7z" fill="#71a08a"/><path d="M37 50h5" stroke="#dfbc75" stroke-linecap="round"/>
+ <circle cx="33" cy="50" r="1.35" fill="#f3cd73"/><circle cx="33" cy="56" r="1.35" fill="#f3cd73"/>
+ <g class="rig-arm-far" style="transform-origin:18px 43px">
+  <path class="st coat" d="M16 42q-5 0-6 7l3 5h6l2-9z"/>
+  <path class="st cream" d="M12 52q4-1 7 2l-1 4q-6 3-7-3z"/>
+ </g>
+ <g class="rig-arm" style="transform-origin:43px 43px">
+  <path class="st coat" d="M40 42q6-1 8 3l2 7-3 4-7-1-2-7z"/>
+  <path class="st cream" d="M46 52q5-1 7 4l-2 4q-5 2-8-2z"/>
+  <path d="m47 56 1 2m2-3 1 2" fill="none" stroke="#c48658" stroke-width=".8" stroke-linecap="round"/>
+ </g>
+ <g class="rig-scarf" style="transform-origin:39px 41px">
+  <path class="st" d="m39 39 14 3 3 7-5-1-4 2-5-6z" fill="#ac5d49"/><path d="m48 43 3 4" stroke="#efb27d" stroke-width="1.25"/>
+  <path class="st" d="M21 36q11 3 19 0l3 5-7 5-15-4z" fill="#b6604b"/><path d="m26 39 4 3 7 0" fill="none" stroke="#efaa70" stroke-width="1.4"/>
+ </g>
+</g>
+<g class="rig-head" style="transform-origin:30px 37px">
+ <g class="rig-ear" style="transform-origin:48px 24px">
+  <path class="st fur" d="M40 20 49 9q4-3 5 2l-1 16z"/>
+  <path d="m46 19 5-7v10z" fill="#f9b08a"/>
+ </g>
+ <path class="st fur" d="M9 26 7 12q-1-6 4-4l14 11z"/>
+ <path d="m11 12 9 7-7 4z" fill="#f3a483"/>
+ <path class="st light" d="M12 19q8-7 21-6 14 1 20 12l3 5-4 2 2 3q-8 9-21 10-15 1-25-9l3-4-3-2z"/>
+ <path d="M11 30q7-5 14 0 3-3 7-3 6 0 9 4 6-5 13-1l-2 5q-7 8-20 8-15 0-22-8z" fill="#ffdfab"/>
+ <path d="M24 17q1 4 5 7l1-7m6 0-1 5m14 0-4 4" fill="none" stroke="#aa593f" stroke-width="1.5" stroke-linecap="round"/>
+ <ellipse cx="15.5" cy="34" rx="3.5" ry="1.8" fill="#db8568"/><ellipse cx="48.3" cy="33.4" rx="3.5" ry="1.8" fill="#db8568"/>
+ <path d="m18 36-4 1m4 0-3 2m30-4 4 1m-5 0 3 2" stroke="#bc805c" stroke-width=".7" fill="none" stroke-linecap="round"/>
+ <g class="rig-eyes" style="transform-origin:32px 28px">
+  <ellipse cx="21" cy="27.6" rx="3" ry="3.6" fill="#342d2a"/><ellipse cx="42" cy="27.6" rx="3" ry="3.6" fill="#342d2a"/>
+  <circle cx="20.1" cy="26.5" r=".93" fill="#fff3d0"/><circle cx="41.2" cy="26.5" r=".93" fill="#fff3d0"/>
+ </g>
+ <g class="rig-happy-eyes" fill="none" stroke="#513a2e" stroke-width="1.5" stroke-linecap="round"><path d="M18 29q2.5-4 6 0m15 0q2.5-4 6 0"/></g>
+ <path d="M28.5 32q3-1.7 6 0l-3 3.6z" fill="#a36350"/>
+ <path class="rig-mouth" d="M31.5 35q-2.4 3-5.1 1.4m5.1-1.4q2.4 3 5.1 1.4" stroke="#674734" stroke-width="1.25" fill="none" stroke-linecap="round"/>
+ <path class="rig-smile" d="M27 35.4q4.5 3.5 9 0-1.3 5.7-4.5 5.7-3.3 0-4.5-5.7" fill="#874b3e"/><path class="rig-blush" d="M28.3 39q3.3-2 6.3 0-2.8 3.1-6.3 0" fill="#eda482"/>
+ <g class="rig-cap" style="transform-origin:31px 17px">
+  <path class="st coat" d="M16 16q-2-8 2-12 15-8 27 1l1 11-17 4z"/>
+  <path d="M20 5q12-5 23 1l1 4q-12-6-24 0z" fill="#619986"/>
+  <path class="st dark" d="M16 13q13-3 30-1l1 4-17 2-14-1z"/>
+  <path d="M18 14q13-2 27-1" stroke="#edbd71" stroke-width="1.2" fill="none"/>
+  <path class="st dark" d="M15 17q15-4 33-2 5 2 3 4-20 5-36 0z"/>
+  <path d="M17 18q13-2 28-1" stroke="#729d86" fill="none" stroke-width="1"/>
+  <path d="M30 5l4 2v4l-4 2-4-2V7z" fill="#edbe70" stroke="#795747" stroke-width=".85"/>
+  <path d="m29 10 2-3m-2 1h3" stroke="#a8774a" stroke-width=".8" stroke-linecap="round"/>
+ </g>
+</g>
+</svg>

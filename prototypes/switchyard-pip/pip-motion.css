@@ -1,0 +1,52 @@
+/* Layer coordinates are in the actor’s 60×68 viewBox. Do not scale the rig to animate it. */
+[data-actor="pip"]{overflow:visible;pointer-events:none}
+.rig-happy-eyes,.rig-smile,.rig-blush{display:none}
+[data-pose="idle"] .rig-eyes{animation:pip-blink 4.7s step-end infinite}
+[data-pose="idle"] .rig-body{animation:pip-breathe 2.6s ease-in-out infinite}
+[data-pose="idle"] .rig-tail{animation:pip-tail 2.8s ease-in-out infinite}
+[data-pose="idle"] .rig-ear{animation:pip-ear 4.6s ease-in-out infinite}
+[data-pose="wave"] .rig-arm{animation:pip-wave .48s ease-in-out 2}
+[data-pose="wave"] .rig-head{transform:rotate(-9deg)}
+[data-pose="walk"] .rig-body{animation:pip-step .32s ease-in-out infinite alternate}
+[data-pose="walk"] .rig-foot-a,[data-pose="walk"] .rig-arm-far{animation:pip-stride .44s ease-in-out infinite alternate}
+[data-pose="walk"] .rig-foot-b,[data-pose="walk"] .rig-arm{animation:pip-stride .44s ease-in-out -.44s infinite alternate}
+[data-pose="walk"] .rig-tail{animation:pip-tail .47s ease-in-out infinite alternate}
+[data-pose="inspect"] .rig-head{animation:pip-inspect .76s ease-in-out both}
+[data-pose="inspect"] .rig-arm{animation:pip-reach .76s ease-in-out both}
+[data-pose="board"] .rig-arm{transform:rotate(-123deg)}
+[data-pose="board"] .rig-foot-a{transform:rotate(28deg)}
+[data-pose="board"] .rig-foot-b{transform:rotate(-33deg)}
+[data-pose="board"] .rig-tail{transform:rotate(22deg)}
+[data-pose="board"] .rig-head{transform:rotate(13deg)}
+[data-pose="ride"] .rig-body{animation:pip-breathe .39s ease-in-out infinite alternate}
+[data-pose="ride"] .rig-tail,[data-pose="ride"] .rig-scarf{animation:pip-tail .58s ease-in-out infinite}
+[data-pose="ride"] .rig-eyes{animation:pip-blink 3.4s step-end infinite}
+[data-pose="brace"] .rig-body{transform:rotate(12deg)}
+[data-pose="brace"] .rig-head{transform:rotate(11deg)}
+[data-pose="brace"] .rig-arm{transform:rotate(-74deg)}
+[data-pose="pull"] .rig-body{animation:pip-haul .30s ease-in-out infinite alternate}
+[data-pose="pull"] .rig-head{transform:rotate(-17deg)}
+[data-pose="pull"] .rig-arm{transform:rotate(-109deg)}
+[data-pose="pull"] .rig-arm-far{transform:rotate(-117deg)}
+[data-pose="pull"] .rig-tail{transform:rotate(23deg)}
+[data-pose="pull"] .rig-foot-a{transform:rotate(20deg)}
+[data-pose="pull"] .rig-foot-b{transform:rotate(-18deg)}
+[data-pose="win"] .rig-body{animation:pip-win .55s ease-out 2}
+[data-pose="win"] .rig-arm,[data-pose="win"] .rig-arm-far{transform:rotate(-143deg)}
+[data-pose="win"] .rig-cap{animation:pip-hat .55s ease-out 2}
+[data-pose="wave"] :is(.rig-happy-eyes,.rig-smile,.rig-blush),
+[data-pose="win"] :is(.rig-happy-eyes,.rig-smile,.rig-blush),
+[data-pose="pull"] .rig-happy-eyes{display:inline}
+[data-pose="wave"] :is(.rig-eyes,.rig-mouth),[data-pose="win"] :is(.rig-eyes,.rig-mouth),[data-pose="pull"] .rig-eyes{display:none}
+@keyframes pip-blink{44%,48%,96%,100%{transform:scaleY(1)}46%,98%{transform:scaleY(.13)}}
+@keyframes pip-breathe{50%{transform:scaleY(.972)}}
+@keyframes pip-tail{50%{transform:rotate(-19deg)}}
+@keyframes pip-ear{67%,76%{transform:rotate(0)}71%{transform:rotate(15deg)}}
+@keyframes pip-wave{0%,100%{transform:rotate(-146deg)}50%{transform:rotate(-111deg)}}
+@keyframes pip-step{to{transform:translateY(-2.7px)}}
+@keyframes pip-stride{from{transform:rotate(-19deg)}to{transform:rotate(25deg)}}
+@keyframes pip-inspect{44%,64%{transform:rotate(19deg) translate(0,3px)}}
+@keyframes pip-reach{33%,65%{transform:rotate(-61deg)}}
+@keyframes pip-haul{from{transform:rotate(-12deg)}to{transform:rotate(-24deg) translateX(-3px)}}
+@keyframes pip-win{0%,100%{transform:none}37%{transform:translateY(-8px)}78%{transform:scale(1.05,.92)}}
+@keyframes pip-hat{37%{transform:translateY(-4px) rotate(8deg)}}
