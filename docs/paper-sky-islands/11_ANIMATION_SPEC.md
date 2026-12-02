@@ -68,7 +68,7 @@ A station may use one family plus static active indicator. Do not animate all bu
 | AN_V_TRAVEL | sim travel duration | OUTBOUND/RETURNING | position interpolated by route progress, 1.5px bob / 2.5s cycle, optional sail flap 1.2s |
 | AN_V_UNLOAD | sim handling duration | UNLOADING | crate moves to dock; payload removed only at completed unload |
 | AN_V_EXPLORE | 0.8s departure/arrival | EXPLORING | exit into cloud edge; off-map mission represented by UI timer |
-| AN_V_PARade | 3s cosmetic | visual-only event | separate non-gameplay silhouette passes background; no active ship moved |
+| AN_V_PARADE | 3s cosmetic | visual-only event | separate non-gameplay silhouette passes background; no active ship moved |
 | AN_V_PASSENGER | sim trip | passenger job | seat silhouettes, no cargo token; board/unboard based on job state |
 No arbitrary visual route teleport on save/load; interpolate current authoritative position if known, otherwise fade in at current path progress. Stop/edit after loading retains old payload and destination. Empty return shows no cargo. Flight is not animation-driven travel. 
 Vehicle class groups: envelope balloons V01,V02,V05,V07,V09,V11,V12; wing/sail gliders V03,V08,V13; hull airships V04,V06,V10,V14,V15,V16. Exact layer availability per asset; ring engine only where specified. Skins inherit all clips.
