@@ -1,0 +1,29 @@
+# P0 Proof of Style — Art Production Brief
+Version 0.5 | Status SPECIFIED; awaiting visual approval | English
+Purpose: prove the visual identity in a single playable-band mockup before any mass production. This is an unexecuted brief, not an instruction to spend provider credits or modify project files.
+## Deliverable sequence
+1. Reference board: five palette strips (one per region), material swatches, cut edges, shadow construction, silhouette examples; all original concepts. Do not imitate another game's named style.
+2. One composition at 220 logical pixels band height, proposed review canvas 1920×220 logical (3840×440 authoring 2x), transparent sky gaps, W01 Cloudhaven at left-center, adjacent empty sky at right. Show one clear route arrow to offscreen Whisperwood (UI overlay), not a fake completed second island. Dock, Depot, Garden and House fitted to six slots (two free) with one bench at foreground anchor. Keep y=140 walk baseline, bottom tip max y=205. Pip beside Garden, Wren seated in Scout Balloon; show the balloon approaching dock with Timber token; Provisions icon in small HUD. No text in world sprites, no opaque full-height background. Render HUD as separate overlay.
+3. Produce isolated layered masters for the 11 P0 logical families after composition approval, with technical canvases and sockets from 09A_ASSET_TECHNICAL_SPEC.md. Use common palette/lighting, no separate generation styles. W01 base supports repeatable middle module and end caps. The dock restoration is a world landmark overlay, not a duplicate functional slot. P0 also includes shared clouds, contact shadows, route ribbon, placeholder UI panel/button/glyph kit, fold FX. P0 proofs may be temporary mockup assets; do not mark production approved until isolated exports reviewed.
+4. Compare Standard 220, Compact 140 and Expanded 320 logical previews, light and dark desktop backgrounds, 125% and 150% DPI in actual integration when available. Check sprite silhouette, transparency, readability, anchor stability and UI focus; no fake screenshot evidence. 
+## English prompt baseline (for concept/reference board, not individual production PNGs)
+"Original cozy desktop idle game art, handcrafted layered matte cardstock diorama, true side-on orthographic view, a wide low horizontal floating island shelf with sage grass, warm cream and terracotta miniature buildings, two tiny anthropomorphic animal residents, a patched sage hot air balloon, soft upper-left lighting, 2–4 clearly visible cut-paper layers, subtle warm offset shadows, simple readable shapes, quiet airy gaps between objects, no full-scene opaque background, no text, no watermark. Prioritize readability at a 220-pixel-high desktop band. A little world that feels assembled from real colored paper."
+Negative constraints: pixel art, isometric or top-down camera, realistic 3D rendering, plastic sheen, watercolor washes, thick black outlines, excessive texture, gradients, perspective distortion, generic fantasy castles, illegible detail, baked text, logos, watermark, background rectangle.
+For isolated asset concepts, append the exact English brief below, preserve transparent background and side-on scale; prompt does not replace final layered export/pivot QA.
+| Family | Prompt addition | Mandatory review focus |
+|---|---|---|
+| W01 Cloudhaven | Rounded grass shelf, warm cream cut-earth layers, separate moss lip, small orange docklight, gently folded edge. | repeat seam, y baseline, silhouette |
+| B01 Dock | Small side-on warm wooden pier, cream rope bollards, teal triangular pennant, loading anchor. | dock and cargo attachment visible |
+| B02 Depot | Cream shed, broad blue sliding door, three colored crates, simple roof. | distinguish from Workshop |
+| B03 Garden | Low sage raised garden bed, three rows of leaf silhouettes, small cream watering can. | readable plants, no baked worker |
+| B20 House | Cream cottage, terracotta roof, tiny porch, amber window. | distinguish from Depot |
+| NPC001 Pip | Cream rabbit caretaker, one bent ear, sage waistcoat, folded tan map, simple dot eyes, profile facing right. | recognizable ear and map; 28px logical height |
+| NPC002 Wren | Rust sparrow pilot, teal scarf, small brass goggles, side profile, paper wings. | silhouette distinct from Pip, seated pose |
+| V01 Scout Balloon | Short round sage patched balloon, cream seams, open woven brown basket and clear rope lines. | envelope/basket separation, cargo/pilot sockets |
+| R01 Timber | Three honey-brown logs, pale cut rings, one strong silhouette. | distinguish at 24px |
+| R02 Provisions | Cream folded lunch parcel tied by sage ribbon. | distinguish at 24px |
+| DEC001 Dockside Bench | Honey-brown plank seat and two sage legs, low front-edge prop. | height under 22 logical px |
+## Review acceptance form
+Reviewer records each criterion PASS/FAIL/NOT TESTED with actual preview path: ART-Q01–ART-Q16 in technical spec, plus P0-01 style cohesion; P0-02 region palette consistency; P0-03 140px resident and dock recognition; P0-04 ship path/cargo clarity; P0-05 transparency on white and dark backgrounds; P0-06 no animation pivot drift; P0-07 no baked text; P0-08 licensing/source evidence. Accept only if all applicable critical visual/technical checks pass. Runtime DPI and click-through remain NOT TESTED until developer integration. No bulk art generation until owner approves the visual proof. 
+## Agent handoff
+Art Director approves palette, scale, silhouette and reference board. Asset Artist produces editable source and approved PNG exports, not gameplay code. Technical Artist validates pivots, alpha, layer names, hashes and masks. Developer integrates exact versions in a separate engineering workflow. QA checks real screen captures and reports evidence; do not treat concept mockup as runtime verification. Producer tracks SPECIFIED → CONCEPT → REVIEW → APPROVED → EXPORTED → INTEGRATED → VERIFIED. 
