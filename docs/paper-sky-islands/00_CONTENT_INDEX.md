@@ -1,0 +1,22 @@
+# Paper Sky Islands — Expanded Content Pack v0.2
+**Scope approved:** 20 islands, 48 goods, 80 building types, 16 vehicles, 12 chapters, 90 recipes, 100 events, 150 quests, 40 named residents, 40 creatures, 200 decorations, 60 skins, 80 collectible entries. Owner approved expanded direction on 2026-12-02.
+**Language:** English (US) for all player-facing strings and all art briefs.
+**Branch policy:** research/paper-sky-islands only; no code, no main merge, no asset generation. Content is authored design draft, not tested or implemented. This index defines precedence for the expanded content pack. Keep 01_CORE_GAMEPLAY.md as the initial vertical-slice design, not the canonical expanded chapter list.
+| Document | Contents | Status |
+|---|---|---|
+| [01_CORE_GAMEPLAY.md](01_CORE_GAMEPLAY.md) | Original gameplay systems and first playable baseline | Baseline |
+| [01A_CONTENT_EXPANSION_PROPOSAL.md](01A_CONTENT_EXPANSION_PROPOSAL.md) | Approved scope ladder and expansion targets | Scope approved |
+| [02_WORLD_AND_STORY.md](02_WORLD_AND_STORY.md) | 12 chapters, opening, finale, 20 island briefs, canon dialogue, legacy island mapping | Authored |
+| [04_ITEM_CATALOG.md](04_ITEM_CATALOG.md) | 48 physical goods, Coins, 12 permanent key collectibles, source/use/visual brief | Authored |
+| [06_CHARACTER_BIBLE.md](06_CHARACTER_BIBLE.md) | 40 named NPCs, species, professions, costume/prop, personality, sample dialogue | Authored |
+| [07_EVENT_CATALOG.md](07_EVENT_CATALOG.md) | 100 event templates with English card text, conditions, choices, outcomes, art cues | Authored |
+| [07A_QUEST_CATALOG.md](07A_QUEST_CATALOG.md) | 150 quest records, exact objective/reward/gate, scene/asset cues | Authored |
+| [10_CREATURE_AND_AIRSHIP_CATALOG.md](10_CREATURE_AND_AIRSHIP_CATALOG.md) | 40 wildlife types and 16 ship classes, appearance, animation and gameplay identity | Authored |
+
+## Cross-document rules and handoff
+- Canonical expanded world IDs W01–W20; old I01–I08 mapping in story file. R01–R48 and V01–V16 stable. Old 7-chapter narrative is vertical-slice reference only; expanded C01–C12, MSQ001–MSQ036 are authoritative narrative targets. New chapter gates override old C2 Home beacon only for expanded campaign.
+- Quest state is independent of event state. Optional event content must never gate the main campaign. No duplicate grant across tutorial, main quest, island activation and local landmark reward. Every prerequisite must be validated before implementation.
+- Resource/quest/event quantities, ship speeds, proposed art species and asset style choices require playtest and owner art review. Existing first-three-island prototype values are initial reference only. Expanded activation costs, unlock DAG, 80 building specs and 90 recipe specs remain to be authored and economy-tested. Passenger system, survey and cosmetics require detailed mechanical review.
+- Reward names in event/quest records describe intended content; not final cosmetic database IDs. 12 key collectibles have IDs; remaining 68 collectible entries, 200 decorations and 60 skins require explicit catalog with IDs, acquisition, visual descriptions and duplicate behavior. Full 20-role assignment matrix and 150 QA cases pending. Dialogue samples and chapter scenes are authored; additional per-quest dialogue and localization review pending.
+- Asset briefs describe appearance and use, not production-ready sprite specifications. Art Direction must settle canvas, pivots, palette, layer structure, scale, animation requirements and licensing before generation. Use one proof-of-style set for Cloudhaven, Pip, Wren, Scout Balloon and Timber before mass production.
+- Do not treat expanded scope counts as implemented or store-ready. Engineering should implement and validate vertical slice before expanded systems. No additional code, art or release claims.
