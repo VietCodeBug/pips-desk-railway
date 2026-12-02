@@ -1,0 +1,850 @@
+{
+  "pack": "Building Animation V1",
+  "status": "candidate / Godot integration pending",
+  "scale": 2,
+  "alpha": "8-bit straight RGBA",
+  "palette": {
+    "dark": "#3F4546",
+    "wood": "#B66A36",
+    "wood2": "#E3A052",
+    "cream": "#FFF0CC",
+    "teal": "#168E86",
+    "teald": "#12655F",
+    "mint": "#83D8BE",
+    "gold": "#FFCA4F",
+    "orange": "#F28A35",
+    "rust": "#C74E37",
+    "blue": "#4BA8D4",
+    "blued": "#286C9B",
+    "steel": "#A8C6CD",
+    "steel2": "#648A9B",
+    "shadow": "#4E3D38"
+  },
+  "provenance": "Original procedural vector artwork; brighter palette variant pending owner review. No external source assets.",
+  "clips": [
+    {
+      "id": "AN_B_SAW",
+      "name": "Circular Saw",
+      "file": "circular_saw.png",
+      "preview": "previews/circular_saw.gif",
+      "source": "source/circular_saw.svg",
+      "canvas_px": [
+        320,
+        240
+      ],
+      "frame_px": [
+        80,
+        80
+      ],
+      "logical_frame_px": [
+        40,
+        40
+      ],
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "duration_ms": 1400,
+      "fps": 8.571428571428571,
+      "loop": true,
+      "pivot_px": [
+        40,
+        40
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "x": 0,
+          "y": 0,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 116.66666666666667,
+          "alpha_bounds_px": [
+            5,
+            9,
+            66,
+            63
+          ]
+        },
+        {
+          "index": 1,
+          "x": 80,
+          "y": 0,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 116.66666666666667,
+          "alpha_bounds_px": [
+            5,
+            8,
+            66,
+            64
+          ]
+        },
+        {
+          "index": 2,
+          "x": 160,
+          "y": 0,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 116.66666666666667,
+          "alpha_bounds_px": [
+            5,
+            8,
+            66,
+            64
+          ]
+        },
+        {
+          "index": 3,
+          "x": 240,
+          "y": 0,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 116.66666666666667,
+          "alpha_bounds_px": [
+            5,
+            8,
+            66,
+            64
+          ]
+        },
+        {
+          "index": 4,
+          "x": 0,
+          "y": 80,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 116.66666666666667,
+          "alpha_bounds_px": [
+            5,
+            8,
+            66,
+            64
+          ]
+        },
+        {
+          "index": 5,
+          "x": 80,
+          "y": 80,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 116.66666666666667,
+          "alpha_bounds_px": [
+            5,
+            8,
+            66,
+            64
+          ]
+        },
+        {
+          "index": 6,
+          "x": 160,
+          "y": 80,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 116.66666666666667,
+          "alpha_bounds_px": [
+            5,
+            8,
+            66,
+            64
+          ]
+        },
+        {
+          "index": 7,
+          "x": 240,
+          "y": 80,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 116.66666666666667,
+          "alpha_bounds_px": [
+            5,
+            8,
+            66,
+            64
+          ]
+        },
+        {
+          "index": 8,
+          "x": 0,
+          "y": 160,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 116.66666666666667,
+          "alpha_bounds_px": [
+            5,
+            8,
+            66,
+            64
+          ]
+        },
+        {
+          "index": 9,
+          "x": 80,
+          "y": 160,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 116.66666666666667,
+          "alpha_bounds_px": [
+            5,
+            8,
+            66,
+            64
+          ]
+        },
+        {
+          "index": 10,
+          "x": 160,
+          "y": 160,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 116.66666666666667,
+          "alpha_bounds_px": [
+            5,
+            8,
+            66,
+            64
+          ]
+        },
+        {
+          "index": 11,
+          "x": 240,
+          "y": 160,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 116.66666666666667,
+          "alpha_bounds_px": [
+            5,
+            8,
+            66,
+            64
+          ]
+        }
+      ],
+      "building_refs": "B04, B05, B43",
+      "notes": "Mount and wood are fixed; blade rotates and chips flicker. Place over workbench.",
+      "reduced_motion": "Use static frame or hide active overlay; gameplay unchanged."
+    },
+    {
+      "id": "AN_B_MILL",
+      "name": "Windmill Rotor",
+      "file": "windmill_rotor.png",
+      "preview": "previews/windmill_rotor.gif",
+      "source": "source/windmill_rotor.svg",
+      "canvas_px": [
+        320,
+        240
+      ],
+      "frame_px": [
+        80,
+        80
+      ],
+      "logical_frame_px": [
+        40,
+        40
+      ],
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "duration_ms": 3000,
+      "fps": 4,
+      "loop": true,
+      "pivot_px": [
+        40,
+        40
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "x": 0,
+          "y": 0,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 250,
+          "alpha_bounds_px": [
+            6,
+            6,
+            70,
+            70
+          ]
+        },
+        {
+          "index": 1,
+          "x": 80,
+          "y": 0,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 250,
+          "alpha_bounds_px": [
+            6,
+            6,
+            69,
+            70
+          ]
+        },
+        {
+          "index": 2,
+          "x": 160,
+          "y": 0,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 250,
+          "alpha_bounds_px": [
+            7,
+            7,
+            67,
+            68
+          ]
+        },
+        {
+          "index": 3,
+          "x": 240,
+          "y": 0,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 250,
+          "alpha_bounds_px": [
+            9,
+            9,
+            63,
+            64
+          ]
+        },
+        {
+          "index": 4,
+          "x": 0,
+          "y": 80,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 250,
+          "alpha_bounds_px": [
+            11,
+            11,
+            59,
+            60
+          ]
+        },
+        {
+          "index": 5,
+          "x": 80,
+          "y": 80,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 250,
+          "alpha_bounds_px": [
+            11,
+            11,
+            60,
+            60
+          ]
+        },
+        {
+          "index": 6,
+          "x": 160,
+          "y": 80,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 250,
+          "alpha_bounds_px": [
+            9,
+            9,
+            64,
+            64
+          ]
+        },
+        {
+          "index": 7,
+          "x": 240,
+          "y": 80,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 250,
+          "alpha_bounds_px": [
+            7,
+            7,
+            67,
+            68
+          ]
+        },
+        {
+          "index": 8,
+          "x": 0,
+          "y": 160,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 250,
+          "alpha_bounds_px": [
+            6,
+            6,
+            69,
+            70
+          ]
+        },
+        {
+          "index": 9,
+          "x": 80,
+          "y": 160,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 250,
+          "alpha_bounds_px": [
+            6,
+            6,
+            69,
+            70
+          ]
+        },
+        {
+          "index": 10,
+          "x": 160,
+          "y": 160,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 250,
+          "alpha_bounds_px": [
+            6,
+            6,
+            69,
+            70
+          ]
+        },
+        {
+          "index": 11,
+          "x": 240,
+          "y": 160,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 250,
+          "alpha_bounds_px": [
+            6,
+            6,
+            70,
+            70
+          ]
+        }
+      ],
+      "building_refs": "B35, W04",
+      "notes": "Rotor only; align center with building hub. Quarter rotation per loop (four identical sails).",
+      "reduced_motion": "Use static frame or hide active overlay; gameplay unchanged."
+    },
+    {
+      "id": "AN_B_WATER",
+      "name": "Waterwheel",
+      "file": "waterwheel.png",
+      "preview": "previews/waterwheel.gif",
+      "source": "source/waterwheel.svg",
+      "canvas_px": [
+        320,
+        240
+      ],
+      "frame_px": [
+        80,
+        80
+      ],
+      "logical_frame_px": [
+        40,
+        40
+      ],
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "duration_ms": 2000,
+      "fps": 6,
+      "loop": true,
+      "pivot_px": [
+        40,
+        40
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.5
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "x": 0,
+          "y": 0,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 166.66666666666666,
+          "alpha_bounds_px": [
+            4,
+            10,
+            72,
+            66
+          ]
+        },
+        {
+          "index": 1,
+          "x": 80,
+          "y": 0,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 166.66666666666666,
+          "alpha_bounds_px": [
+            4,
+            10,
+            72,
+            66
+          ]
+        },
+        {
+          "index": 2,
+          "x": 160,
+          "y": 0,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 166.66666666666666,
+          "alpha_bounds_px": [
+            4,
+            9,
+            72,
+            67
+          ]
+        },
+        {
+          "index": 3,
+          "x": 240,
+          "y": 0,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 166.66666666666666,
+          "alpha_bounds_px": [
+            4,
+            9,
+            72,
+            67
+          ]
+        },
+        {
+          "index": 4,
+          "x": 0,
+          "y": 80,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 166.66666666666666,
+          "alpha_bounds_px": [
+            4,
+            10,
+            72,
+            66
+          ]
+        },
+        {
+          "index": 5,
+          "x": 80,
+          "y": 80,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 166.66666666666666,
+          "alpha_bounds_px": [
+            4,
+            10,
+            72,
+            66
+          ]
+        },
+        {
+          "index": 6,
+          "x": 160,
+          "y": 80,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 166.66666666666666,
+          "alpha_bounds_px": [
+            4,
+            10,
+            72,
+            66
+          ]
+        },
+        {
+          "index": 7,
+          "x": 240,
+          "y": 80,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 166.66666666666666,
+          "alpha_bounds_px": [
+            4,
+            10,
+            72,
+            66
+          ]
+        },
+        {
+          "index": 8,
+          "x": 0,
+          "y": 160,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 166.66666666666666,
+          "alpha_bounds_px": [
+            4,
+            10,
+            72,
+            66
+          ]
+        },
+        {
+          "index": 9,
+          "x": 80,
+          "y": 160,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 166.66666666666666,
+          "alpha_bounds_px": [
+            4,
+            9,
+            72,
+            67
+          ]
+        },
+        {
+          "index": 10,
+          "x": 160,
+          "y": 160,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 166.66666666666666,
+          "alpha_bounds_px": [
+            4,
+            9,
+            72,
+            67
+          ]
+        },
+        {
+          "index": 11,
+          "x": 240,
+          "y": 160,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 166.66666666666666,
+          "alpha_bounds_px": [
+            4,
+            10,
+            72,
+            66
+          ]
+        }
+      ],
+      "building_refs": "B15, B40",
+      "notes": "Fixed water below wheel; hub is the mount point. Repeat rotation by one spoke interval.",
+      "reduced_motion": "Use static frame or hide active overlay; gameplay unchanged."
+    },
+    {
+      "id": "AN_B_FORGE",
+      "name": "Forge Flame",
+      "file": "forge_flame.png",
+      "preview": "previews/forge_flame.gif",
+      "source": "source/forge_flame.svg",
+      "canvas_px": [
+        320,
+        240
+      ],
+      "frame_px": [
+        80,
+        80
+      ],
+      "logical_frame_px": [
+        40,
+        40
+      ],
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "duration_ms": 1800,
+      "fps": 6.666666666666667,
+      "loop": true,
+      "pivot_px": [
+        40,
+        66
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.825
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "x": 0,
+          "y": 0,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 150,
+          "alpha_bounds_px": [
+            10,
+            9,
+            60,
+            61
+          ]
+        },
+        {
+          "index": 1,
+          "x": 80,
+          "y": 0,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 150,
+          "alpha_bounds_px": [
+            10,
+            9,
+            60,
+            61
+          ]
+        },
+        {
+          "index": 2,
+          "x": 160,
+          "y": 0,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 150,
+          "alpha_bounds_px": [
+            10,
+            9,
+            60,
+            61
+          ]
+        },
+        {
+          "index": 3,
+          "x": 240,
+          "y": 0,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 150,
+          "alpha_bounds_px": [
+            10,
+            9,
+            60,
+            61
+          ]
+        },
+        {
+          "index": 4,
+          "x": 0,
+          "y": 80,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 150,
+          "alpha_bounds_px": [
+            10,
+            9,
+            60,
+            61
+          ]
+        },
+        {
+          "index": 5,
+          "x": 80,
+          "y": 80,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 150,
+          "alpha_bounds_px": [
+            10,
+            9,
+            60,
+            61
+          ]
+        },
+        {
+          "index": 6,
+          "x": 160,
+          "y": 80,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 150,
+          "alpha_bounds_px": [
+            10,
+            9,
+            60,
+            61
+          ]
+        },
+        {
+          "index": 7,
+          "x": 240,
+          "y": 80,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 150,
+          "alpha_bounds_px": [
+            10,
+            9,
+            60,
+            61
+          ]
+        },
+        {
+          "index": 8,
+          "x": 0,
+          "y": 160,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 150,
+          "alpha_bounds_px": [
+            10,
+            9,
+            60,
+            61
+          ]
+        },
+        {
+          "index": 9,
+          "x": 80,
+          "y": 160,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 150,
+          "alpha_bounds_px": [
+            10,
+            9,
+            60,
+            61
+          ]
+        },
+        {
+          "index": 10,
+          "x": 160,
+          "y": 160,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 150,
+          "alpha_bounds_px": [
+            10,
+            9,
+            60,
+            61
+          ]
+        },
+        {
+          "index": 11,
+          "x": 240,
+          "y": 160,
+          "w": 80,
+          "h": 80,
+          "duration_ms": 150,
+          "alpha_bounds_px": [
+            10,
+            9,
+            60,
+            61
+          ]
+        }
+      ],
+      "building_refs": "B10, B13, B14, B37, B39, B54",
+      "notes": "Fixed furnace opening; moving flame inside. Align lower edge to furnace base.",
+      "reduced_motion": "Use static frame or hide active overlay; gameplay unchanged."
+    }
+  ]
+}
