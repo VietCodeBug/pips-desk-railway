@@ -15,7 +15,8 @@
 | [04_ITEM_CATALOG.md](04_ITEM_CATALOG.md) | 48 physical goods, Coins, 12 permanent key collectibles, source/use/visual brief | Authored |
 | [05_PRODUCTION_RECIPES.md](05_PRODUCTION_RECIPES.md) | 90 recipes, 48 goods, inputs/outputs/time/rates | Authored |
 | [05A_ECONOMY_MATRIX.md](05A_ECONOMY_MATRIX.md) | 20 island activation costs, 16 ship recipes, 24 contracts, population/slot expansion | Authored; static checks |
-| [06_CHARACTER_BIBLE.md](06_CHARACTER_BIBLE.md) | 40 named NPCs, species, professions, costume/prop, personality, sample dialogue | Authored |
+| [19_NPC_MAP_ACTIONS.md](19_NPC_MAP_ACTIONS.md) | Human map actions, sprite requirements and optional fishing eligibility | Proposed detailed rules |
+| [06_CHARACTER_BIBLE.md](06_CHARACTER_BIBLE.md) | 40 named human NPCs, professions, costume/prop, personality, sample dialogue | Authored |
 | [07_EVENT_CATALOG.md](07_EVENT_CATALOG.md) | 100 event templates with English card text, conditions, choices, outcomes, art cues | Authored |
 | [07A_QUEST_CATALOG.md](07A_QUEST_CATALOG.md) | 150 quest records, exact objective/reward/gate, scene/asset cues | Authored |
 | [10_CREATURE_AND_AIRSHIP_CATALOG.md](10_CREATURE_AND_AIRSHIP_CATALOG.md) | 40 wildlife types and 16 ship classes, appearance, animation and gameplay identity | Authored |

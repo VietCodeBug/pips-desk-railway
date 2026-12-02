@@ -9,11 +9,11 @@ No engine code or generated frames in this document. Use native sprite frames an
 | AN_NPC_WALK | Walk | 0.8s loop | alternate pixel leg poses 4–6 poses; arm counter-swing, head stable; ground baseline fixed | actual movement; visual rate adapts to speed |
 | AN_NPC_WORK | Work | 1.2s loop | short repeated job gesture, use tool socket; no exaggerated bounce | production active only |
 | AN_NPC_CARRY | Carry walk | 0.8s loop | hold cargo icon at carry socket; lower arm swing; no floating object | visual delivery handling, no extra resource changes |
-| AN_NPC_GREET | Greet | 0.7s once | raise hand/wing and return to rest | optional nearby greeting cooldown |
-| AN_NPC_CELEBRATE | Celebrate | 1.0s once | ears/arms lift, 1px hop, tiny pixel confetti | chapter restoration, not repeat rewards |
+| AN_NPC_GREET | Greet | 0.7s once | raise hand and return to rest | optional nearby greeting cooldown |
+| AN_NPC_CELEBRATE | Celebrate | 1.0s once | arms lift, 1px hop, tiny pixel confetti | chapter restoration, not repeat rewards |
 | AN_NPC_SIT | Seated | 2.0s loop | seat socket, no leg clipping, subtle head movement | passenger job / pilot cabin visual |
 | AN_NPC_POINT | Point | 0.8s once | point toward nearby landmark or map | tutorial scene only |
-Shared rig families: mammal biped (incl. long ears/tail), short-bodied/quadruped, bird, winged insect, aquatic/serpentine. Winged residents can use short flutter in place of walking but must preserve gameplay ground positions. Use species-specific profile, no recolor-only generic head. Separate left source if costume/prop asymmetry matters. No mandatory combat/jump/attack/death animations. Props only when relevant; workers never appear to collect goods while station blocked.
+Shared human pixel pose family; N/S/E/W movement, individual faces/hair/costumes. No animal rigs for residents. Specialty map actions and fishing eligibility: 19_NPC_MAP_ACTIONS.md.
 
 ## 2. Shared job gesture and prop sets (20 roles)
 Roles are cosmetic assignment categories, not restrictions on which NPC can work. Existing one resident/one assignment and Home pilot rules remain. Mapping below is proposed 20-role visual vocabulary; building IDs from V0.3. Research/info/community buildings with zero workers remain zero-worker even if NPC story actor shown. 
@@ -109,4 +109,4 @@ Weather never blocks inputs, icons or other desktop apps. Limit simultaneous par
 ## 7. Sound brief (not created)
 AUD_AMBIENT_01: 60–120s seamless soft wind/soft ambience, no vocals, subtle and non-fatiguing. Six UI/gameplay SFX AUD_TAP, AUD_DOCK, AUD_DELIVERY, AUD_UNFOLD, AUD_PAGE, AUD_MILESTONE, each 0.15–1.5s; milestone may be 2s. No overlapping repeated chimes for every cargo tick: user-selectable sound level, throttle routine delivery sound (default off or quiet), major milestones optional. Separate music/ambient and SFX volume, mute persistent. Audio licensing/provenance required. No audio cue essential for quest success.
 ## 8. Acceptance
-Test seamless loop, pivot, prop socket, readable silhouette, actual gameplay state mapping, mirror correctness, stop/edit mid-flight, blocked producer, saved movement, reduced motion and mute. No frame count inflation to reach asset targets. Frame sequences only for reviewed exceptions. Full animation list is a shared clip vocabulary, not proof of authored animation files.
+Test seamless loop, pivot, prop socket, readable silhouette, actual gameplay state mapping, mirror correctness, stop/edit mid-flight, blocked producer, saved movement, reduced motion and mute. No frame count inflation to reach asset targets. Native frame sequences are the production baseline. Full animation list is a shared clip vocabulary, not proof of authored animation files.
