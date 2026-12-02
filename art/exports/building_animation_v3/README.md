@@ -18,5 +18,9 @@ Reuses the approved V2 / Mechanical V1 original raster art. No redesign. Six ani
 - [AN_B_WATER](https://nebulacafe.studio/api/image/cmx5tnnqg003wkx070lpvevmj?i=0) — separate-part concept, not imported.
 - [AN_B_DOCK](https://nebulacafe.studio/api/image/cmx5tnuby0047kx07sfdaymqx?i=0) — separate-part concept, not imported.
 
+## V3.1 waterwheel timing adjustment
+
+AN_B_WATER: 24 unchanged frames, 3.2-second loop, 7.5 fps (62.5% of previous 12 fps). Preview timing updated to match. Visual timing only; production duration remains unchanged. This does not fix geometric interpolation errors or prove correct rotation.
+
 ## Import / QA
 See [manifest.json](manifest.json). Frame size 160×160, 4 columns, display 40×40 logical px as appropriate. Use metadata FPS and loop flag, crane is one-shot and reverse playback is provided. Do not tie simulation to animation. Interpolation may introduce transient tooth or edge distortion; no exact gear physics, no guarantee of seamless rotation or runtime verification. Review against V2 in actual Godot scene before replacing. Source packs retained. No gameplay code changed.

@@ -1112,8 +1112,8 @@
       "columns": 4,
       "rows": 6,
       "frame_count": 24,
-      "duration_ms": 2000,
-      "fps": 12,
+      "duration_ms": 3200,
+      "fps": 7.5,
       "loop": true,
       "pivot_normalized": [
         0.5,
@@ -1466,7 +1466,8 @@
         23
       ],
       "reverse_playback": null,
-      "sha256": "3f4ad2304d45158cf121310bf42dbe1289733249398273c69ae3610f0202cc7c"
+      "sha256": "3f4ad2304d45158cf121310bf42dbe1289733249398273c69ae3610f0202cc7c",
+      "timing_revision": "V3.1: owner feedback; 62.5% of prior playback speed. Identical frame pixels/order; no gameplay timing change."
     },
     {
       "id": "AN_B_FORGE",
