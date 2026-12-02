@@ -1,4 +1,7 @@
 # PAPER SKY ISLANDS — Narrative & Campaign Bible
+
+> **V0.8 owner direction (2026-12-02):** Original pixel art, one continuous active region, click-to-move avatar, events and minimap fast travel supersede conflicting old camera, island display, art and interaction rules. See [Region Exploration Redesign](18_REGION_EXPLORATION_REDESIGN.md). Preserve existing IDs, narrative and economy unless explicitly revised. Paper-cut exports are retired; prior state retained in archive/paper-cut-v2-20261202.
+
 Version 0.2 | 2026-12-02 | Approved expanded scope; authored content draft for review
 All player-facing text is English (US). All asset briefs are English. Original world, characters and terminology; do not copy third-party game assets. No code or generated artwork in this pack.
 

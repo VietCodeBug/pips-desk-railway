@@ -1,4 +1,7 @@
 # PAPER SKY ISLANDS — GAMEPLAY DESIGN DOCUMENT
+
+> **V0.8 owner direction (2026-12-02):** Original pixel art, one continuous active region, click-to-move avatar, events and minimap fast travel supersede conflicting old camera, island display, art and interaction rules. See [Region Exploration Redesign](18_REGION_EXPLORATION_REDESIGN.md). Preserve existing IDs, narrative and economy unless explicitly revised. Paper-cut exports are retired; prior state retained in archive/paper-cut-v2-20261202.
+
 **Version:** 0.1.0 | **Date:** 2026-12-02 | **Status:** Gameplay direction APPROVED; detailed rules and balance PROPOSED for review
 **Owner:** IANLAB / Game Design & Art Direction
 **Target:** Windows desktop / Microsoft Store | English UI | Single player | proposed price $0.99
@@ -267,7 +270,7 @@ First-release target: 6 ship classes, 12 skins, 24 decorations, 8 creatures, 8 p
 Endgame after C7: freely rebuild routes, finish collections, decorate, repeat contracts and festival, optimize throughput; optional challenges (deliver 100 Timber without stock-out, complete 5 routes in 5min) reward cosmetics only. No endless exponential costs. All current chapter progression completable in 6–12h of accumulated simulation time as initial target (first 30–60 minutes active tutorial, remainder passive/active mixture); calendar duration variable, not artificially spread over 30 days.
 
 ## 14. Asset requirements derived from gameplay (not production work)
-Art direction: layered cardstock with cut edges, 2–4 discrete shadow layers, consistent side-on orthographic composition, restrained palette, readable silhouettes at small scale. No photorealistic assets or mixing styles. Art specification and final asset catalog will be separate; do not batch generate before approval. IDs here link systems to assets.
+Art direction: original native pixel art, shallow elevated 3/4 view, continuous tile-based active region. See V0.8 Art Bible and Region Exploration Redesign.
 | Group | Required for vertical slice | Commercial target / notes |
 |---|---|---|
 | Islands | Home, Whisperwood, Amberfields, each inactive + active + restored states | 8 biomes, reusable paper base, layered landmark |

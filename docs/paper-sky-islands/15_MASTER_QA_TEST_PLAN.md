@@ -1,4 +1,7 @@
 # Master QA Test Plan — 150 design acceptance cases
+
+> **V0.8 owner direction (2026-12-02):** Original pixel art, one continuous active region, click-to-move avatar, events and minimap fast travel supersede conflicting old camera, island display, art and interaction rules. See [Region Exploration Redesign](18_REGION_EXPLORATION_REDESIGN.md). Preserve existing IDs, narrative and economy unless explicitly revised. Paper-cut exports are retired; prior state retained in archive/paper-cut-v2-20261202.
+
 Version 0.7 | English | NOT EXECUTED against game
 This is the master design acceptance matrix, not automated tests, implementation or test evidence. Replaces the initial scattered A01–A30/COS01–COS20 lists as the master counting registry; those remain historical design examples, not extra cases. Includes 15 suites of 10 cases. P0 = blocking core correctness (all failures must be fixed before the applicable milestone); P1 = important quality/content (triage with owner, release-blocking if materially harmful). Gate = first milestone by which case must pass, rerun applicable regressions afterward. Priority applies by suite, can be escalated by QA. M1 three-island slice, M2 expanded economy, M3 full world, M4 commercial polish. Some M1 tests refer to expanded rules or features beyond initial slice (e.g. C02 W03 tutorial, higher upgrades, late storage): run the available subset at M1, defer gated steps to first implemented milestone without marking untested PASS. Explicit late chapter steps run at M2/M3 as appropriate; final matrix requires all 150 accounted for before commercial release. 
 ## Execution contract
@@ -205,7 +208,7 @@ For P0 data integrity failures, stop and preserve save/evidence; never mask by r
 | ID | Priority | Gate | Case | Given / When | Expected result |
 |---|---|---|---|---|---|
 | QA141 | P1 | M4 | P0 style proof | Review actual P0 composition on light/dark desktops in 3 band heights | Common palette and side view, readable Pip/dock/cargo, transparency and actual evidence recorded. |
-| QA142 | P1 | M4 | Sprite alpha/pivot | Load approved 2x NPC and building PNGs, inspect bounds | Correct canvas/pivot, no halo, stable foot baseline; layer source retained. |
+| QA142 | P1 | M4 | Sprite alpha/pivot | Load approved native pixel NPC and building PNGs, inspect bounds | Correct canvas/pivot, no halo, stable foot baseline; layer source retained. |
 | QA143 | P1 | M4 | Island seams | Expand W01 by two slots in integrated scene | Land modules tile without seam, existing anchors unchanged. |
 | QA144 | P1 | M4 | Skin masks | Apply compatible approved skin to ship at dock | Only permitted surfaces change; geometry, sockets and cargo unchanged. |
 | QA145 | P1 | M4 | Animation state | Block Workshop mid-operation; resume once inputs available | No fake production animation while blocked; shared job prop correctly attached. |
@@ -220,3 +223,6 @@ For P0 data integrity failures, stop and preserve save/evidence; never mask by r
 - M3: all 12 chapters actual deterministic run and human playtest; optional content, permanent grants and endgame tested.
 - M4: all 150 cases accounted for, zero unresolved P0, P1 accepted only with written owner sign-off, no unresolved licensing/privacy/save-loss problems, P0 art proof approved and runtime evidence. Store packaging/release policies separately verified. 
 Actual test counts: 150 specified, 0 executed against game, 0 claimed passed. Static content checks and simplified ledger in 05B are separate evidence.
+
+## V0.8 supplemental acceptance (NOT_RUN, outside original 150)
+- EX01 click reachable ground, valid path and camera follow; EX02 blocked terrain rejects or resolves reachable adjacent tile; EX03 event arrival and interaction, no duplicate reward; EX04 first journey unlock and destination anchor; EX05 production continues while avatar idle or in another region; EX06 desktop 144/192/320, DPI and focus; EX07 save/load mid-walk and interaction; EX08 minimap selects unlocked region and fast travel places avatar at discovered arrival anchor without moving inventory, workers or freight; EX09 locked region cannot fast travel; EX10 retarget/cancel, modal and save-state recovery; EX11 minimap/settings collapse, keyboard access, no focus theft. All pending actual implementation and QA.

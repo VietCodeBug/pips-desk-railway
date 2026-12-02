@@ -1,4 +1,7 @@
 # Master Asset Manifest — Design Registry
+
+> **V0.8 owner direction (2026-12-02):** Original pixel art, one continuous active region, click-to-move avatar, events and minimap fast travel supersede conflicting old camera, island display, art and interaction rules. See [Region Exploration Redesign](18_REGION_EXPLORATION_REDESIGN.md). Preserve existing IDs, narrative and economy unless explicitly revised. Paper-cut exports are retired; prior state retained in archive/paper-cut-v2-20261202.
+
 Version 0.5 | English | All entries SPECIFIED, not generated, approved, exported or integrated
 This registry is a derived design inventory of 684 existing gameplay/catalog entities. Each row is a logical asset family or reference, not a count of PNGs, individual layers or completed files. Exact English visual brief is in linked source catalog, technical canvas/pivot in 09A_ASSET_TECHNICAL_SPEC.md, animations in 11_ANIMATION_SPEC.md. Do not create art solely from the display name; read all three. No filename/hash/license invented. Use this registry to distribute work after P0 approval. P0 proof includes 11 logical families below plus shared kit; P1 is initial 3-island art tranche (additional assets may be required after exact vertical-slice scope review). P2 regional world kits; P3 core expanded content; P4 cosmetic/event/gallery variants. Priority is production order, not game unlock.
 ## Counts and reuse rules

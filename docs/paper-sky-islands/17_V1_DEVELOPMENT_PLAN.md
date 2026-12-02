@@ -1,9 +1,12 @@
 # Paper Sky Islands — V1 Development Plan
+
+> **V0.8 owner direction (2026-12-02):** Original pixel art, one continuous active region, click-to-move avatar, events and minimap fast travel supersede conflicting old camera, island display, art and interaction rules. See [Region Exploration Redesign](18_REGION_EXPLORATION_REDESIGN.md). Preserve existing IDs, narrative and economy unless explicitly revised. Paper-cut exports are retired; prior state retained in archive/paper-cut-v2-20261202.
+
 Date: 2026-12-02 | Design baseline: V0.7 | Delivery plan V1.0 | Proposed for engineering review
 Owner: IANLAB. Target: paid Windows desktop game, Microsoft Store, English (US), single-player offline-capable, proposed $0.99. This is a development assignment and release target, not a claim that the existing repository is implemented or store-ready. The design branch stays documentation-only. Do not merge or rewrite main without owner approval.
 
 ## 1. Product to build
-A cozy 2D layered-paper floating-island logistics game sitting above the Windows taskbar. Player is Skykeeper. Starting at Cloudhaven with two residents, one Scout Balloon, 30 Timber, 20 Provisions and 40 Coins, the player builds producers, assigns residents and pilots, sets real cargo routes, restores landmarks, opens new islands and eventually restores the Sky Loom. The world runs while the player works. Physical goods are local, Coins global; no click-to-harvest, hunger, combat, forced attendance, microtransactions or always-online account. Finale preserves the world for sandbox.
+A cozy 2D pixel-art exploration and logistics game above the Windows taskbar, one active continuous region, click-to-move player, events and minimap fast travel. Player is Skykeeper. Starting at Cloudhaven with two residents, one Scout Balloon, 30 Timber, 20 Provisions and 40 Coins, the player builds producers, assigns residents and pilots, sets real cargo routes, restores landmarks, opens new islands and eventually restores the Sky Loom. The world runs while the player works. Physical goods are local, Coins global; no click-to-harvest, hunger, combat, forced attendance, microtransactions or always-online account. Finale preserves the world for sandbox.
 V1 commercial content target: 5 regions, 20 islands, 12 chapters, 80 building types, 48 physical resources, 90 recipes, 16 vehicle classes, 40 named residents, 40 wildlife, 100 events, 150 quests, 24 renewable contracts, 200 decorations, 60 skins, 80 KEY+COL entries, 75 in-game achievements, 300 quest dialogue lines, 80 ambient lines, 197 UI strings. These are targets, not implemented counts. First playable milestone is a strict three-island slice, not the entire V1 release. Do not cut the approved commercial target silently. Any reduction requires owner sign-off and revised plan.
 
 ## 2. Source of truth / conflict rules
@@ -34,7 +37,7 @@ Each work package requires its dependencies; independent art/QA/content tasks ca
 | M0-01 | ATLAS | — | Audit current main: engine/version, repo structure, executable, existing systems/assets, tests, license, build commands. Inventory reuse vs rewrite, identify blockers. No engine change without ADR. |
 | M0-02 | ORION | M0-01 | Decide simulation clock/order, commands, reservations, save schema/migration, content schema and desktop adapter; document ADR and fixture strategy. |
 | M0-03 | NOVA/MUSE | M0-01 | Trace canonical content and precedence; identify conflicts/unsupported conditions, produce scope matrix and UI flow, lock initial slice. |
-| M0-04 | PIXEL | M0-03 | Create and review P0 Cloudhaven composition: W01, B01/B02/B03/B20, Pip/Wren, V01, R01/R02, DEC001, shared clouds/HUD. Review 140/220/320 logical px, light/dark desktop, rights and layered exports. Owner approves before bulk production. |
+| M0-04 | PIXEL | M0-03 | Create and review P0 Cloudhaven composition: W01, B01/B02/B03/B20, Pip/Wren, V01, R01/R02, DEC001, shared clouds/HUD. Review 144/192/320 logical px, light/dark desktop, rights and layered exports. Owner approves before bulk production. |
 | M0-05 | PHOENIX/SENTINEL | M0-01 | Record baseline build/test commands, CI/test fixture approach, reference hardware and proposed performance budgets. Actual current platform requirements researched at release stage. |
 | M1-01 | CIPHER/ORION | M0-02/03 | Import slice content and validate IDs, references, gates, quantity types; fail visibly on bad data. Automated fixtures. |
 | M1-02 | CIPHER | M1-01 | Deterministic simulation clock and command/event ordering, pause and step; same outcome at 30/60/144 FPS in fixture. |
@@ -45,7 +48,7 @@ Each work package requires its dependencies; independent art/QA/content tasks ca
 | M1-07 | CIPHER/MUSE | M1-05/06 | Fresh start, tutorial TUT001–012 and MSQ001–004 as applicable; W02 route delivers at least 8 Timber cumulatively, Docklight restore grants once, C02 opens, W03 active and Provisions route works. |
 | M1-08 | CIPHER | M1-02/03/05/06 | Save/reload and offline replay same simulation, mid-cycle/mid-flight/queue, 8h cap, backup and clock rollback; QA121–130. |
 | M1-09 | CIPHER/NOVA | M1-04/06 | Desktop band, accessible tray/shortcut recovery, compact/standard/expanded height, basic drawer (Build/Routes/Fleet/Map/Journal), English stock/block reasons and quiet mode. |
-| M1-10 | PIXEL/CIPHER | M0-04/M1-09 | Integrate approved P0 and W02/W03 kit; visible cargo, production, ship and paper restoration. Temporary assets clearly marked; no placeholders represented as final. |
+| M1-10 | PIXEL/CIPHER | M0-04/M1-09 | Integrate approved P0 and W02/W03 kit; visible cargo, production, ship and pixel restoration. Temporary assets clearly marked; no placeholders represented as final. |
 | M1-11 | SENTINEL/ATLAS | M1-07/08/09/10 | Test fresh install/local run, first route, offline, data integrity, focus recovery, capture real gameplay and save. Owner reviews playable build before expansion. |
 | M2-01 | CIPHER/MUSE | M1-11 | Implement W04–W08 and C02–C04 main gates, baseline resource chains, upgrades, expanded hull classes and unlock preview. No old Home Wind Beacon gate. |
 | M2-02 | CIPHER | M2-01 | Full building/storage/slot/relocation and ship crafting rules for available content; contract cooldown, reserve controls and recovery. |
@@ -81,3 +84,6 @@ No calendar dates or fixed headcount: ask engineering for estimates after M0 aud
 
 ## 9. First assignment to development lead
 Read index + handoff + this plan. Start M0-01/02/03/05 and prepare the P0 brief for PIXEL. Return repo audit, proposed branch, engine/build decision, exact M1 implementation work list, reuse vs replace decisions, dependency/risk list and test method. Then implement M1 in approved separate branch; stop scope expansion until actual M1 build passes applicable acceptance criteria. Full V1 remains the approved target, not a tiny three-island commercial release.
+
+## V0.8 change order
+M0-04 approves single-region pixel composition with minimap. M1 adds navigation grid, click-to-move avatar, camera follow, event interaction, first region journey, fast travel between discovered anchors, minimap and settings. First reviewable W01 build has one exploration event; then unlock W02 and prove fast travel and independent freight. EX01–EX11 required in addition to applicable original tests. Existing M1 W01–W03 and expanded targets remain; no bulk art until actual slice approved.
