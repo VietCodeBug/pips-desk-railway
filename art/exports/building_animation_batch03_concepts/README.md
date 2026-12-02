@@ -13,3 +13,17 @@ Canonical animation families from [Animation Spec](../../../docs/paper-sky-islan
 
 ## Required export after source retrieval
 Use the approved concepts without replacing with generic vector art. Preserve stationary base, separate moving pieces, create stable animation around documented anchors, export transparent uniform frames (160 × 160 candidate; use scale/pivot verified against actual art), GIF preview, JSON frame metadata. Inspect at 40 logical pixels, validate alpha/bounds/loop and actual Godot integration before approval. AN_B_DESK is a page-turn variant; telescope/press variants remain separate. No gameplay code or existing packs changed.
+
+
+## Follow-up source concept candidates
+
+Game Asset Studio returned four further matching source concepts (not runtime textures). Provider preview successfully reopened for AN_B_CROP. Download from the processing environment failed DNS resolution. Preserve earlier alternatives and choose a source after visual review. No new PNG or GIF binaries from these concepts have been committed.
+
+| ID | Preview | Source download | Visual cycle | Intended motion |
+|---|---|---|---|---|
+| AN_B_CROP | [View](https://nebulacafe.studio/api/image/cmx5uluf2004xjm08604n0lqi?i=0) | [PNG](https://nebulacafe.studio/api/image/cmx5uluf2004xjm08604n0lqi?i=0&download=1) | 2.4s | Leaf sway, fixed planter |
+| AN_B_LOOM | [View](https://nebulacafe.studio/api/image/cmx5um2jd004zjm08g8mpjy8e?i=0) | [PNG](https://nebulacafe.studio/api/image/cmx5um2jd004zjm08g8mpjy8e?i=0&download=1) | 1.3s | Shuttle back and forth, fixed loom |
+| AN_B_QUARRY | [View](https://nebulacafe.studio/api/image/cmx5um8gr0053jm08y5kwzjhc?i=0) | [PNG](https://nebulacafe.studio/api/image/cmx5um8gr0053jm08y5kwzjhc?i=0&download=1) | 1.8s | Ore trolley rolls on track |
+| AN_B_DESK | [View](https://nebulacafe.studio/api/image/cmx5umfvu0057jm08q926cstg?i=0) | [PNG](https://nebulacafe.studio/api/image/cmx5umfvu0057jm08q926cstg?i=0&download=1) | 2.2s | Page turn, fixed desk |
+
+Completed binary animation pack: [Dock V4](../dock_animation_v4/README.md), 80 demonstration frames and separate parts atlas; use the one-shot cargo handling clips rather than perpetual lifting. Engine verification pending.
