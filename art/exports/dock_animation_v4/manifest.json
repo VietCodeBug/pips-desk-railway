@@ -860,11 +860,11 @@
           "phase": "idle",
           "arm_degrees": 0,
           "tip_px": [
-            116,
-            58
+            116.0,
+            58.0
           ],
           "hook_top_px": [
-            116,
+            116.0,
             63
           ],
           "cargo_top_px": [
@@ -878,11 +878,11 @@
           "phase": "idle",
           "arm_degrees": 0,
           "tip_px": [
-            116,
-            58
+            116.0,
+            58.0
           ],
           "hook_top_px": [
-            116,
+            116.0,
             63
           ],
           "cargo_top_px": [
@@ -896,11 +896,11 @@
           "phase": "idle",
           "arm_degrees": 0,
           "tip_px": [
-            116,
-            58
+            116.0,
+            58.0
           ],
           "hook_top_px": [
-            116,
+            116.0,
             63
           ],
           "cargo_top_px": [
@@ -914,11 +914,11 @@
           "phase": "idle",
           "arm_degrees": 0,
           "tip_px": [
-            116,
-            58
+            116.0,
+            58.0
           ],
           "hook_top_px": [
-            116,
+            116.0,
             63
           ],
           "cargo_top_px": [
@@ -932,11 +932,11 @@
           "phase": "idle",
           "arm_degrees": 0,
           "tip_px": [
-            116,
-            58
+            116.0,
+            58.0
           ],
           "hook_top_px": [
-            116,
+            116.0,
             63
           ],
           "cargo_top_px": [
@@ -950,11 +950,11 @@
           "phase": "approach",
           "arm_degrees": 0,
           "tip_px": [
-            116,
-            58
+            116.0,
+            58.0
           ],
           "hook_top_px": [
-            116,
+            116.0,
             63
           ],
           "cargo_top_px": [
@@ -968,11 +968,11 @@
           "phase": "approach",
           "arm_degrees": 0,
           "tip_px": [
-            116,
-            58
+            116.0,
+            58.0
           ],
           "hook_top_px": [
-            116,
+            116.0,
             63.62
           ],
           "cargo_top_px": [
@@ -986,11 +986,11 @@
           "phase": "approach",
           "arm_degrees": 0,
           "tip_px": [
-            116,
-            58
+            116.0,
+            58.0
           ],
           "hook_top_px": [
-            116,
+            116.0,
             65.11
           ],
           "cargo_top_px": [
@@ -1004,11 +1004,11 @@
           "phase": "approach",
           "arm_degrees": 0,
           "tip_px": [
-            116,
-            58
+            116.0,
+            58.0
           ],
           "hook_top_px": [
-            116,
+            116.0,
             66.89
           ],
           "cargo_top_px": [
@@ -1022,11 +1022,11 @@
           "phase": "approach",
           "arm_degrees": 0,
           "tip_px": [
-            116,
-            58
+            116.0,
+            58.0
           ],
           "hook_top_px": [
-            116,
+            116.0,
             68.38
           ],
           "cargo_top_px": [
@@ -1040,11 +1040,11 @@
           "phase": "approach",
           "arm_degrees": 0,
           "tip_px": [
-            116,
-            58
+            116.0,
+            58.0
           ],
           "hook_top_px": [
-            116,
+            116.0,
             69
           ],
           "cargo_top_px": [
@@ -1058,11 +1058,11 @@
           "phase": "pickup",
           "arm_degrees": 0,
           "tip_px": [
-            116,
-            58
+            116.0,
+            58.0
           ],
           "hook_top_px": [
-            116,
+            116.0,
             69
           ],
           "cargo_top_px": [
@@ -1076,11 +1076,11 @@
           "phase": "pickup",
           "arm_degrees": 0,
           "tip_px": [
-            116,
-            58
+            116.0,
+            58.0
           ],
           "hook_top_px": [
-            116,
+            116.0,
             69
           ],
           "cargo_top_px": [
@@ -1094,11 +1094,11 @@
           "phase": "pickup",
           "arm_degrees": 0,
           "tip_px": [
-            116,
-            58
+            116.0,
+            58.0
           ],
           "hook_top_px": [
-            116,
+            116.0,
             69
           ],
           "cargo_top_px": [
@@ -1112,15 +1112,15 @@
           "phase": "lift_transfer",
           "arm_degrees": 0,
           "tip_px": [
-            116,
-            58
+            116.0,
+            58.0
           ],
           "hook_top_px": [
-            116,
+            116.0,
             69
           ],
           "cargo_top_px": [
-            116,
+            116.0,
             85
           ],
           "cargo_attached": true
@@ -1171,11 +1171,11 @@
           ],
           "hook_top_px": [
             115.33,
-            62
+            62.0
           ],
           "cargo_top_px": [
             115.33,
-            78
+            78.0
           ],
           "cargo_attached": true
         },
@@ -1225,11 +1225,11 @@
           ],
           "hook_top_px": [
             108.57,
-            49
+            49.0
           ],
           "cargo_top_px": [
             108.57,
-            65
+            65.0
           ],
           "cargo_attached": true
         },
@@ -1257,7 +1257,7 @@
           "arm_degrees": 42.49,
           "tip_px": [
             103.17,
-            21
+            21.0
           ],
           "hook_top_px": [
             103.17,
@@ -1490,11 +1490,11 @@
           "phase": "return",
           "arm_degrees": 4.26,
           "tip_px": [
-            116,
+            116.0,
             53.99
           ],
           "hook_top_px": [
-            116,
+            116.0,
             60.97
           ],
           "cargo_top_px": [
@@ -1508,11 +1508,11 @@
           "phase": "return",
           "arm_degrees": 0,
           "tip_px": [
-            116,
-            58
+            116.0,
+            58.0
           ],
           "hook_top_px": [
-            116,
+            116.0,
             63
           ],
           "cargo_top_px": [
@@ -1526,11 +1526,11 @@
           "phase": "idle_end",
           "arm_degrees": 0,
           "tip_px": [
-            116,
-            58
+            116.0,
+            58.0
           ],
           "hook_top_px": [
-            116,
+            116.0,
             63
           ],
           "cargo_top_px": [
@@ -1544,11 +1544,11 @@
           "phase": "idle_end",
           "arm_degrees": 0,
           "tip_px": [
-            116,
-            58
+            116.0,
+            58.0
           ],
           "hook_top_px": [
-            116,
+            116.0,
             63
           ],
           "cargo_top_px": [
@@ -1562,11 +1562,11 @@
           "phase": "idle_end",
           "arm_degrees": 0,
           "tip_px": [
-            116,
-            58
+            116.0,
+            58.0
           ],
           "hook_top_px": [
-            116,
+            116.0,
             63
           ],
           "cargo_top_px": [
