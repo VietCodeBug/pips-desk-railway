@@ -35,6 +35,8 @@
 | [15_MASTER_QA_TEST_PLAN.md](15_MASTER_QA_TEST_PLAN.md) | 150 unique master cases, 110 P0 / 40 P1, milestone gates | Authored; 0 run |
 | [16_DEVELOPER_HANDOFF.md](16_DEVELOPER_HANDOFF.md) | M0–M4 handoff, precedence, outstanding decisions | Design freeze candidate |
 
+| [17_V1_DEVELOPMENT_PLAN.md](17_V1_DEVELOPMENT_PLAN.md) | V1 engineering execution backlog, team ownership, dependencies, M0–M4 and release gates | Handoff plan; implementation pending |
+
 ## Cross-document rules and handoff
 - Canonical expanded world IDs W01–W20; old I01–I08 mapping in story file. R01–R48 and V01–V16 stable. Old 7-chapter narrative is vertical-slice reference only; expanded C01–C12, MSQ001–MSQ036 are authoritative narrative targets. New chapter gates override old C2 Home beacon only for expanded campaign. Building IDs B01–B80 and production IDs P001–P090 follow v0.3 catalogs; Economy Matrix is authoritative for expanded activation, ship crafting, population and contract rules.
 - Quest state is independent of event state. Optional event content must never gate the main campaign. No duplicate grant across tutorial, main quest, island activation and local landmark reward. Every prerequisite must be validated before implementation.
