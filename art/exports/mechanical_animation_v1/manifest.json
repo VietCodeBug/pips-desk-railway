@@ -1,0 +1,484 @@
+{
+  "pack": "Mechanical Animation V1",
+  "style": "Building Animation V2 textured cardstock",
+  "status": "candidate; runtime untested",
+  "alpha": "straight RGBA",
+  "logical_display": "40 x 40 recommended; scale uniformly",
+  "provenance": "Previously generated raster sheets approved for continuation by owner; Game Asset Studio supplemental rig concept separate. No exact gear rig or independent layers supplied.",
+  "clips": [
+    {
+      "id": "AN_B_GEAR",
+      "name": "Gear Assembly",
+      "file": "gear_assembly.png",
+      "preview": "previews/gear_assembly.gif",
+      "source": "gear_assembly.png",
+      "frame_px": [
+        160,
+        160
+      ],
+      "canvas_px": [
+        640,
+        320
+      ],
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "fps": 5,
+      "duration_ms": 1600,
+      "loop": true,
+      "pivot_px": [
+        80,
+        152
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.95
+      ],
+      "logical_frame_px": [
+        40,
+        40
+      ],
+      "frame_rects": [
+        {
+          "index": 0,
+          "x": 0,
+          "y": 0,
+          "w": 160,
+          "h": 160,
+          "alpha_bounds_xyxy": [
+            5,
+            27,
+            154,
+            154
+          ]
+        },
+        {
+          "index": 1,
+          "x": 160,
+          "y": 0,
+          "w": 160,
+          "h": 160,
+          "alpha_bounds_xyxy": [
+            6,
+            27,
+            155,
+            154
+          ]
+        },
+        {
+          "index": 2,
+          "x": 320,
+          "y": 0,
+          "w": 160,
+          "h": 160,
+          "alpha_bounds_xyxy": [
+            5,
+            27,
+            154,
+            154
+          ]
+        },
+        {
+          "index": 3,
+          "x": 480,
+          "y": 0,
+          "w": 160,
+          "h": 160,
+          "alpha_bounds_xyxy": [
+            5,
+            27,
+            154,
+            154
+          ]
+        },
+        {
+          "index": 4,
+          "x": 0,
+          "y": 160,
+          "w": 160,
+          "h": 160,
+          "alpha_bounds_xyxy": [
+            5,
+            26,
+            154,
+            154
+          ]
+        },
+        {
+          "index": 5,
+          "x": 160,
+          "y": 160,
+          "w": 160,
+          "h": 160,
+          "alpha_bounds_xyxy": [
+            6,
+            26,
+            155,
+            153
+          ]
+        },
+        {
+          "index": 6,
+          "x": 320,
+          "y": 160,
+          "w": 160,
+          "h": 160,
+          "alpha_bounds_xyxy": [
+            5,
+            26,
+            154,
+            153
+          ]
+        },
+        {
+          "index": 7,
+          "x": 480,
+          "y": 160,
+          "w": 160,
+          "h": 160,
+          "alpha_bounds_xyxy": [
+            5,
+            26,
+            154,
+            154
+          ]
+        }
+      ],
+      "playback": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "reverse_playback": null,
+      "building_refs": "B42/B50/B53",
+      "note": "Eight generated gear poses; not a mechanically exact separated rig.",
+      "sha256": "ea77d5d4f55b4816baa786737b1e65799468cfb4b23d97ee9d956bb0005a1199",
+      "original_source_filename": "source/gear_assembly_original.png",
+      "source_note": "High-resolution original in separate ZIP, not in Git pack."
+    },
+    {
+      "id": "AN_B_DOCK_PULLEY",
+      "name": "Dock Loading Pulley",
+      "file": "dock_loading_pulley.png",
+      "preview": "previews/dock_loading_pulley.gif",
+      "source": "dock_loading_pulley.png",
+      "frame_px": [
+        160,
+        160
+      ],
+      "canvas_px": [
+        640,
+        320
+      ],
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "fps": 5,
+      "duration_ms": 1600,
+      "loop": true,
+      "pivot_px": [
+        80,
+        152
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.95
+      ],
+      "logical_frame_px": [
+        40,
+        40
+      ],
+      "frame_rects": [
+        {
+          "index": 0,
+          "x": 0,
+          "y": 0,
+          "w": 160,
+          "h": 160,
+          "alpha_bounds_xyxy": [
+            12,
+            6,
+            147,
+            154
+          ]
+        },
+        {
+          "index": 1,
+          "x": 160,
+          "y": 0,
+          "w": 160,
+          "h": 160,
+          "alpha_bounds_xyxy": [
+            13,
+            7,
+            148,
+            155
+          ]
+        },
+        {
+          "index": 2,
+          "x": 320,
+          "y": 0,
+          "w": 160,
+          "h": 160,
+          "alpha_bounds_xyxy": [
+            12,
+            6,
+            148,
+            154
+          ]
+        },
+        {
+          "index": 3,
+          "x": 480,
+          "y": 0,
+          "w": 160,
+          "h": 160,
+          "alpha_bounds_xyxy": [
+            12,
+            7,
+            147,
+            155
+          ]
+        },
+        {
+          "index": 4,
+          "x": 0,
+          "y": 160,
+          "w": 160,
+          "h": 160,
+          "alpha_bounds_xyxy": [
+            13,
+            6,
+            148,
+            155
+          ]
+        },
+        {
+          "index": 5,
+          "x": 160,
+          "y": 160,
+          "w": 160,
+          "h": 160,
+          "alpha_bounds_xyxy": [
+            13,
+            7,
+            148,
+            155
+          ]
+        },
+        {
+          "index": 6,
+          "x": 320,
+          "y": 160,
+          "w": 160,
+          "h": 160,
+          "alpha_bounds_xyxy": [
+            12,
+            6,
+            148,
+            155
+          ]
+        },
+        {
+          "index": 7,
+          "x": 480,
+          "y": 160,
+          "w": 160,
+          "h": 160,
+          "alpha_bounds_xyxy": [
+            12,
+            6,
+            147,
+            155
+          ]
+        }
+      ],
+      "playback": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "reverse_playback": null,
+      "building_refs": "B01/B75",
+      "note": "Decorative crate and dock included; do not duplicate real cargo or dock artwork.",
+      "sha256": "3cf3c9ed421fcc2190976e42a20093c0f3a379d831a36754d9656d373d3f22ad",
+      "original_source_filename": "source/dock_loading_pulley_original.png",
+      "source_note": "High-resolution original in separate ZIP, not in Git pack."
+    },
+    {
+      "id": "AN_B_DOCK_CRANE",
+      "name": "Cargo Loading Crane",
+      "file": "cargo_loading_crane.png",
+      "preview": "previews/cargo_loading_crane.gif",
+      "source": "cargo_loading_crane.png",
+      "frame_px": [
+        160,
+        160
+      ],
+      "canvas_px": [
+        640,
+        320
+      ],
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "fps": 6.666666666666667,
+      "duration_ms": 1200,
+      "loop": false,
+      "pivot_px": [
+        80,
+        152
+      ],
+      "pivot_normalized": [
+        0.5,
+        0.95
+      ],
+      "logical_frame_px": [
+        40,
+        40
+      ],
+      "frame_rects": [
+        {
+          "index": 0,
+          "x": 0,
+          "y": 0,
+          "w": 160,
+          "h": 160,
+          "alpha_bounds_xyxy": [
+            6,
+            29,
+            154,
+            154
+          ]
+        },
+        {
+          "index": 1,
+          "x": 160,
+          "y": 0,
+          "w": 160,
+          "h": 160,
+          "alpha_bounds_xyxy": [
+            6,
+            29,
+            155,
+            154
+          ]
+        },
+        {
+          "index": 2,
+          "x": 320,
+          "y": 0,
+          "w": 160,
+          "h": 160,
+          "alpha_bounds_xyxy": [
+            6,
+            29,
+            155,
+            154
+          ]
+        },
+        {
+          "index": 3,
+          "x": 480,
+          "y": 0,
+          "w": 160,
+          "h": 160,
+          "alpha_bounds_xyxy": [
+            6,
+            26,
+            155,
+            154
+          ]
+        },
+        {
+          "index": 4,
+          "x": 0,
+          "y": 160,
+          "w": 160,
+          "h": 160,
+          "alpha_bounds_xyxy": [
+            6,
+            22,
+            154,
+            154
+          ]
+        },
+        {
+          "index": 5,
+          "x": 160,
+          "y": 160,
+          "w": 160,
+          "h": 160,
+          "alpha_bounds_xyxy": [
+            6,
+            18,
+            154,
+            154
+          ]
+        },
+        {
+          "index": 6,
+          "x": 320,
+          "y": 160,
+          "w": 160,
+          "h": 160,
+          "alpha_bounds_xyxy": [
+            6,
+            12,
+            155,
+            154
+          ]
+        },
+        {
+          "index": 7,
+          "x": 480,
+          "y": 160,
+          "w": 160,
+          "h": 160,
+          "alpha_bounds_xyxy": [
+            5,
+            7,
+            153,
+            154
+          ]
+        }
+      ],
+      "playback": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "reverse_playback": [
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "building_refs": "B75",
+      "note": "Lift one-shot; reverse frames for lowering. Preview ping-pongs. Decorative cargo included.",
+      "sha256": "a5640547cf7a82298278e8bde74cd7bd1e643ebd42966be9082bf328c56c78f7",
+      "original_source_filename": "source/cargo_loading_crane_original.png",
+      "source_note": "High-resolution original in separate ZIP, not in Git pack."
+    }
+  ]
+}
