@@ -1,4 +1,4 @@
-# Paper Sky Islands — Expanded Content Pack v0.4
+# Paper Sky Islands — Expanded Content Pack v0.5
 **Scope approved:** 20 islands, 48 goods, 80 building types, 16 vehicles, 12 chapters, 90 recipes, 100 events, 150 quests, 40 named residents, 40 creatures, 200 decorations, 60 skins, 80 collectible entries. Owner approved expanded direction on 2026-12-02.
 **Language:** English (US) for all player-facing strings and all art briefs.
 **Branch policy:** research/paper-sky-islands only; no code, no main merge, no asset generation. Content is authored design draft, not tested or implemented. This index defines precedence for the expanded content pack. Keep 01_CORE_GAMEPLAY.md as the initial vertical-slice design, not the canonical expanded chapter list.
@@ -15,16 +15,21 @@
 | [07_EVENT_CATALOG.md](07_EVENT_CATALOG.md) | 100 event templates with English card text, conditions, choices, outcomes, art cues | Authored |
 | [07A_QUEST_CATALOG.md](07A_QUEST_CATALOG.md) | 150 quest records, exact objective/reward/gate, scene/asset cues | Authored |
 | [10_CREATURE_AND_AIRSHIP_CATALOG.md](10_CREATURE_AND_AIRSHIP_CATALOG.md) | 40 wildlife types and 16 ship classes, appearance, animation and gameplay identity | Authored |
-
 | [10A_DECORATION_CATALOG.md](10A_DECORATION_CATALOG.md) | 200 named decorations, ownership, placement, costs, English art briefs | Authored |
 | [10B_AIRSHIP_SKIN_CATALOG.md](10B_AIRSHIP_SKIN_CATALOG.md) | 60 liveries across all 16 classes, acquisition and pattern briefs | Authored |
 | [10C_COLLECTION_CATALOG.md](10C_COLLECTION_CATALOG.md) | 68 additional entries + 12 KEY, deterministic collection rules | Authored |
 | [10D_REWARD_BINDINGS.md](10D_REWARD_BINDINGS.md) | 91 cosmetic source bindings, 12 key grants and 20 proposed acceptance cases | Authored; static checks |
 
+| [09_ART_BIBLE.md](09_ART_BIBLE.md) | Layered Cardstock Diorama, camera, scale, 5 palettes, world layers and UX | Authored; visual review pending |
+| [09A_ASSET_TECHNICAL_SPEC.md](09A_ASSET_TECHNICAL_SPEC.md) | Canvas, pivot, socket, naming, file format, licensing and 16 review checks | Authored |
+| [09B_STYLE_PROOF_BRIEF.md](09B_STYLE_PROOF_BRIEF.md) | P0 Cloudhaven mockup brief and 11 English asset prompts | Specified; not rendered |
+| [10E_MASTER_ASSET_MANIFEST.md](10E_MASTER_ASSET_MANIFEST.md) | 684 unique catalog-linked asset families, shared kits and priorities | Authored; static count verified |
+| [11_ANIMATION_SPEC.md](11_ANIMATION_SPEC.md) | Shared motion, effects, audio briefs and 20 job prop/gesture sets | Authored |
+
 ## Cross-document rules and handoff
 - Canonical expanded world IDs W01–W20; old I01–I08 mapping in story file. R01–R48 and V01–V16 stable. Old 7-chapter narrative is vertical-slice reference only; expanded C01–C12, MSQ001–MSQ036 are authoritative narrative targets. New chapter gates override old C2 Home beacon only for expanded campaign. Building IDs B01–B80 and production IDs P001–P090 follow v0.3 catalogs; Economy Matrix is authoritative for expanded activation, ship crafting, population and contract rules.
 - Quest state is independent of event state. Optional event content must never gate the main campaign. No duplicate grant across tutorial, main quest, island activation and local landmark reward. Every prerequisite must be validated before implementation.
 - Resource/quest/event quantities, ship speeds, proposed art species and asset style choices require playtest and owner art review. Existing first-three-island prototype values are initial reference only. Expanded activation costs, 80 building specs, 90 recipe specs and passenger job rules are authored in v0.3. Static chapter/resource closure check reached all 48 goods and 20 islands; this is not a full unlock DAG or simulation proof. Exact balance, timing, worker/slot scheduling, coin feasibility, surveys and cosmetic usability require playtest and review.
-- Owner approved V0.3 economy direction on 2026-12-02. V0.4 cosmetic catalog now defines 200 DEC, 60 SK, 68 COL and 12 KEY entries. Reward Bindings is authoritative for cosmetic grants; 91 mapped references checked against existing quest/event IDs. Shop prices, fallback costs and character scarf representation are proposed design choices; not yet playtested. Full 20-role assignment matrix and 150 QA cases pending. Dialogue samples and chapter scenes are authored; additional per-quest dialogue and localization review pending.
-- Asset briefs describe appearance and use, not production-ready sprite specifications. Art Direction must settle canvas, pivots, palette, layer structure, scale, animation requirements and licensing before generation. Use one proof-of-style set for Cloudhaven, Pip, Wren, Scout Balloon and Timber before mass production.
+- Owner approved V0.3 economy direction on 2026-12-02. V0.4 cosmetic catalog now defines 200 DEC, 60 SK, 68 COL and 12 KEY entries. Reward Bindings is authoritative for cosmetic grants; 91 mapped references checked against existing quest/event IDs. Shop prices, fallback costs and character scarf representation are proposed design choices; not yet playtested. Owner approved V0.4 direction on 2026-12-02. The 20-role visual/assignment mapping is now authored in 11_ANIMATION_SPEC.md. Master 150-case QA matrix and achievement catalog remain pending. Dialogue samples and chapter scenes are authored; additional per-quest dialogue and localization review pending.
+- V0.5 proposes the art standard, 2x PNG canvases, pivots, palettes, layering and review criteria; the 684-entry manifest is a count of logical catalog families, not PNG files. P0 proof of style (11 core logical families plus shared kits) must be rendered and approved before production. All art remains SPECIFIED, not generated or runtime verified. No provider credits authorized. Exact source/export paths, measured sockets and licenses must be recorded at production.
 - Do not treat expanded scope counts as implemented or store-ready. Engineering should implement and validate vertical slice before expanded systems. No additional code, art or release claims.
